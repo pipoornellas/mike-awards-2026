@@ -1,0 +1,355 @@
+import { ROTEIRO, PESSOAS, CHUVA, FIGURINHAS, VOTAVEIS, COM_RESPOSTA, nomeDe, foto, normaliza } from './roteiro.js';
+import { lerEstado, mudarEstado, ouvirEstado, lerVotos, ouvirVotos, zerarVotos, sala, contar, esc } from './comum.js';
+import { SITE_URL } from './config.js';
+import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm';
+
+const tela = document.getElementById('tela');
+const figs = document.getElementById('figs');
+let estado = { passo: 0, fase: 'aberto', aberto_em: new Date().toISOString(), extra: {} };
+let votos = [];          // votos do passo atual
+let presentes = [];      // nomes conectados
+let loopTimer = null;
+
+// ---------- escala do palco 1920×1080
+function escala() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const p = document.getElementById('palco');
+  p.style.transformOrigin = 'center';
+  p.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', escala); escala();
+
+// ---------- peças
+const PX = (t, s, extra = '') => `<span class="px" style="font-size:${s}px;line-height:1;${extra}">${t}</span>`;
+const faixa = (t) => `<div class="faixa">${esc(t)}</div>`;
+const narrador = (t) => t ? `<div class="narr"><img src="assets/ui/mike-3d.png" alt=""><div class="balao">${esc(t)}</div><div class="rabo"></div><div class="rabo"></div></div>` : '';
+const passo = () => ROTEIRO[estado.passo] || ROTEIRO[0];
+const revelado = () => estado.fase === 'revelado';
+const votantes = (p) => PESSOAS.length - (p.tipo === 'quemfez' ? 1 : 0);
+const contador = (p) => `<span data-n>${votos.length}</span> de ${votantes(p)} votaram`;
+const pct = (n, t) => (t ? Math.round((n / t) * 100) : 0);
+const acertos = (p, vs = votos) => vs.filter((v) => v.valor === String(p.correta)).length;
+
+// ---------- telas
+const R = {};
+R.capa = () => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
+  <img class="abs" src="assets/ui/mike-silhueta-lilas.svg" alt="" style="left:40px;top:160px;width:720px;height:920px;object-fit:contain;opacity:.6">
+  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:560px;top:240px;width:1200px;height:520px;object-fit:contain">
+  <img class="abs" src="assets/ui/estrelas-contorno-lima.svg" alt="" style="left:760px;top:800px;width:800px;height:48px">
+  <span class="abs" style="left:0;bottom:64px;width:1920px;text-align:center;font-size:24px;color:#fff;letter-spacing:.08em">by criação da toy</span>`;
+
+R.entrada = () => `${faixa('mike awards 2026')}
+  <div class="abs" style="left:120px;top:140px;width:760px;display:flex;flex-direction:column;gap:32px">
+    <h1 class="px" style="margin:0;font-size:120px;line-height:.95">pega o celular</h1>
+    <p style="margin:0;font-size:36px">aponta a câmera e escolhe o seu nominho ai</p>
+    <img id="qr" alt="qr code" style="width:440px;height:440px;background:#fff">
+  </div>
+  <div class="abs" style="left:1100px;top:140px;width:700px;display:flex;flex-direction:column;gap:14px">
+    ${PX(`<span data-presentes>${presentes.length}</span>/${PESSOAS.length}`, 72)}
+    <span style="font-size:28px;margin-bottom:12px">entraram</span>
+    <div data-lista style="display:flex;flex-direction:column;gap:14px">${listaPresenca()}</div>
+  </div>`;
+const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p.id);
+  return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
+
+R.titulo = (p) => `${faixa(p.faixa)}
+  <div class="abs" style="left:120px;top:0;height:1080px;width:1680px;display:flex;flex-direction:column;justify-content:center;gap:32px">
+    <h1 class="px" style="margin:0;font-size:200px;line-height:.9">${esc(p.titulo)}</h1>
+    <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
+  </div>`;
+
+R.opcoes = (p) => {
+  const c = contar(votos), total = votos.length, max = Math.max(1, ...Object.values(c));
+  if (!revelado()) return `${faixa(p.faixa)}
+    <div class="abs" style="left:120px;top:110px;width:1400px">
+      <h1 class="px" style="margin:0;font-size:112px;line-height:.95">${esc(p.pergunta)}</h1>
+      ${p.sub ? `<span class="pxo" style="font-size:72px;color:#fff">${esc(p.sub)}</span>` : ''}
+    </div>
+    <span class="abs px" data-timer style="right:120px;top:110px;font-size:160px;line-height:1">${p.tempo || ''}</span>
+    <div class="abs grade" style="left:120px;top:${p.opcoes.length > 3 ? 560 : 480}px;width:1680px;grid-template-columns:repeat(${p.opcoes.length > 3 ? 2 : 1},minmax(0,1fr))">
+      ${p.opcoes.map((o, i) => `<div class="opcao caixa"><span class="n">${i + 1}</span><span>${esc(o)}</span></div>`).join('')}
+    </div>
+    <div class="rodape"><span>vota vota vota</span><span>${contador(p)}</span></div>`;
+  return `${faixa(p.faixa)}
+    <h1 class="abs px" style="left:120px;top:110px;margin:0;font-size:88px;line-height:1;width:1300px">${esc(p.pergunta)}</h1>
+    <div class="abs" style="left:120px;top:360px;width:1680px;display:flex;flex-direction:column;gap:20px">
+      ${p.opcoes.map((o, i) => { const n = c[String(i)] || 0; const ok = i === p.correta;
+        return `<div style="display:flex;align-items:center;gap:24px"><span style="width:560px;font-size:40px;${ok ? 'font-weight:500' : ''}">${esc(o)}</span><div class="barra ${ok ? 'certa' : ''}" style="width:${Math.max(8, (n / max) * 900)}px"></div>${PX(n, 56)}</div>`; }).join('')}
+    </div>
+    <span class="abs" style="right:120px;top:120px;font-size:32px;color:#fff">a sala acertou ${pct(acertos(p), total)}%</span>
+    ${narrador(p.narrador)}`;
+};
+
+R['lacre-feed'] = () => `<img class="abs" src="assets/toy/toy-fundo.jpg" alt="" style="inset:0;width:100%;height:100%;object-fit:cover">
+  ${faixa('qual foi o maior lacre de 2026?')}
+  <div class="abs grade" style="left:120px;top:108px;width:716px;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
+    ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<img src="assets/toy/toy-${i}.jpg" alt="" style="width:232px;height:290px;object-fit:cover">`).join('')}
+  </div>
+  <div class="abs" style="left:960px;top:108px;width:840px;display:flex;flex-direction:column;gap:40px;color:#fff">
+    <div><p style="margin:0 0 8px;font-size:28px;color:var(--nevoa)">resposta certa</p><h1 class="pxo" style="margin:0;font-size:96px;line-height:.95">nova id da toy!</h1></div>
+    <div style="display:flex;gap:24px">${['isa', 'brunao'].map((id) => `<div><img src="${foto(id)}" alt="" style="width:360px;height:360px;object-fit:cover"><span style="font-size:32px;display:block;margin-top:12px">${nomeDe(id)}</span></div>`).join('')}</div>
+    <p class="px" style="margin:0;font-size:132px;line-height:.9;color:var(--lima)">duplinha na voz!</p>
+  </div>`;
+
+R.quemfez = (p) => {
+  const total = votos.length, ok = acertos(p);
+  if (revelado()) return `${faixa('quem que fez?')}
+    <img class="abs" src="${p.img}" alt="" style="left:120px;top:225px;width:1120px;height:630px;object-fit:${p.formato === 'poster' ? 'contain' : 'cover'};background:var(--tinta)">
+    ${PX(`${p.n}/${p.total}`, 56, 'position:absolute;left:120px;top:150px')}
+    <div class="abs" style="left:1320px;top:150px;width:480px;display:flex;flex-direction:column;gap:20px">
+      <img src="${foto(p.autor)}" alt="" style="width:480px;height:480px;object-fit:cover">
+      <span class="px" style="font-size:120px;line-height:.95;color:var(--lima)">foi ${p.autor === 'felipe' || p.autor === 'brunao' || p.autor === 'jp' || p.autor === 'rafa' || p.autor === 'pedro' ? 'o' : 'a'} ${esc(nomeDe(p.autor))}!</span>
+      <span style="font-size:32px;color:#fff">${ok} de ${total} acertaram</span>
+    </div>`;
+  const selo = `<div class="abs caixa px" style="left:40px;bottom:40px;padding:12px 24px;font-size:56px;line-height:1">${p.n}/${p.total}</div>
+    <div class="abs caixa" style="right:40px;bottom:40px;padding:16px 28px;display:flex;gap:20px;align-items:center;font-size:28px">${PX('vota no celular', 40)}<span>${contador(p)}</span></div>`;
+  if (p.formato === 'cheia') return `<img class="abs" src="${p.img}" alt="" style="inset:0;width:100%;height:100%;object-fit:cover">${faixa('quem que fez?')}${selo}`;
+  if (p.formato === 'telao') return `${faixa('quem que fez?')}
+    <img class="abs" src="${p.img}" alt="" style="left:0;top:210px;width:1920px;height:659px;object-fit:cover">
+    ${PX(`${p.n}/${p.total}`, 96, 'position:absolute;left:120px;top:80px;color:var(--nevoa)')}
+    <div class="abs" style="left:120px;top:869px;width:1680px;height:211px;display:flex;align-items:center;justify-content:space-between"><span class="pxo" style="font-size:72px;color:var(--lima)">vota no celular</span><span style="font-size:28px;color:#fff">${contador(p)}</span></div>`;
+  return `${faixa('quem que fez?')}
+    <img class="abs" src="assets/ui/mike-silhueta-lilas.svg" alt="" style="left:-120px;top:220px;width:760px;height:960px;opacity:.55">
+    <img class="abs" src="assets/ui/mike-silhueta-lilas.svg" alt="" style="right:-160px;top:120px;width:760px;height:960px;opacity:.55;transform:scaleX(-1)">
+    <img class="abs" src="assets/ui/estrelas-contorno-lima.svg" alt="" style="left:120px;top:96px;width:1680px;height:60px">
+    <img class="abs" src="${p.img}" alt="" style="left:604px;top:176px;width:712px;height:882px;object-fit:cover">
+    <div class="abs" style="left:120px;top:200px">${PX(`${p.n}/${p.total}`, 160)}<span style="display:block;font-size:28px">última id</span></div>
+    <div class="abs" style="right:120px;bottom:80px;width:400px;text-align:right"><span class="pxo" style="font-size:72px;line-height:1;color:var(--lima)">vota no celular</span><span style="display:block;font-size:28px;color:#fff;margin-top:8px">${contador(p)}</span></div>`;
+};
+
+R.loop = (p) => `<img class="abs" data-loop src="${p.imgs[0]}" alt="" style="inset:0;width:100%;height:100%;object-fit:cover">${faixa(p.faixa)}
+  <div class="abs caixa px" data-loop-n style="left:40px;bottom:40px;padding:12px 24px;font-size:56px;line-height:1">1/${p.imgs.length}</div>`;
+
+R.fato = (p) => {
+  const ok = acertos(p), total = votos.length;
+  return `${faixa('os de verdade eu sei quem são')}
+    <div class="abs" style="left:120px;top:120px;width:560px;display:flex;flex-direction:column;gap:24px">
+      ${PX(`${p.n}/${p.total}`, 56)}
+      <h1 class="px" style="margin:0;font-size:${p.fato.length > 40 ? 80 : 104}px;line-height:.95">${esc(p.fato)}</h1>
+      <span style="font-size:32px">${revelado() ? `${pct(ok, total)}% sabiam` : contador(p)}</span>
+    </div>
+    <div class="abs grade" style="left:820px;top:140px;width:1046px;grid-template-columns:repeat(5,minmax(0,1fr))">
+      ${PESSOAS.map((x) => `<div class="rosto ${revelado() && x.id === p.correta ? 'certo' : ''} ${revelado() && x.id !== p.correta ? 'apaga' : ''}"><img src="${foto(x.id)}" alt=""><span>${esc(x.nome)}</span></div>`).join('')}
+    </div>
+    <span class="abs" style="left:120px;bottom:64px;font-size:28px;color:#fff">vamo ve se tu sabe msm</span>`;
+};
+
+function topTexto() {
+  const g = {}; votos.forEach((v) => { const k = normaliza(v.valor); if (!k) return; g[k] = g[k] || { t: v.valor, n: 0 }; g[k].n++; });
+  return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 3);
+}
+function topPessoa() {
+  const c = contar(votos); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ id, n }));
+}
+R.premio = (p) => {
+  const cab = `${faixa('prêmios')}`;
+  if (!revelado()) return `${cab}
+    <div class="abs" style="left:120px;top:110px;display:flex;align-items:center;gap:32px">
+      <img src="assets/ui/icone-trofeu.svg" alt="" style="width:96px;height:96px">
+      <h1 class="px" style="margin:0;font-size:${p.categoria.length > 24 ? 80 : 120}px;line-height:1;max-width:1500px">${esc(p.categoria)}</h1>
+    </div>
+    ${p.modo === 'pessoa' ? `<div class="abs grade" style="left:120px;top:330px;width:1680px;gap:16px;grid-template-columns:repeat(10,minmax(0,1fr))">${PESSOAS.map((x) => `<div class="rosto"><img src="${foto(x.id)}" alt=""><span>${esc(x.nome)}</span></div>`).join('')}</div>` : `<span class="abs pxo" style="left:120px;top:360px;font-size:96px;color:#fff">escreve no celular</span>`}
+    ${p.sub ? `<span class="abs pxo" style="left:120px;top:600px;font-size:72px;color:#fff">${esc(p.sub)}</span>` : ''}
+    <div class="rodape"><span></span><span>${contador(p)}</span></div>`;
+  const top = p.modo === 'pessoa' ? topPessoa().map((t) => ({ img: foto(t.id), nome: nomeDe(t.id), n: t.n })) : topTexto().map((t) => ({ nome: t.t, n: t.n }));
+  const ord = top.length === 3 ? [top[1], top[0], top[2]] : top;
+  return `${cab}
+    <img class="abs" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:300px;object-fit:cover">
+    <h1 class="abs px" style="left:0;top:100px;width:1920px;text-align:center;margin:0;font-size:${p.categoria.length > 24 ? 72 : 96}px;line-height:1">${esc(p.categoria)}</h1>
+    <div class="abs" style="left:0;top:260px;width:1920px;display:flex;justify-content:center;align-items:flex-end;gap:40px">
+      ${ord.map((t) => { const w = t === top[0];
+        return `<div class="${w ? '' : 'caixa'}" style="background:${w ? 'var(--lima)' : ''};padding:24px;display:flex;flex-direction:column;gap:16px;max-width:${w ? 520 : 420}px;${w ? 'transform:translateY(-40px)' : ''}">
+          ${w ? '<img src="assets/ui/icone-coroa.svg" alt="" style="width:64px;height:64px">' : '<div style="height:64px"></div>'}
+          ${t.img ? `<img src="${t.img}" alt="" style="width:${w ? 400 : 340}px;height:${w ? 400 : 340}px;object-fit:cover">` : ''}
+          ${PX(esc(t.nome), w ? (t.img ? 80 : 64) : (t.img ? 56 : 44))}
+          <span style="font-size:28px">${t.n} votos</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
+    </div>`;
+};
+
+R.chuva = (p) => {
+  const card = (c, lado) => !c ? '' : `<div class="abs caixa" style="${lado === 0 ? 'left:420px;top:210px;width:1080px;height:760px;padding:64px' : `left:${lado < 0 ? -620 : 1660}px;top:280px;width:880px;height:600px;padding:48px;opacity:.4`};display:flex;flex-direction:column;gap:${lado === 0 ? 40 : 24}px">
+      ${PX(esc(c.categoria), lado === 0 ? 104 : 64)}
+      ${c.top.map((t, i) => `<div style="display:flex;align-items:baseline;gap:32px;${i === 0 && lado === 0 ? 'border-top:3px solid #fff;padding-top:32px' : ''}">${PX(`${i + 1}º`, lado === 0 ? (i ? 80 : 120) : (i ? 48 : 64), i ? '' : 'color:var(--lima)')}<span style="font-size:${lado === 0 ? (i ? 48 : 64) : (i ? 36 : 44)}px;line-height:1.1">${esc(t)}</span></div>`).join('')}
+    </div>`;
+  return `${faixa('chuva de prêmios')}
+    <img class="abs" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:200px;object-fit:cover">
+    <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between">${PX('chuva de prêmios', 56)}${PX(`${p.i + 1}/${CHUVA.length}`, 56)}</div>
+    ${card(CHUVA[p.i - 1], -1)}${card(CHUVA[p.i + 1], 1)}${card(CHUVA[p.i], 0)}`;
+};
+
+const bloco = (big, small) => `<div class="caixa" style="padding:28px;display:flex;flex-direction:column;gap:10px">${PX(big, 80)}<span style="font-size:28px;line-height:1.3">${small}</span></div>`;
+R['num-abertura'] = () => `${faixa('números legais')}
+  <div class="abs" style="left:120px;top:140px">${PX('3.481', 340, 'line-height:.9')}<span style="display:block;font-size:48px;margin-top:8px">cards em 2026 · ~300 por mês · ~15 por dia útil</span></div>
+  <div class="abs grade" style="left:120px;top:680px;width:1680px;grid-template-columns:repeat(4,minmax(0,1fr))">
+    ${bloco('150+', 'turmas')}${bloco('867 mil', 'pontos. vale um playstation?')}${bloco('232', 'kvs (36 só em julho)')}${bloco('427', 'urgências (~1 em 8)')}</div>`;
+
+R.chute = (p) => {
+  const reg = (v) => ((v - p.min) / (p.max - p.min)) * 1680;
+  const escala = `<div class="abs" style="left:120px;top:${revelado() ? 690 : 600}px;width:1680px;display:flex;justify-content:space-between;font-size:28px;color:#fff">${[0, 1, 2, 3, 4].map((i) => `<span>${Math.round(p.min + ((p.max - p.min) * i) / 4).toLocaleString('pt-BR')}</span>`).join('')}</div>`;
+  if (!revelado()) return `${faixa('números legais')}
+    <h1 class="abs px" style="left:120px;top:120px;width:1500px;margin:0;font-size:120px;line-height:.95">${esc(p.pergunta)}</h1>
+    <div class="abs" style="left:120px;top:560px;width:1680px;height:24px;background:#fff"></div>${escala}
+    <span class="abs pxo" style="left:120px;top:720px;font-size:80px;color:var(--lima)">${esc(p.premio)}</span>
+    <div class="rodape"><span>arrasta e crava no celular</span><span>${contador(p)}</span></div>`;
+  const nums = votos.map((v) => +v.valor).filter((n) => !isNaN(n));
+  const media = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : 0;
+  return `${faixa('números legais')}
+    <span class="abs" style="left:120px;top:110px;font-size:40px">${esc(p.pergunta)}</span>
+    ${PX(p.real.toLocaleString('pt-BR'), 280, 'position:absolute;left:120px;top:170px;line-height:.9;color:var(--lima)')}
+    <div class="abs" style="left:120px;top:640px;width:1680px;height:24px;background:var(--tinta)">
+      ${nums.map((n) => `<div class="abs" style="left:${reg(n) - 6}px;top:-28px;width:12px;height:80px;background:#fff"></div>`).join('')}
+      <div class="abs" style="left:${reg(p.real) - 12}px;top:-48px;width:24px;height:120px;background:var(--lima)"></div>
+    </div>${escala}
+    <span class="abs" style="left:120px;top:800px;font-size:40px;color:#fff">a sala chutou, em média, ${media.toLocaleString('pt-BR')}.</span>`;
+};
+
+R['top-categorias'] = () => {
+  const cat = [['feed e stories até 6 artes', 975], ['alteração', 597], ['feed e stories até 12', 283], ['kv', 232], ['telão de baile', 152], ['ppt', 148], ['feed carrossel', 130], ['reels animado', 125], ['mockup fornecedor', 106], ['mascote', 54]];
+  return `${faixa('números legais')}${PX('top categorias', 96, 'position:absolute;left:120px;top:100px')}
+    <div class="abs" style="left:120px;top:260px;display:flex;flex-direction:column;gap:14px">
+      ${cat.map(([n, v], i) => `<div style="display:flex;align-items:center;gap:24px;height:60px"><span style="width:440px;font-size:30px">${n}</span><div style="width:${(v / 975) * 1000}px;height:44px;background:${i ? 'var(--tinta)' : 'var(--lima)'}"></div>${PX(v, 44)}</div>`).join('')}
+    </div>`;
+};
+
+R['dados-curiosos'] = (p) => `${faixa('números legais')}${PX('dados curiosos', 96, 'position:absolute;left:120px;top:100px')}
+  <div class="abs grade" style="left:120px;top:250px;width:1000px;grid-template-columns:repeat(2,minmax(0,1fr))">
+    ${bloco('201', 'pedidos entre 0h e 6h')}${bloco('178', 'pedidos depois das 22h')}${bloco('15h', 'o horário de pico. de terça.')}${bloco('56', 'pedidos num dia só: 11 de fevereiro<br>pré carnaval que fala né')}
+  </div>
+  <div class="abs" style="left:1200px;top:250px;width:600px;display:flex;flex-direction:column;gap:16px">
+    <span style="font-size:28px">turmas que mais pediram</span>
+    ${[['espm 26.2', 142], ['ibmec 2026', 114], ['fmj 53', 109], ['direito puc 26', 108]].map(([t, n]) => `<div style="display:flex;justify-content:space-between;font-size:36px"><span>${t}</span>${PX(n, 36)}</div>`).join('')}
+    <span style="font-size:28px;margin-top:24px">mais alterações: fmj 53 e espm 26.2, 26 cada</span>
+  </div>${narrador(p.narrador)}`;
+
+R.erro = (p) => {
+  const c = contar(votos), total = votos.length;
+  if (!revelado()) return `${faixa('escreveu errado: real ou inventado?')}
+    <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline">${PX(`${p.n}/${p.total}`, 72)}<span style="font-size:28px">saiu assim num card de 2026?</span></div>
+    <h1 class="abs px" style="left:0;top:300px;width:1920px;margin:0;text-align:center;font-size:${p.palavra.length > 9 ? 220 : 300}px;line-height:1">${esc(p.palavra)}</h1>
+    <div class="abs" style="left:0;top:700px;width:1920px;display:flex;justify-content:center;gap:32px">
+      ${['real', 'inventado'].map((t) => `<div class="pxo" style="width:400px;height:120px;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff">${t}</div>`).join('')}</div>
+    <div class="rodape"><span>vota no celular</span><span>${contador(p)}</span></div>`;
+  const max = Math.max(1, c.real || 0, c.inventado || 0);
+  return `${faixa('escreveu errado: real ou inventado?')}
+    <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline">${PX(`${p.n}/${p.total}`, 72)}<span style="font-size:28px">a sala acertou ${pct(acertos(p), total)}%</span></div>
+    <div class="abs" style="left:120px;top:220px;display:flex;align-items:center;gap:48px">
+      <h1 class="px" style="margin:0;font-size:${p.palavra.length > 9 ? 150 : 200}px;line-height:1">${esc(p.palavra)}</h1>
+      <div class="px" style="background:var(--lima);padding:12px 40px;font-size:120px;line-height:1">${p.correta}</div></div>
+    <div class="abs" style="left:120px;top:520px;display:flex;flex-direction:column;gap:24px">
+      ${['real', 'inventado'].map((t) => `<div style="display:flex;align-items:center;gap:24px"><span style="width:220px;font-size:32px">${t}</span><div style="width:${Math.max(8, ((c[t] || 0) / max) * 600)}px;height:56px;background:${t === p.correta ? 'var(--tinta)' : '#fff'}"></div><span style="font-size:32px">${c[t] || 0}</span></div>`).join('')}
+    </div>
+    ${p.revela ? `<div class="abs" style="left:120px;top:760px;width:1680px;display:flex;flex-direction:column;gap:20px;color:#fff"><span class="pxo" style="font-size:64px;line-height:1">${esc(p.revela)}</span>
+      ${p.tags ? `<div style="display:flex;gap:16px">${p.tags.map((t) => `<span style="border:3px solid #fff;padding:10px 24px;font-size:32px">${esc(t)}</span>`).join('')}</div>` : ''}</div>` : ''}`;
+};
+
+R.einstein = () => {
+  const linhas = [['EINTEIN', 3], ['ENSTEIN', 1], ['EISNTEIN', 1], ['EINTEINS', 1]];
+  return `${faixa('escreveu errado: o grande final')}
+    <div class="abs" style="left:120px;top:96px;width:1680px"><span style="font-size:36px">E = mc² …</span><h1 class="px" style="margin:8px 0 0;font-size:88px;line-height:1">difícil mesmo é escrever o nome dele</h1></div>
+    <div class="abs" style="left:120px;top:370px;width:860px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between">${PX('EINSTEIN ✓', 96)}${PX('62×', 96)}</div>
+      ${linhas.map(([w, n]) => `<div style="display:flex;justify-content:space-between;color:#fff"><span class="pxo" style="font-size:80px;line-height:1;text-decoration:line-through;text-decoration-thickness:6px">${w}</span><span class="pxo" style="font-size:80px;line-height:1">${n}×</span></div>`).join('')}
+    </div>
+    <div class="abs" style="left:1100px;top:380px;width:700px;display:flex;flex-direction:column;gap:20px">
+      <div style="background:var(--lima);padding:40px">${PX('EINTEIN 28 PEDIDO CERTO PRODUTOS', 64, 'line-height:1.05')}</div>
+      <span style="font-size:32px">o pedido tava certo. a turma, nem tanto.</span></div>
+    <div class="abs" style="left:120px;bottom:64px;display:flex;align-items:baseline;gap:24px;color:#fff">${PX('1 em cada 11', 72)}<span style="font-size:32px">títulos da turma saiu com o nome errado</span></div>`;
+};
+
+R.card = (p) => `${faixa('designers 2026')}
+  <span class="abs pxo" style="left:120px;top:120px;font-size:72px">carta do ano</span>
+  <div class="abs caixa" style="left:${p.pessoas.length > 1 ? 560 : 640}px;top:100px;width:${p.pessoas.length > 1 ? 800 : 640}px;height:900px;border:6px solid var(--tinta);box-shadow:16px 16px 0 var(--tinta);display:flex;flex-direction:column">
+    <div style="background:var(--lima);color:var(--tinta);padding:20px 28px;display:flex;justify-content:space-between;align-items:center">${PX(esc(p.titulo), 56)}<span style="font-size:24px">${p.n}/${p.total}</span></div>
+    <div style="display:flex">${p.pessoas.map((id) => `<img src="${foto(id)}" alt="" style="width:${(p.pessoas.length > 1 ? 788 : 628) / p.pessoas.length}px;height:440px;object-fit:cover">`).join('')}</div>
+    <div style="padding:28px;display:flex;flex-direction:column;gap:20px">
+      ${PX(p.pessoas.map(nomeDe).join(' & '), 72)}
+      ${p.stats.map(([k, v]) => `<div style="display:flex;justify-content:space-between;font-size:32px;border-top:3px solid #fff;padding-top:16px"><span>${k}</span>${PX(v, 32)}</div>`).join('')}
+    </div></div>`;
+
+R.placar = () => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
+  <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>`;
+async function preencherPlacar() {
+  const todos = await lerVotos();
+  const blocos = {};
+  ROTEIRO.filter((p) => COM_RESPOSTA.includes(p.tipo)).forEach((p) => {
+    const vs = todos.filter((v) => v.passo === p.id); const b = (blocos[p.bloco] = blocos[p.bloco] || { ok: 0, n: 0 });
+    b.ok += acertos(p, vs); b.n += vs.length;
+  });
+  const tot = Object.values(blocos).reduce((a, b) => ({ ok: a.ok + b.ok, n: a.n + b.n }), { ok: 0, n: 0 });
+  const el = tela.querySelector('[data-placar]'); if (el) el.textContent = pct(tot.ok, tot.n) + '%';
+  const bl = tela.querySelector('[data-blocos]');
+  if (bl) bl.innerHTML = Object.entries(blocos).map(([n, b]) => `<div><div style="display:flex;justify-content:space-between;font-size:32px"><span>${esc(n)}</span>${PX(pct(b.ok, b.n) + '%', 32)}</div><div style="height:20px;background:rgba(255,255,255,.35);margin-top:8px"><div style="width:${pct(b.ok, b.n)}%;height:20px;background:var(--tinta)"></div></div></div>`).join('');
+}
+
+R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
+  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:560px;top:120px;width:1200px;height:460px;object-fit:contain">
+  <span class="abs pxo" style="left:0;top:590px;width:1920px;text-align:center;font-size:96px;color:#fff">até 2027</span>${narrador(p.narrador)}`;
+
+// ---------- render
+function render() {
+  const p = passo();
+  clearInterval(loopTimer);
+  const html = (R[p.tipo] || R.capa)(p);
+  tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}</div>`;
+  if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
+  if (p.tipo === 'placar') preencherPlacar();
+  if (p.tipo === 'loop') { let i = 0; loopTimer = setInterval(() => { i = (i + 1) % p.imgs.length; const im = tela.querySelector('[data-loop]'); const n = tela.querySelector('[data-loop-n]'); if (im) im.src = p.imgs[i]; if (n) n.textContent = `${i + 1}/${p.imgs.length}`; }, 5000); }
+}
+function atualizaContador() { tela.querySelectorAll('[data-n]').forEach((e) => (e.textContent = votos.length)); }
+setInterval(() => {
+  const p = passo(); const t = tela.querySelector('[data-timer]'); if (!t || !p.tempo) return;
+  const resta = Math.max(0, p.tempo - Math.floor((Date.now() - new Date(estado.aberto_em).getTime()) / 1000));
+  t.textContent = String(resta).padStart(2, '0');
+}, 250);
+
+async function carregarVotos() { votos = VOTAVEIS.includes(passo().tipo) ? await lerVotos(passo().id) : []; }
+
+async function irPara(i) {
+  i = Math.max(0, Math.min(ROTEIRO.length - 1, i));
+  estado = { ...estado, passo: i, fase: 'aberto', aberto_em: new Date().toISOString(), extra: {} };
+  await carregarVotos(); render();
+  await mudarEstado({ passo: i, fase: 'aberto', aberto_em: estado.aberto_em, extra: {} });
+}
+async function alternarRevela() {
+  const p = passo(); if (!VOTAVEIS.includes(p.tipo)) return;
+  await carregarVotos();
+  estado.fase = revelado() ? 'aberto' : 'revelado';
+  let extra = {};
+  if (estado.fase === 'revelado' && p.tipo === 'premio') extra = { sala: true, vencedor: p.modo === 'pessoa' ? (topPessoa()[0] || {}).id || null : null };
+  estado.extra = extra;
+  render();
+  await mudarEstado({ fase: estado.fase, extra });
+}
+
+addEventListener('keydown', async (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') irPara(estado.passo + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') irPara(estado.passo - 1);
+  else if (e.key === ' ') { e.preventDefault(); alternarRevela(); }
+  else if (e.key === 'z') { if (confirm('zerar os votos desta tela?')) { await zerarVotos(passo().id); votos = []; render(); } }
+  else if (e.key === 'f') document.documentElement.requestFullscreen?.();
+  else if (e.key === 'h') { const a = document.getElementById('ajuda'); a.hidden = !a.hidden; }
+});
+
+// ---------- tempo real
+ouvirVotos(async (ev) => {
+  const p = passo(); const row = ev.new && ev.new.passo ? ev.new : ev.old;
+  if (!row || row.passo !== p.id) return;
+  await carregarVotos(); atualizaContador();
+  if (revelado()) render();
+});
+sala(null, {
+  onPresenca: (nomes) => { presentes = nomes.filter((n) => n !== 'telao');
+    const l = tela.querySelector('[data-lista]'); if (l) l.innerHTML = listaPresenca();
+    const n = tela.querySelector('[data-presentes]'); if (n) n.textContent = presentes.length; },
+  onFigurinha: ({ fig }) => {
+    if (!FIGURINHAS.includes(fig)) return;
+    const im = document.createElement('img'); im.className = 'fig'; im.src = `assets/fig/${fig}`; im.alt = '';
+    im.style.left = 80 + Math.random() * 1600 + 'px'; figs.appendChild(im); setTimeout(() => im.remove(), 4200);
+  },
+});
+
+(async () => {
+  const e = await lerEstado(); if (e) estado = { ...estado, ...e };
+  await carregarVotos(); render();
+  document.getElementById('ajuda').hidden = false; setTimeout(() => (document.getElementById('ajuda').hidden = true), 8000);
+})();

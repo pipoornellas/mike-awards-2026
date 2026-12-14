@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap');
+@font-face { font-family: 'px'; src: url('../assets/fonts/CSSargentPixel-Regular.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'pxo'; src: url('../assets/fonts/CSSargentPixel-Outline.woff2') format('woff2'); font-display: block; }
+:root {
+  --lilas: #9f9afb; --azul: #737bff; --lima: #d6fd3a; --nevoa: #d9d9d7; --tinta: #292d28; --branco: #fff;
+  --degrade: linear-gradient(180deg, #d9d9d7 0%, #afb2e9 22%, #8e94f6 45%, #7c83fd 67%, #737bff 100%);
+}
+* { box-sizing: border-box; border-radius: 0 !important; }
+html, body { margin: 0; height: 100%; }
+body { font-family: Inter, sans-serif; color: var(--tinta); background: var(--tinta); }
+.px { font-family: px, sans-serif; font-weight: 400; }
+.pxo { font-family: pxo, sans-serif; font-weight: 400; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; }

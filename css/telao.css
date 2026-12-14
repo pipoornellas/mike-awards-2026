@@ -1,0 +1,33 @@
+body { overflow: hidden; background: #000; }
+#palco { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+#tela, #figs { position: absolute; inset: 0; }
+#figs { pointer-events: none; }
+.tela { position: absolute; inset: 0; background: var(--degrade); overflow: hidden; animation: entra 0.4s steps(4) both; }
+.tela.preta { background: #000; color: var(--nevoa); }
+.faixa { position: absolute; left: 0; top: 0; width: 1920px; height: 44px; background: var(--lima); color: var(--tinta); display: flex; align-items: center; justify-content: center; font-size: 18px; letter-spacing: 0.32em; z-index: 5; }
+.abs { position: absolute; }
+.caixa { background: var(--tinta); color: #fff; }
+.rodape { position: absolute; left: 120px; bottom: 64px; width: 1680px; display: flex; justify-content: space-between; color: #fff; font-size: 28px; }
+.grade { display: grid; gap: 24px; }
+.opcao { display: flex; align-items: center; gap: 32px; padding: 24px 32px; font-size: 44px; }
+.opcao .n { font-family: px; font-size: 64px; width: 64px; line-height: 1; }
+.barra { height: 64px; background: #fff; transition: width 0.6s steps(6); }
+.certa { background: var(--lima) !important; color: var(--tinta) !important; }
+.rosto img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.rosto span { display: block; font-size: 24px; margin-top: 8px; }
+.rosto.certo img { outline: 8px solid var(--lima); }
+.apaga { opacity: 0.35; }
+/* narrador */
+.narr { position: absolute; left: 0; bottom: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 8; }
+.narr img { position: absolute; left: 40px; bottom: 0; width: 210px; height: 280px; object-fit: contain; object-position: bottom; animation: sobe 0.5s steps(5) both; }
+.narr .balao { position: absolute; left: 220px; bottom: 260px; background: var(--tinta); color: #fff; font-family: px; font-size: 36px; line-height: 1; padding: 16px 24px; white-space: nowrap; overflow: hidden; animation: digita 1.2s steps(30) 0.6s both; }
+.narr .rabo { position: absolute; left: 236px; bottom: 240px; width: 20px; height: 10px; background: var(--tinta); }
+.narr .rabo + .rabo { bottom: 230px; width: 10px; }
+@keyframes digita { from { max-width: 0; padding-right: 0; padding-left: 0; } to { max-width: 1600px; } }
+@keyframes sobe { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes entra { from { opacity: 0; } to { opacity: 1; } }
+/* figurinhas */
+.fig { position: absolute; bottom: -200px; width: 160px; height: 160px; object-fit: cover; animation: voa 4s steps(40) forwards; }
+@keyframes voa { to { transform: translateY(-1350px); } }
+#ajuda { position: fixed; left: 16px; bottom: 16px; background: var(--tinta); color: #fff; padding: 12px 16px; font-size: 14px; max-width: 520px; z-index: 50; }
+#ajuda p { margin: 4px 0; }
