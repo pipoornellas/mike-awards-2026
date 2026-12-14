@@ -45,27 +45,27 @@ function telaPasso() {
   } else if (revelado() || travado(p) && !['premio', 'chute'].includes(p.tipo)) {
     corpo = espera('olha pro telão', travado(p) && !revelado() ? 'tempo!' : '');
   } else switch (p.tipo) {
-    case 'opcoes': corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p>${p.opcoes.map((o, i) => `<button type="button" class="btn ${String(meus[p.id]) === String(i) ? 'sel' : ''}" data-voto="${i}">${esc(o)}</button>`).join('')}<span class="dica" style="margin-top:auto">toque para votar. dá pra trocar até o tempo acabar.</span></div>`; break;
+    case 'opcoes': corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p>${p.opcoes.map((o, i) => `<button type="button" class="btn ${String(meus[p.id]) === String(i) ? 'sel' : ''}" data-voto="${i}">${esc(o)}</button>`).join('')}<span class="dica" style="margin-top:12px">toque para votar. dá pra trocar até o tempo acabar.</span></div>`; break;
     case 'quemfez':
       if (p.autor === eu) { corpo = `<div class="corpo" style="justify-content:center"><span style="font-size:16px">${p.n}/${p.total}</span><p class="px" style="font-size:72px;line-height:.95;margin:0">essa é sua</p><p class="dica" style="font-size:18px;margin:0">fica quietinha e vê se o time te reconhece.</p></div>${bandeja()}`; break; }
       corpo = `<div class="corpo"><p class="t36">quem que fez?</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos')}</div>`; break;
     case 'fato': {
       const usados = ROTEIRO.filter((x) => x.tipo === 'fato' && x.id !== p.id).map((x) => meus[x.id]).filter(Boolean);
-      corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total} · cada rosto vale uma vez</span><p class="t36" style="font-size:${p.fato.length > 40 ? 28 : 36}px">${esc(p.fato)}</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos cinco', usados)}<span class="dica" style="margin-top:auto">os apagados você já usou</span></div>`; break; }
+      corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total} · cada rosto vale uma vez</span><p class="t36" style="font-size:${p.fato.length > 40 ? 28 : 36}px">${esc(p.fato)}</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos cinco', usados)}<span class="dica" style="margin-top:12px">os apagados você já usou</span></div>`; break; }
     case 'premio':
       if (p.modo === 'pessoa') { corpo = `<div class="corpo"><p class="t36">${esc(p.categoria)}</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos')}</div>`; break; }
       corpo = `<div class="corpo"><p class="t36">${esc(p.categoria)}</p><label for="resp" style="font-size:14px">sua resposta</label>
         <input id="resp" type="text" maxlength="60" autocomplete="off" value="${esc(meus[p.id] || '')}">
         ${sugestoes().length ? `<span style="font-size:14px">já mandaram</span><div class="chips">${sugestoes().map((s) => `<button type="button" class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
-        <button type="button" class="btn px" data-mandar style="margin-top:auto">${meus[p.id] ? 'trocar' : 'mandar'}</button></div>`; break;
+        <button type="button" class="btn px" data-mandar style="margin-top:12px">${meus[p.id] ? 'trocar' : 'mandar'}</button></div>`; break;
     case 'chute': {
       const v = meus[p.id] ?? Math.round((p.min + p.max) / 2 / p.passo) * p.passo;
       corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p><p class="px" data-val style="font-size:88px;line-height:1;margin:0;color:#fff">${(+v).toLocaleString('pt-BR')}</p>
         <label for="chute" class="dica">arrasta para chutar</label><input id="chute" type="range" min="${p.min}" max="${p.max}" step="${p.passo}" value="${v}">
         <div style="display:flex;justify-content:space-between;font-size:13px;color:#fff"><span>${p.min.toLocaleString('pt-BR')}</span><span>${p.max.toLocaleString('pt-BR')}</span></div>
-        <button type="button" class="btn px" data-cravar style="margin-top:auto">${meus[p.id] != null ? 'trocar o chute' : 'cravar'}</button></div>`; break; }
+        <button type="button" class="btn px" data-cravar style="margin-top:12px">${meus[p.id] != null ? 'trocar o chute' : 'cravar'}</button></div>`; break; }
     case 'erro': corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total} · saiu assim num card?</span><p class="px" style="font-size:${p.palavra.length > 9 ? 44 : 64}px;line-height:1;margin:0;word-break:break-all">${esc(p.palavra)}</p>
-        <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">${['real', 'inventado'].map((t) => `<button type="button" class="btn px ${meus[p.id] === t ? 'sel' : ''}" data-voto="${t}" style="min-height:120px;font-size:48px">${t}</button>`).join('')}</div></div>`; break;
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px">${['real', 'inventado'].map((t) => `<button type="button" class="btn px ${meus[p.id] === t ? 'sel' : ''}" data-voto="${t}" style="min-height:120px;font-size:48px">${t}</button>`).join('')}</div></div>`; break;
     case 'entrada': corpo = espera('você entrou!', 'olha pro telão'); break;
     default: corpo = espera('olha pro telão', '');
   }

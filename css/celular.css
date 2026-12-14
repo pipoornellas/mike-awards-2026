@@ -1,7 +1,7 @@
 body { background: var(--degrade); min-height: 100dvh; }
 #app { min-height: 100dvh; display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; }
 .topo { height: 32px; background: var(--lima); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; letter-spacing: .12em; flex-shrink: 0; }
-.corpo { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+.corpo { flex: 1; padding: 24px 16px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .centro { justify-content: center; align-items: center; text-align: center; }
 .t36 { font-family: px; font-size: 36px; line-height: 1; margin: 0; }
 .dica { font-size: 14px; color: #fff; }
@@ -31,3 +31,17 @@ input[type=range] { width: 100%; accent-color: var(--lima); height: 48px; }
 .acesa { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; background: var(--lima); animation: pisca 0.3s steps(2) 3; }
 .acesa.venceu { background: var(--azul); color: #fff; }
 @keyframes pisca { 50% { opacity: .6; } }
+
+/* movimento (sempre em degraus) */
+.corpo > * { animation: entraCel .32s steps(4) both; }
+.corpo > *:nth-child(2) { animation-delay: .06s; } .corpo > *:nth-child(3) { animation-delay: .12s; }
+.corpo > *:nth-child(4) { animation-delay: .18s; } .corpo > *:nth-child(5) { animation-delay: .24s; } .corpo > *:nth-child(n+6) { animation-delay: .3s; }
+.rostos > * { animation: entraCel .3s steps(3) both; }
+.rostos > *:nth-child(2n) { animation-delay: .05s; } .rostos > *:nth-child(3n) { animation-delay: .1s; }
+.btn, .rosto, .chip, .nome, .bandeja button { transition: transform .12s steps(2); }
+.btn:active, .rosto:active, .chip:active, .nome:active { transform: translate(3px, 3px); }
+.bandeja button:active { transform: scale(1.25); }
+.btn.sel, .rosto.sel img { animation: escolhe .3s steps(3); }
+@keyframes entraCel { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes escolhe { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

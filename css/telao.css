@@ -31,3 +31,39 @@ body { overflow: hidden; background: #000; }
 @keyframes voa { to { transform: translateY(-1350px); } }
 #ajuda { position: fixed; left: 16px; bottom: 16px; background: var(--tinta); color: #fff; padding: 12px 16px; font-size: 14px; max-width: 520px; z-index: 50; }
 #ajuda p { margin: 4px 0; }
+
+/* ---------- movimento: sempre em degraus (steps), nada de easing borrachudo ---------- */
+.tela { background-size: 100% 140%; animation: entra .3s steps(3) both, deriva 14s steps(14) infinite alternate; }
+@keyframes deriva { from { background-position: 0 0; } to { background-position: 0 100%; } }
+.entra { animation: sobeEntra .45s steps(5) both; }
+@keyframes sobeEntra { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .5s steps(5) both; }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+.cresce { transform-origin: left center; animation: cresce .9s steps(9) both; }
+@keyframes cresce { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* faixa correndo */
+.faixa { overflow: hidden; justify-content: flex-start; }
+.faixa .trilho { display: flex; gap: 0; white-space: nowrap; animation: corre 30s linear infinite; }
+.faixa .trilho span { padding: 0 48px; }
+@keyframes corre { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* vida parada */
+.flutua { animation: flutua 1.6s steps(2) infinite alternate; }
+@keyframes flutua { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+.pisca { animation: piscaT 1.2s steps(2) infinite; }
+@keyframes piscaT { 50% { opacity: .35; } }
+.balanca { animation: balanca 3s steps(3) infinite alternate; transform-origin: bottom center; }
+@keyframes balanca { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.chove { animation: chove 1.2s steps(8) both; }
+@keyframes chove { from { transform: translateY(-260px); opacity: 0; } to { transform: none; opacity: 1; } }
+[data-timer].urgente { color: var(--lima); animation: piscaT .5s steps(2) infinite; }
+/* hover (mouse no telão) */
+.opcao, .rosto img, .caixa, .barra { transition: transform .15s steps(3), outline-color .15s steps(2); }
+.opcao:hover { transform: translateX(16px); }
+.rosto:hover img { transform: translateY(-8px); outline: 6px solid var(--lima); }
+.grade > .caixa:hover { transform: translate(-6px, -6px); box-shadow: 6px 6px 0 var(--lima); }
+img:hover.troca { transform: scale(1.02); }
+/* transição entre telas: pixels */
+#trans { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); pointer-events: none; z-index: 40; }
+#trans i { opacity: 0; animation: bloco .75s steps(1) both; }
+@keyframes bloco { 0% { opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
