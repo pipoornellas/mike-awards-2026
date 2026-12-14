@@ -36,6 +36,11 @@ create policy "votar" on votos for insert with check (true);
 create policy "trocar voto" on votos for update using (true);
 create policy "zerar votos" on votos for delete using (true);
 
+-- projetos novos do Supabase não dão acesso automático ao papel público
+grant usage on schema public to anon, authenticated;
+grant select, update on public.estado to anon, authenticated;
+grant select, insert, update, delete on public.votos to anon, authenticated;
+
 -- tempo real nas duas tabelas
 alter publication supabase_realtime add table estado;
 alter publication supabase_realtime add table votos;
