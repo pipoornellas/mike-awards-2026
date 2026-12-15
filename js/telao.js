@@ -9,6 +9,7 @@ let estado = { passo: 0, fase: 'aberto', aberto_em: new Date().toISOString(), ex
 let votos = [];          // votos do passo atual
 let presentes = [];      // nomes conectados
 let loopTimer = null;
+let autoRevelado = -1;   // revela sozinho quando o tempo da pergunta acaba
 
 // ---------- escala do palco 1920×1080
 function escala() {
@@ -329,6 +330,7 @@ setInterval(() => {
   const p = passo(); const t = tela.querySelector('[data-timer]'); if (!t || !p.tempo) return;
   const resta = Math.max(0, p.tempo - Math.floor((Date.now() - new Date(estado.aberto_em).getTime()) / 1000));
   t.textContent = String(resta).padStart(2, '0'); t.classList.toggle('urgente', resta <= 3);
+  if (resta === 0 && !revelado() && autoRevelado !== estado.passo) { autoRevelado = estado.passo; setTimeout(() => { if (!revelado() && passo() === p) alternarRevela(); }, 1200); }
 }, 250);
 
 async function carregarVotos() { votos = VOTAVEIS.includes(passo().tipo) ? await lerVotos(passo().id) : []; }
@@ -351,7 +353,10 @@ async function alternarRevela() {
 }
 
 addEventListener('keydown', async (e) => {
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') irPara(estado.passo + 1);
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+    // em tela de votação, a primeira seta revela o resultado; a segunda vai para a próxima tela
+    if (VOTAVEIS.includes(passo().tipo) && !revelado()) alternarRevela(); else irPara(estado.passo + 1);
+  }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') irPara(estado.passo - 1);
   else if (e.key === ' ') { e.preventDefault(); alternarRevela(); }
   else if (e.key === 'z') { if (confirm('zerar os votos desta tela?')) { await zerarVotos(passo().id); votos = []; render(); } }

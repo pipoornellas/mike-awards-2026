@@ -19,7 +19,7 @@ Site da apresentação: o telão roda no computador e cada pessoa vota pelo celu
 
 | tecla | faz |
 | --- | --- |
-| → | próxima tela (abre a votação dela) |
+| → | avança. Em tela de votação, o primeiro → revela o resultado e o segundo vai para a próxima tela |
 | ← | tela anterior |
 | espaço | revela o resultado / volta para a votação |
 | z | zera os votos da tela atual (para ensaio) |
