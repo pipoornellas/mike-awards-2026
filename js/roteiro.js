@@ -38,12 +38,12 @@ export const CHUVA = [
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio' },
   { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8 },
-  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3 },
+  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3, emoji: '😈' },
   { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4,
     outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
   { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2,
     outros: ['"nenhuma, odeio todos" (2)', 'eca27', 'benjamin constant, nunca reclamaram de nada', 'ufscar aura, divos que fizeram feed de tarô 🥹', 'foc 2026, quem não pede nada', 'delittrus, vem com a d'] },
-  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]] },
+  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' },
 ];
 
 const QUEM_FEZ = [
@@ -72,14 +72,14 @@ const FATOS = [
 ];
 
 const PREMIOS = [
-  { categoria: 'pessoa mais estilosa', modo: 'pessoa' },
-  { categoria: 'criador de gírias e piadas internas', modo: 'pessoa' },
-  { categoria: 'arroz de festa', modo: 'pessoa' },
-  { categoria: 'comediante', modo: 'pessoa' },
-  { categoria: 'atraso do ano', modo: 'pessoa', sub: 'atraso ou personalidade forte?' },
-  { categoria: 'pontualidade do ano', modo: 'pessoa' },
-  { categoria: 'melhor almoço da adri', modo: 'texto' },
-  { categoria: 'item de decoração da sala mais carismático', modo: 'texto' },
+  { categoria: 'pessoa mais estilosa', modo: 'pessoa', narrador: 'cuntyssimo' },
+  { categoria: 'criador de gírias e piadas internas', modo: 'pessoa', narrador: 'falei?' },
+  { categoria: 'arroz de festa', modo: 'pessoa', narrador: 'nois vai desce' },
+  { categoria: 'comediante', modo: 'pessoa', narrador: 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk' },
+  { categoria: 'atraso do ano', modo: 'pessoa', sub: 'atraso ou personalidade forte?', narrador: 'isso são horas???????' },
+  { categoria: 'pontualidade do ano', modo: 'pessoa', narrador: 'dormiu na toy é' },
+  { categoria: 'melhor almoço da adri', modo: 'texto', narrador: 'rafa, cade o tierlist????????' },
+  { categoria: 'item de decoração da sala mais carismático', modo: 'texto', narrador: 'sdds malditinha' },
 ];
 
 const ERROS = [
@@ -95,13 +95,13 @@ const CARDS = [
   { pessoas: ['gabi-mattar'], titulo: 'uma máquina, uma besta enjaulada!', texto: 'maior entrega de cards do ano, cerca de 1 em cada 4. é também quem mais recebeu urgências: 100!',
     stats: [['cards do ano', '~1 em 4'], ['urgências', '100']], narrador: 'bombeira master, obrigado diva' },
   { pessoas: ['rafa'], titulo: 'filma e edita', texto: 'é o bixão memo ein. deu a vida em março: entregou simplesmente 123 cards.',
-    stats: [['cards em março', '123']], narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
+    stats: [['cards em março', '123']], nota: '7 coberturas e partindo para a oitava. boa sorte rafa!', narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
   { pessoas: ['bea'], titulo: 'rainha dos kvs', texto: '55 kvs. você piscou, ela entrega mais um kv fancy chique luxo espacial cunt smart líquido moderno fresh 4d refinado crispy bonito priti.',
-    stats: [['kvs', '55']], narrador: 'palmas pra ela, ela é foda…' },
+    stats: [['kvs', '55'], ['ônibus quebrados', '8'], ['pôsteres criados', 'vários']], narrador: 'palmas pra ela, ela é foda…' },
   { pessoas: ['brunao'], titulo: 'rei dos reels', texto: 'mais de 90 reels, entre animados e filmados. quase 1 em cada 5 cards dele foi urgente.',
     stats: [['reels', '90+'], ['urgentes', '~1 em 5']], narrador: 'pode reclamar, bruno, você merece' },
   { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer telão lindo, com 46 (chupa jp).',
-    stats: [['telões', '46']], narrador: 'tinha até esquecido o que era um kv né kkkk' },
+    stats: [['telões', '46'], ['reels', '30']], narrador: 'tinha até esquecido o que era um kv né kkkk' },
   { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', texto: 'pedro e nena mal chegaram e cresceram muito no segundo semestre: de setembro a dezembro foi o pico deles.',
     stats: [['pico', 'set a dez']], narrador: 'divaram muito, crianças, sigam assim <3' },
   { pessoas: ['jp'], titulo: 'keep in motion', texto: 'maior número de cards de um designer num dia só: 23. também é quem mais fez telão: 58.',
@@ -115,21 +115,21 @@ const CHUTES = {
   pontos: { pergunta: 'quantos pontos o time produziu em 2026?', real: 867, sufixo: ' mil', min: 0, max: 2000, passo: 10, unidade: 'mil pontos produzidos',
     texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
   urgencias: { pergunta: 'quantas urgências foram aprovadas em 2026?', real: 427, min: 0, max: 1000, passo: 5, unidade: 'urgências aprovadas',
-    texto: 'mais ou menos 1 em cada 8 cards.' },
+    texto: 'mais ou menos 1 em cada 8 cards.', narrador: 'se tudo é urgente, nada é urgente' },
   dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 150, passo: 1, unidade: 'pedidos num dia só',
     texto: 'oh abre alas! 11 de fevereiro, a quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 };
 
 // o ano em números que não vira chute
 const NUMEROS = [
-  { numero: 232, unidade: 'kvs entregues', texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.' },
+  { numero: 232, unidade: 'kvs entregues', texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.', narrador: 'É KV KRA K7 NÓSSASINHORA' },
 ];
 
 // dados curiosos (1 slide por tópico)
 const CURIOSOS = [
-  { titulo: 'pedidos de madrugada', blocos: [['201', 'pedidos criados entre meia-noite e 6h'], ['178', 'pedidos depois das 22h'], ['15h', 'o horário com mais pedidos'], ['terça', 'o dia em que mais se pede']] },
+  { titulo: 'pedidos de madrugada', blocos: [['201', 'pedidos criados entre meia-noite e 6h'], ['178', 'pedidos depois das 22h'], ['15h', 'o horário com mais pedidos'], ['terça', 'o dia em que mais se pede']], narrador: 'só trabalha sexta quem é desorganizado, né rafa' },
   { titulo: 'a turma que mais pediu', destaque: ['espm 26.2', '142 cards'], lista: [['ibmec 2026', '114'], ['fmj 53', '109'], ['direito puc 26', '108']] },
-  { titulo: 'as turmas com mais alterações', blocos: [['fmj 53', '26 alterações'], ['espm 26.2', '26 alterações']], texto: 'empate técnico.' },
+  { titulo: 'as turmas com mais alterações', blocos: [['fmj 53', '26 alterações'], ['espm 26.2', '26 alterações']], texto: 'empate técnico.', narrador: 'nessa altura do campeonato a espm deve ter passado.... preguiça de abrir o NFB pra ver....' },
 ];
 
 const P = [];
@@ -150,7 +150,7 @@ P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª t
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
   imgs: ['espm-encore-bea', 'espm-encore-bruno', 'espm-bea', 'espm-bruno', 'espm-rafa'].map((n) => `assets/encore/${n}.jpg`) });
 
-P.push({ id: 'placar-1', tipo: 'placar' });
+P.push({ id: 'placar-1', tipo: 'placar', narrador: 'caracas' });
 
 // 2ª temporada
 P.push({ id: 'temporada-2', tipo: 'titulo', faixa: '2ª temporada', titulo: '2ª temporada', sub: 'os de verdade, prêmios e números legais.' });
@@ -161,7 +161,7 @@ const embaralha = (lista, semente) => { const a = [...lista]; let x = semente * 
   return a; };
 FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato', bloco: 'os de verdade', n: i + 1, total: FATOS.length, fato, correta: pessoa,
   ordem: embaralha(PESSOAS.map((x) => x.id), i + 7) }));
-P.push({ id: 'placar-2', tipo: 'placar' });
+P.push({ id: 'placar-2', tipo: 'placar', narrador: 'pooorra..........' });
 P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
 PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
@@ -182,7 +182,7 @@ P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim
-P.push({ id: 'placar', tipo: 'placar' });
+P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.' });
 P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;

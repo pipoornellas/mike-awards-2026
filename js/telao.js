@@ -25,7 +25,7 @@ addEventListener('resize', escala); escala();
 const PX = (t, s, extra = '') => `<span class="px" style="font-size:${s}px;line-height:1;${extra}">${t}</span>`;
 const faixa = (t) => `<div class="faixa"><div class="trilho">${Array(12).fill(`<span>${esc(t)}</span>`).join('')}</div></div>`;
 const CONTA = (n, s, extra = '') => `<span class="px" data-conta="${n}" style="font-size:${s}px;line-height:1;${extra}">0</span>`;
-const narrador = (t) => t ? `<div class="narr"><img src="assets/ui/mike-3d.png" alt=""><div class="balao">${esc(t)}</div><div class="rabo"></div><div class="rabo"></div></div>` : '';
+const narrador = (t, baixo) => t ? `<div class="narr${baixo ? ' baixo' : ''}"><img src="assets/ui/mike-3d.png" alt=""><div class="balao">${esc(t)}</div><div class="rabo"></div><div class="rabo"></div></div>` : '';
 const passo = () => ROTEIRO[estado.passo] || ROTEIRO[0];
 const revelado = () => estado.fase === 'revelado';
 const votantes = (p) => PESSOAS.length - (p.tipo === 'quemfez' ? 1 : 0);
@@ -186,10 +186,13 @@ R.premio = (p) => {
           ${t.img ? `<img src="${t.img}" alt="" style="width:${w ? 400 : 340}px;height:${w ? 400 : 340}px;object-fit:cover">` : ''}
           ${PX(esc(t.nome), w ? (t.img ? 80 : 64) : (t.img ? 56 : 44))}
           <span style="font-size:28px">${t.n} votos</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
-    </div>`;
+    </div>${narrador(p.narrador, true)}`;
 };
 
-R.chuva = (p) => {
+R.chuva = (p) => chuvaBase(p) + narrador(p.narrador, true) + (p.emoji ? emojis(p.emoji) : '');
+const emojis = (e) => [[1560, 80, 150], [1300, 620, 200], [1690, 660, 140], [880, 720, 120], [300, 640, 110], [1120, 110, 100]]
+  .map(([x, y, t], k) => `<span class="abs ${k % 2 ? 'flutua' : 'balanca'}" style="left:${x}px;top:${y}px;font-size:${t}px;line-height:1">${e}</span>`).join('');
+const chuvaBase = (p) => {
   const votos = (n) => n ? `<span style="font-size:32px;color:#fff">${n} votos</span>` : '';
   const outros = (l, w) => l ? `<div style="display:flex;flex-wrap:wrap;gap:14px 20px;max-width:${w}px;font-size:30px;line-height:1.25;color:#fff">${l.map((t) => `<span style="border:2px solid rgba(255,255,255,.6);padding:8px 16px">${esc(t)}</span>`).join('')}</div>` : '';
   const topo = `${faixa('chuva de prêmios')}
@@ -200,7 +203,7 @@ R.chuva = (p) => {
       ${p.itens.map((t) => `<div class="caixa" style="padding:28px 32px;font-size:36px;line-height:1.25">${esc(t)}</div>`).join('')}
     </div>`;
   if (p.modo === 'pessoas') return `${topo}
-    <div class="abs" style="left:120px;top:300px;display:flex;gap:64px;align-items:flex-end">
+    <div class="abs" style="left:340px;top:280px;display:flex;gap:64px;align-items:flex-end">
       ${p.top.map(([id, n], i) => `<div style="display:flex;flex-direction:column;gap:14px">
         <img src="${foto(id)}" alt="" style="width:${i ? 380 : 480}px;height:${i ? 380 : 480}px;object-fit:cover;${i ? '' : 'outline:8px solid var(--lima)'}">
         <div style="display:flex;align-items:baseline;gap:20px">${PX(`${i + 1}º`, i ? 72 : 104, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(id)), i ? 56 : 80)}</div>${votos(n)}</div>`).join('')}
@@ -239,7 +242,7 @@ R.curioso = (p) => `${faixa('números legais')}
   ${p.destaque ? `<div class="abs" style="left:120px;top:340px;display:flex;flex-direction:column;gap:12px"><div class="pop" style="background:var(--lima);padding:24px 40px;align-self:flex-start">${PX(esc(p.destaque[0]), 140)}</div>${PX(esc(p.destaque[1]), 72, 'color:#fff')}</div>` : ''}
   ${p.lista ? `<div class="abs" style="left:1200px;top:420px;width:600px;display:flex;flex-direction:column;gap:20px"><span style="font-size:28px">depois vêm</span>${p.lista.map(([t, n]) => `<div style="display:flex;justify-content:space-between;font-size:44px;border-top:3px solid var(--tinta);padding-top:12px"><span>${esc(t)}</span>${CONTA(+n, 44)}</div>`).join('')}</div>` : ''}
   ${p.texto ? `<span class="abs" style="left:120px;top:${p.blocos ? 760 : 640}px;font-size:44px;color:#fff">${esc(p.texto)}</span>` : ''}
-  ${narrador(p.narrador)}`;
+  ${narrador(p.narrador, true)}`;
 
 R.chute = (p) => {
   const reg = (v) => ((v - p.min) / (p.max - p.min)) * 1680;
@@ -318,6 +321,7 @@ R.card = (p) => {
     <div style="padding:28px;display:flex;flex-direction:column;gap:18px">
       ${PX(p.pessoas.map(nomeDe).join(' & '), 72)}
       ${p.stats.map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;border-top:3px solid #fff;padding-top:14px"><span>${esc(k)}</span>${PX(esc(v), 48)}</div>`).join('')}
+      ${p.nota ? `<span style="font-size:28px;line-height:1.3;border-top:3px solid #fff;padding-top:14px">${esc(p.nota)}</span>` : ''}
     </div></div>
   <div class="abs" style="left:${w + 220}px;top:140px;width:${1800 - w - 220}px;display:flex;flex-direction:column;gap:40px">
     ${PX(esc(p.titulo), p.titulo.length > 22 ? 96 : 128, 'line-height:.95')}
@@ -326,8 +330,8 @@ R.card = (p) => {
   ${p.narrador ? `<div class="narr" style="left:${w + 100}px;width:${1920 - w - 100}px"><img src="assets/ui/mike-3d.png" alt=""><div class="balao" style="white-space:normal;max-width:${1920 - w - 420}px">${esc(p.narrador)}</div><div class="rabo"></div><div class="rabo"></div></div>` : ''}`;
 };
 
-R.placar = () => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
-  <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>`;
+R.placar = (p) => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
+  <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>${narrador(p.narrador)}`;
 async function preencherPlacar() {
   const todos = await lerVotos();
   const blocos = {};
@@ -354,7 +358,17 @@ function render() {
   animar();
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
-  if (p.tipo === 'loop') { let i = 0; loopTimer = setInterval(() => { i = (i + 1) % p.imgs.length; const im = tela.querySelector('[data-loop]'); const n = tela.querySelector('[data-loop-n]'); if (im) { im.src = p.imgs[i]; im.classList.remove('pop'); void im.offsetWidth; im.classList.add('pop'); } if (n) n.textContent = `${i + 1}/${p.imgs.length}`; }, 5000); }
+  if (p.tipo === 'loop') {
+    let i = 0; const pre = p.imgs.map((src) => { const im = new Image(); im.src = src; return im; });
+    loopTimer = setInterval(() => {
+      const j = (i + 1) % p.imgs.length;
+      Promise.resolve(pre[j].decode ? pre[j].decode() : null).catch(() => {}).then(() => {
+        if (passo() !== p) return;
+        transicao(() => { i = j; const im = tela.querySelector('[data-loop]'); const n = tela.querySelector('[data-loop-n]');
+          if (im) im.src = p.imgs[i]; if (n) n.textContent = `${i + 1}/${p.imgs.length}`; });
+      });
+    }, 5000);
+  }
 }
 // entrada em cascata + números contando
 function animar() {
