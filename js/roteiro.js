@@ -75,13 +75,36 @@ const ERROS = [
 ];
 
 const CARDS = [
-  { pessoas: ['gabi-mattar'], titulo: 'máquina', stats: [['cards', '~1 em 4'], ['urgências', '100']] },
-  { pessoas: ['rafa'], titulo: 'filma e edita', stats: [['cards em março', '123']] },
-  { pessoas: ['bea'], titulo: 'rainha dos kvs', stats: [['kvs', '55']] },
-  { pessoas: ['brunao'], titulo: 'rei dos reels', stats: [['reels', '90+'], ['urgentes', '~1 em 5']] },
-  { pessoas: ['gabi-nacif'], titulo: 'domou a espm', stats: [['telões', '46'], ['jp', 'chupa']] },
-  { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', stats: [['pico', 'set a dez']] },
-  { pessoas: ['jp'], titulo: 'keep in motion', stats: [['cards num dia', '23'], ['telões', '58']] },
+  { pessoas: ['gabi-mattar'], titulo: 'uma máquina, uma besta enjaulada!', texto: 'maior entrega de cards do ano, cerca de 1 em cada 4. é também quem mais recebeu urgências: 100!',
+    stats: [['cards do ano', '~1 em 4'], ['urgências', '100']], narrador: 'bombeira master, obrigado diva' },
+  { pessoas: ['rafa'], titulo: 'filma e edita', texto: 'é o bixão memo ein. deu a vida em março: entregou simplesmente 123 cards.',
+    stats: [['cards em março', '123']], narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
+  { pessoas: ['bea'], titulo: 'rainha dos kvs', texto: '55 kvs. você piscou, ela entrega mais um kv fancy chique luxo espacial cunt smart líquido moderno fresh 4d refinado crispy bonito priti.',
+    stats: [['kvs', '55']], narrador: 'palmas pra ela, ela é foda…' },
+  { pessoas: ['brunao'], titulo: 'rei dos reels', texto: 'mais de 90 reels, entre animados e filmados. quase 1 em cada 5 cards dele foi urgente.',
+    stats: [['reels', '90+'], ['urgentes', '~1 em 5']], narrador: 'pode reclamar, bruno, você merece' },
+  { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer telão lindo, com 46 (chupa jp).',
+    stats: [['telões', '46']], narrador: 'tinha até esquecido o que era um kv né kkkk' },
+  { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', texto: 'pedro e nena mal chegaram e cresceram muito no segundo semestre: de setembro a dezembro foi o pico deles.',
+    stats: [['pico', 'set a dez']], narrador: 'divaram muito, crianças, sigam assim <3' },
+  { pessoas: ['jp'], titulo: 'keep in motion', texto: 'maior número de cards de um designer num dia só: 23. também é quem mais fez telão: 58.',
+    stats: [['cards num dia', '23'], ['telões', '58']], narrador: 'ok pessoal, aqui podemos ver que ele só farmou telão… valeu jp' },
+];
+
+// números legais: o ano em números (1 slide por tópico)
+const NUMEROS = [
+  { numero: 3481, unidade: 'cards', texto: 'cerca de 300 por mês e uns 15 por dia útil.' },
+  { numero: 867, sufixo: ' mil', unidade: 'pontos produzidos', texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
+  { numero: 232, unidade: 'kvs entregues', texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.' },
+  { numero: 427, unidade: 'urgências aprovadas', texto: 'mais ou menos 1 em cada 8 cards.' },
+];
+
+// dados curiosos (1 slide por tópico)
+const CURIOSOS = [
+  { titulo: 'pedidos de madrugada', blocos: [['201', 'pedidos criados entre meia-noite e 6h'], ['178', 'pedidos depois das 22h'], ['15h', 'o horário com mais pedidos'], ['terça', 'o dia em que mais se pede']] },
+  { titulo: 'a turma que mais pediu', destaque: ['espm 26.2', '142 cards'], lista: [['ibmec 2026', '114'], ['fmj 53', '109'], ['direito puc 26', '108']] },
+  { titulo: 'as turmas com mais alterações', blocos: [['fmj 53', '26 alterações'], ['espm 26.2', '26 alterações']], texto: 'empate técnico.' },
+  { titulo: 'oh abre alas!', destaque: ['11 de fevereiro', '56 pedidos num dia só'], texto: 'foi na quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 ];
 
 const P = [];
@@ -107,13 +130,14 @@ PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', i }));
 
 // números legais
-P.push({ id: 'num-abertura', tipo: 'num-abertura' });
+NUMEROS.forEach((n, i) => P.push({ id: 'numero-' + i, tipo: 'numero', n: i + 1, total: NUMEROS.length, ...n }));
 P.push({ id: 'chute-cards', tipo: 'chute', pergunta: 'quantos cards o time fez em 2026?', real: 3481, min: 0, max: 6000, passo: 50,
   premio: 'quem cravar ganha day off no aniversário' });
 P.push({ id: 'top-categorias', tipo: 'top-categorias' });
-P.push({ id: 'dados-curiosos', tipo: 'dados-curiosos', narrador: 'ninguém tá puro' });
+CURIOSOS.forEach((c, i) => P.push({ id: 'curioso-' + i, tipo: 'curioso', n: i + 1, total: CURIOSOS.length, ...c }));
 ERROS.forEach((e, i) => P.push({ id: 'erro-' + i, tipo: 'erro', bloco: 'escreveu errado', n: i + 1, total: ERROS.length, ...e, correta: e.real ? 'real' : 'inventado' }));
 P.push({ id: 'einstein', tipo: 'einstein' });
+P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' });
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim

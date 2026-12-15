@@ -180,10 +180,22 @@ R.chuva = (p) => {
 };
 
 const bloco = (big, small) => `<div class="caixa" style="padding:28px;display:flex;flex-direction:column;gap:10px">${PX(big, 80)}<span style="font-size:28px;line-height:1.3">${small}</span></div>`;
-R['num-abertura'] = () => `${faixa('números legais')}
-  <div class="abs" style="left:120px;top:140px">${CONTA(3481, 340, 'line-height:.9')}<span style="display:block;font-size:48px;margin-top:8px">cards em 2026 · ~300 por mês · ~15 por dia útil</span></div>
-  <div class="abs grade" style="left:120px;top:680px;width:1680px;grid-template-columns:repeat(4,minmax(0,1fr))">
-    ${bloco('150+', 'turmas')}${bloco('867 mil', 'pontos. vale um playstation?')}${bloco(CONTA(232, 80), 'kvs (36 só em julho)')}${bloco(CONTA(427, 80), 'urgências (~1 em 8)')}</div>`;
+R.numero = (p) => `${faixa('números legais')}
+  <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:32px">o ano em números</span>${PX(`${p.n}/${p.total}`, 56)}</div>
+  <div class="abs" style="left:120px;top:220px;width:1680px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:32px">${CONTA(p.numero, 360, 'line-height:.9')}${p.sufixo ? PX(p.sufixo, 200, 'line-height:.9') : ''}</div>
+    ${PX(esc(p.unidade), 96, 'color:#fff')}
+    <span style="font-size:44px;line-height:1.3;max-width:1300px">${esc(p.texto)}</span>
+  </div>${narrador(p.narrador)}`;
+
+R.curioso = (p) => `${faixa('números legais')}
+  <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:32px">dados curiosos</span>${PX(`${p.n}/${p.total}`, 56)}</div>
+  ${PX(esc(p.titulo), 120, 'position:absolute;left:120px;top:180px;width:1680px;line-height:.95')}
+  ${p.blocos ? `<div class="abs grade" style="left:120px;top:400px;width:1680px;grid-template-columns:repeat(${p.blocos.length},minmax(0,1fr))">${p.blocos.map(([b, s]) => `<div class="caixa" style="padding:40px;display:flex;flex-direction:column;gap:16px">${/^\d+$/.test(b) ? CONTA(+b, 120) : PX(esc(b), 96)}<span style="font-size:32px;line-height:1.3">${esc(s)}</span></div>`).join('')}</div>` : ''}
+  ${p.destaque ? `<div class="abs" style="left:120px;top:340px;display:flex;flex-direction:column;gap:12px"><div class="pop" style="background:var(--lima);padding:24px 40px;align-self:flex-start">${PX(esc(p.destaque[0]), 140)}</div>${PX(esc(p.destaque[1]), 72, 'color:#fff')}</div>` : ''}
+  ${p.lista ? `<div class="abs" style="left:1200px;top:420px;width:600px;display:flex;flex-direction:column;gap:20px"><span style="font-size:28px">depois vêm</span>${p.lista.map(([t, n]) => `<div style="display:flex;justify-content:space-between;font-size:44px;border-top:3px solid var(--tinta);padding-top:12px"><span>${esc(t)}</span>${CONTA(+n, 44)}</div>`).join('')}</div>` : ''}
+  ${p.texto ? `<span class="abs" style="left:120px;top:${p.blocos ? 760 : 640}px;font-size:44px;color:#fff">${esc(p.texto)}</span>` : ''}
+  ${narrador(p.narrador)}`;
 
 R.chute = (p) => {
   const reg = (v) => ((v - p.min) / (p.max - p.min)) * 1680;
@@ -212,16 +224,6 @@ R['top-categorias'] = () => {
       ${cat.map(([n, v], i) => `<div style="display:flex;align-items:center;gap:24px;height:60px"><span style="width:440px;font-size:30px">${n}</span><div class="cresce" style="animation-delay:${i * 90}ms;width:${(v / 975) * 1000}px;height:44px;background:${i ? 'var(--tinta)' : 'var(--lima)'}"></div>${CONTA(v, 44)}</div>`).join('')}
     </div>`;
 };
-
-R['dados-curiosos'] = (p) => `${faixa('números legais')}${PX('dados curiosos', 96, 'position:absolute;left:120px;top:100px')}
-  <div class="abs grade" style="left:120px;top:250px;width:1000px;grid-template-columns:repeat(2,minmax(0,1fr))">
-    ${bloco(CONTA(201, 80), 'pedidos entre 0h e 6h')}${bloco(CONTA(178, 80), 'pedidos depois das 22h')}${bloco('15h', 'o horário de pico. de terça.')}${bloco(CONTA(56, 80), 'pedidos num dia só: 11 de fevereiro<br>pré carnaval que fala né')}
-  </div>
-  <div class="abs" style="left:1200px;top:250px;width:600px;display:flex;flex-direction:column;gap:16px">
-    <span style="font-size:28px">turmas que mais pediram</span>
-    ${[['espm 26.2', 142], ['ibmec 2026', 114], ['fmj 53', 109], ['direito puc 26', 108]].map(([t, n]) => `<div style="display:flex;justify-content:space-between;font-size:36px"><span>${t}</span>${PX(n, 36)}</div>`).join('')}
-    <span style="font-size:28px;margin-top:24px">mais alterações: fmj 53 e espm 26.2, 26 cada</span>
-  </div>${narrador(p.narrador)}`;
 
 R.erro = (p) => {
   const c = contar(votos), total = votos.length;
@@ -258,15 +260,22 @@ R.einstein = () => {
     <div class="abs" style="left:120px;bottom:64px;display:flex;align-items:baseline;gap:24px;color:#fff">${PX('1 em cada 11', 72)}<span style="font-size:32px">títulos da turma saiu com o nome errado</span></div>`;
 };
 
-R.card = (p) => `${faixa('designers 2026')}
-  <span class="abs pxo" style="left:120px;top:120px;font-size:72px">carta do ano</span>
-  <div class="abs caixa" style="left:${p.pessoas.length > 1 ? 560 : 640}px;top:100px;width:${p.pessoas.length > 1 ? 800 : 640}px;height:900px;border:6px solid var(--tinta);box-shadow:16px 16px 0 var(--tinta);display:flex;flex-direction:column">
-    <div style="background:var(--lima);color:var(--tinta);padding:20px 28px;display:flex;justify-content:space-between;align-items:center">${PX(esc(p.titulo), 56)}<span style="font-size:24px">${p.n}/${p.total}</span></div>
-    <div style="display:flex">${p.pessoas.map((id) => `<img src="${foto(id)}" alt="" style="width:${(p.pessoas.length > 1 ? 788 : 628) / p.pessoas.length}px;height:440px;object-fit:cover">`).join('')}</div>
-    <div style="padding:28px;display:flex;flex-direction:column;gap:20px">
+R.card = (p) => {
+  const dupla = p.pessoas.length > 1, w = dupla ? 760 : 600;
+  return `${faixa('os designers · um prêmio pra cada')}
+  <div class="abs caixa pop" style="left:120px;top:96px;width:${w}px;height:900px;border:6px solid var(--tinta);box-shadow:16px 16px 0 var(--lima);display:flex;flex-direction:column">
+    <div style="background:var(--lima);color:var(--tinta);padding:16px 24px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px;letter-spacing:.12em">prêmio</span><span style="font-size:22px">${p.n}/${p.total}</span></div>
+    <div style="display:flex">${p.pessoas.map((id) => `<img src="${foto(id)}" alt="" style="width:${(w - 12) / p.pessoas.length}px;height:440px;object-fit:cover">`).join('')}</div>
+    <div style="padding:28px;display:flex;flex-direction:column;gap:18px">
       ${PX(p.pessoas.map(nomeDe).join(' & '), 72)}
-      ${p.stats.map(([k, v]) => `<div style="display:flex;justify-content:space-between;font-size:32px;border-top:3px solid #fff;padding-top:16px"><span>${k}</span>${PX(v, 32)}</div>`).join('')}
-    </div></div>`;
+      ${p.stats.map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;border-top:3px solid #fff;padding-top:14px"><span>${esc(k)}</span>${PX(esc(v), 48)}</div>`).join('')}
+    </div></div>
+  <div class="abs" style="left:${w + 220}px;top:140px;width:${1800 - w - 220}px;display:flex;flex-direction:column;gap:40px">
+    ${PX(esc(p.titulo), p.titulo.length > 22 ? 96 : 128, 'line-height:.95')}
+    <span style="font-size:44px;line-height:1.35;color:#fff">${esc(p.texto)}</span>
+  </div>
+  ${p.narrador ? `<div class="narr" style="left:${w + 100}px;width:${1920 - w - 100}px"><img src="assets/ui/mike-3d.png" alt=""><div class="balao" style="white-space:normal;max-width:${1920 - w - 420}px">${esc(p.narrador)}</div><div class="rabo"></div><div class="rabo"></div></div>` : ''}`;
+};
 
 R.placar = () => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
   <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>`;
