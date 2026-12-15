@@ -37,7 +37,7 @@ const QUEM_FEZ = [
   { autor: 'gabi-nacif', img: 'assets/ids/gabi-nacif.jpg', formato: 'cheia' },
   { autor: 'pedro', img: 'assets/ids/pedro.jpg', formato: 'cheia' },
   { autor: 'nena', img: 'assets/ids/nena.jpg', formato: 'cheia' },
-  { autor: 'jp', img: 'assets/ids/jp-telao.jpg', formato: 'telao' },
+  { autor: 'jp', img: 'assets/ids/jp-telao.jpg', video: 'assets/ids/jp-telao.mp4', formato: 'telao' },
   { autor: 'felipe', img: 'assets/ids/poster.jpg', formato: 'poster', narrador: 'pAi......' },
 ];
 

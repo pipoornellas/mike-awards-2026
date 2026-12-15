@@ -96,10 +96,14 @@ R['lacre-feed'] = () => `<img class="abs" src="assets/toy/toy-fundo.jpg" alt="" 
     <p class="px" style="margin:0;font-size:132px;line-height:.9;color:var(--lima)">duplinha na voz!</p>
   </div>`;
 
+// id em vídeo (mudo, em loop, como um gif) ou imagem
+const midia = (p, estilo) => p.video
+  ? `<video class="abs" src="${p.video}" poster="${p.img}" autoplay muted loop playsinline style="${estilo}"></video>`
+  : `<img class="abs" src="${p.img}" alt="" style="${estilo}">`;
 R.quemfez = (p) => {
   const total = votos.length, ok = acertos(p);
   if (revelado()) return `${faixa('quem que fez?')}
-    ${p.formato === 'poster' ? `<img class="abs" src="${p.img}" alt="" style="left:120px;top:150px;height:880px;width:auto">` : `<img class="abs" src="${p.img}" alt="" style="left:120px;top:225px;width:1120px;height:630px;object-fit:cover;background:var(--tinta)">`}
+    ${p.formato === 'poster' ? `<img class="abs" src="${p.img}" alt="" style="left:120px;top:150px;height:880px;width:auto">` : midia(p, 'left:120px;top:225px;width:1120px;height:630px;object-fit:cover;background:var(--tinta)')}
     <div class="abs" style="left:1320px;top:150px;width:480px;display:flex;flex-direction:column;gap:20px">
       <img class="pop" src="${foto(p.autor)}" alt="" style="width:480px;height:480px;object-fit:cover;animation-delay:.3s">
       <span class="px" style="font-size:120px;line-height:.95;color:var(--lima)">foi ${p.autor === 'felipe' || p.autor === 'brunao' || p.autor === 'jp' || p.autor === 'rafa' || p.autor === 'pedro' ? 'o' : 'a'} ${esc(nomeDe(p.autor))}!</span>
@@ -108,7 +112,7 @@ R.quemfez = (p) => {
   const selo = `<div class="abs caixa" style="right:40px;bottom:40px;padding:16px 28px;display:flex;gap:20px;align-items:center;font-size:28px">${PX('vota no celular', 40)}<span>${contador(p)}</span></div>`;
   if (p.formato === 'cheia') return `<img class="abs" src="${p.img}" alt="" style="inset:0;width:100%;height:100%;object-fit:cover">${faixa('quem que fez?')}${selo}`;
   if (p.formato === 'telao') return `${faixa('quem que fez?')}
-    <img class="abs" src="${p.img}" alt="" style="left:0;top:210px;width:1920px;height:659px;object-fit:cover">
+    ${midia(p, 'left:0;top:210px;width:1920px;height:659px;object-fit:cover')}
     <div class="abs" style="left:120px;top:869px;width:1680px;height:211px;display:flex;align-items:center;justify-content:space-between"><span class="pxo" style="font-size:72px;color:var(--lima)">vota no celular</span><span style="font-size:28px;color:#fff">${contador(p)}</span></div>`;
   return `${faixa('quem que fez?')}
     <img class="abs" src="assets/ui/mike-silhueta-lilas.svg" alt="" style="left:-120px;top:220px;width:760px;height:960px;opacity:.55">
