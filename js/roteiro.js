@@ -121,11 +121,13 @@ P.push({ id: 'entrada', tipo: 'entrada' });
 
 // 1ª temporada
 P.push({ id: 'temporada-1', tipo: 'titulo', faixa: '1ª temporada', titulo: '1ª temporada', sub: 'maior lacre, quem que fez? e a id queridinha.' });
+P.push({ id: 'lacre-titulo', tipo: 'titulo', num: 1, faixa: '1ª temporada', titulo: 'maior lacre', sub: '3 opções, uma correta. vota no celular.' });
 P.push({ id: 'lacre', tipo: 'opcoes', bloco: 'maior lacre', faixa: '1ª temporada', pergunta: 'qual foi o maior lacre de 2026?',
   opcoes: ['malévola no egito', 'show do tim maia no novo anhangabaú', 'nova id da toy!'], correta: 2, tempo: 10 });
 P.push({ id: 'lacre-feed', tipo: 'lacre-feed' });
-P.push({ id: 'quemfez-titulo', tipo: 'titulo', faixa: '1ª temporada', titulo: 'quem que fez?', sub: 'uma id por vez. vota em quem você acha que fez.' });
+P.push({ id: 'quemfez-titulo', tipo: 'titulo', num: 2, faixa: '1ª temporada', titulo: 'quem que fez?', sub: 'uma id por vez. vota em quem você acha que fez.' });
 QUEM_FEZ.forEach((q, i) => P.push({ id: 'qf-' + q.autor, tipo: 'quemfez', bloco: 'quem que fez?', n: i + 1, total: QUEM_FEZ.length, ...q, correta: q.autor }));
+P.push({ id: 'queridinha-titulo', tipo: 'titulo', num: 3, faixa: '1ª temporada', titulo: 'id queridinha', sub: '(entre nós) 10 segundos pra responder.' });
 P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª temporada', pergunta: 'qual turma tem a id queridinha de 2026?', sub: '(entre nós)',
   opcoes: ['espm 27.2 encore', 'espm 26.2', 'ibmec 2026', 'fmj 53'], correta: 0, tempo: 10, narrador: 'somos todos viúvos e viúvas' });
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
@@ -135,14 +137,15 @@ P.push({ id: 'placar-1', tipo: 'placar' });
 
 // 2ª temporada
 P.push({ id: 'temporada-2', tipo: 'titulo', faixa: '2ª temporada', titulo: '2ª temporada', sub: 'os de verdade, prêmios e números legais.' });
-P.push({ id: 'verdade-titulo', tipo: 'titulo', faixa: '2ª temporada', titulo: 'os de verdade eu sei quem são', sub: 'você conhece seu amigo? cada rosto vale uma vez.' });
+P.push({ id: 'verdade-titulo', tipo: 'titulo', num: 4, faixa: '2ª temporada', titulo: 'os de verdade eu sei quem são', sub: 'você conhece seu amigo? cada rosto vale uma vez.' });
 FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato', bloco: 'os de verdade', n: i + 1, total: FATOS.length, fato, correta: pessoa }));
 P.push({ id: 'placar-2', tipo: 'placar' });
-P.push({ id: 'premios-titulo', tipo: 'titulo', faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
+P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
 PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', i }));
 
 // números legais: abre com o chute, que já entrega o número na revelação
+P.push({ id: 'numeros-titulo', tipo: 'titulo', num: 6, faixa: 'números legais', titulo: 'números legais', sub: 'chuta primeiro, descobre depois.' });
 const chute = (k) => P.push({ id: 'chute-' + k, tipo: 'chute', bloco: 'chutes', ...CHUTES[k] });
 chute('cards');
 chute('pontos');

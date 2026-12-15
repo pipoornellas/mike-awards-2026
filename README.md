@@ -25,6 +25,9 @@ Site da apresentação: o telão roda no computador e cada pessoa vota pelo celu
 | z | zera os votos da tela atual (para ensaio) |
 | f | tela cheia |
 | h | mostra ou esconde a ajuda |
+| 1–9, 0 | o apresentador (felipe) vota: opções na ordem; pessoas: 1 felipe, 2 bea, 3 brunão, 4 gabi mattar, 5 isa, 6 gabi nacif, 7 rafa, 8 jp, 9 pedro, 0 nena |
+| r / i | voto em real / inventado |
+| v | digita o chute ou a resposta de texto |
 
 ## Antes do evento
 

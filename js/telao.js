@@ -1,6 +1,6 @@
 import { ROTEIRO, PESSOAS, CHUVA, FIGURINHAS, VOTAVEIS, COM_RESPOSTA, nomeDe, foto, normaliza } from './roteiro.js';
-import { lerEstado, mudarEstado, ouvirEstado, lerVotos, ouvirVotos, zerarVotos, sala, contar, esc } from './comum.js';
-import { SITE_URL } from './config.js';
+import { lerEstado, mudarEstado, ouvirEstado, lerVotos, ouvirVotos, zerarVotos, votar, sala, contar, esc } from './comum.js';
+import { SITE_URL, APRESENTADOR } from './config.js';
 import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm';
 
 const tela = document.getElementById('tela');
@@ -55,8 +55,10 @@ const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p
   return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
 
 R.titulo = (p) => `${faixa(p.faixa)}
+  ${p.num ? `<span class="abs pxo" aria-hidden="true" style="right:120px;top:200px;font-size:520px;line-height:.85;color:#fff;opacity:.55;white-space:nowrap">0${p.num}</span>` : ''}
   <div class="abs" style="left:120px;top:0;height:1080px;width:1680px;display:flex;flex-direction:column;justify-content:center;gap:32px">
-    <h1 class="px" style="margin:0;font-size:200px;line-height:.9">${esc(p.titulo)}</h1>
+    ${p.num ? `<span style="font-size:32px;letter-spacing:.12em">dinâmica ${p.num} de 6</span>` : ''}
+    <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${esc(p.titulo)}</h1>
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
   </div>`;
 
@@ -315,6 +317,7 @@ function render() {
   const html = (R[p.tipo] || R.capa)(p);
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}</div>`;
   animar();
+  marcaVoto(votos.some((v) => v.pessoa === APRESENTADOR) && !revelado());
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
   if (p.tipo === 'loop') { let i = 0; loopTimer = setInterval(() => { i = (i + 1) % p.imgs.length; const im = tela.querySelector('[data-loop]'); const n = tela.querySelector('[data-loop-n]'); if (im) { im.src = p.imgs[i]; im.classList.remove('pop'); void im.offsetWidth; im.classList.add('pop'); } if (n) n.textContent = `${i + 1}/${p.imgs.length}`; }, 5000); }
@@ -383,7 +386,31 @@ addEventListener('keydown', async (e) => {
   else if (e.key === 'z') { if (confirm('zerar os votos desta tela?')) { await zerarVotos(passo().id); votos = []; render(); } }
   else if (e.key === 'f') document.documentElement.requestFullscreen?.();
   else if (e.key === 'h') { const a = document.getElementById('ajuda'); a.hidden = !a.hidden; }
+  else votoTeclado(e);
 });
+
+// ---------- o apresentador vota pelo teclado (números, r/i, v para digitar)
+async function votoTeclado(e) {
+  const p = passo(); if (!VOTAVEIS.includes(p.tipo) || revelado()) return;
+  if (p.tempo && Date.now() - new Date(estado.aberto_em).getTime() > p.tempo * 1000) return;
+  if (p.tipo === 'quemfez' && p.autor === APRESENTADOR) return;
+  const d = /^[0-9]$/.test(e.key) ? (e.key === '0' ? 9 : +e.key - 1) : null;
+  let valor = null;
+  if (p.tipo === 'opcoes' && d !== null && d < p.opcoes.length) valor = String(d);
+  else if (['quemfez', 'fato'].includes(p.tipo) || (p.tipo === 'premio' && p.modo === 'pessoa')) { if (d !== null) valor = PESSOAS[d].id; }
+  else if (p.tipo === 'erro' && (e.key === 'r' || e.key === 'i')) valor = e.key === 'r' ? 'real' : 'inventado';
+  else if (e.key === 'v' && p.tipo === 'chute') { const n = parseInt(prompt(`seu chute (${p.min} a ${p.max})`) || '', 10); if (!isNaN(n)) valor = String(Math.max(p.min, Math.min(p.max, n))); }
+  else if (e.key === 'v' && p.tipo === 'premio' && p.modo === 'texto') { const t = (prompt(p.categoria) || '').trim(); if (t) valor = t; }
+  if (valor === null) return;
+  await votar(p.id, APRESENTADOR, valor);
+  marcaVoto(true);
+}
+// quadradinho discreto no canto: só confirma que o apresentador votou, sem mostrar em quê
+function marcaVoto(on) {
+  let m = document.getElementById('votei');
+  if (!m) { m = document.createElement('div'); m.id = 'votei'; m.setAttribute('aria-hidden', 'true'); m.style.cssText = 'position:absolute;right:12px;bottom:12px;width:12px;height:12px;background:#d6fd3a;z-index:45'; document.getElementById('palco').appendChild(m); }
+  m.hidden = !on;
+}
 
 // ---------- tempo real
 ouvirVotos(async (ev) => {
@@ -392,7 +419,7 @@ ouvirVotos(async (ev) => {
   await carregarVotos(); atualizaContador();
   if (revelado()) render();
 });
-sala(null, {
+sala(APRESENTADOR, {
   onPresenca: (nomes) => { presentes = nomes.filter((n) => n !== 'telao');
     const l = tela.querySelector('[data-lista]'); if (l) l.innerHTML = listaPresenca();
     const n = tela.querySelector('[data-presentes]'); if (n) n.textContent = presentes.length; },
