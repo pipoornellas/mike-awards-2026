@@ -19,14 +19,31 @@ export const foto = (id) => `assets/fotos/${id}.jpg`;
 export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp', 'tigre.webp', 'serve.gif'];
 
 // Resultado do formulário (chuva de prêmios). Preencha o top 3 de cada um.
+// respostas do forms (organizadas com o felipe em 15/12). modo diz o tipo de slide.
 export const CHUVA = [
-  { categoria: 'brisa do ano', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'meme do ano', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'música do ano', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'sonoplastia do ano', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'melhor dia do ano', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'comissão mais osso', top: ['[resposta]', '[resposta]', '[resposta]'] },
-  { categoria: 'comissão amorzinho', top: ['[resposta]', '[resposta]', '[resposta]'] },
+  { categoria: 'brisa do ano', modo: 'lista', itens: [
+    'jp e bea surpresos que o 100% do photoshop é o tamanho real da impressão',
+    'malévola no egito e no afeganistão 💜',
+    'as nossas conversas sobre como a ia vai destruir o mundo',
+    'todos contra pex',
+    'pôsteres personalizados',
+    'jota',
+    'alguma coisa absurda: putarias chocantes ou perguntas aleatórias',
+    'cheguei na empresa em época de psicose política 🤓',
+  ] },
+  { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-lobo.mp4', vencedor: 'lobo dançante', sub: 'ikililiki', votos: 4,
+    outros: ['"morreu?! de covid?!" / tim maia morreu (4)', 'gnomo com ukulele', 'simone e a caixa de pandora'] },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo' },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer' },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça' },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio' },
+  { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8 },
+  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3 },
+  { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4,
+    outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
+  { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2,
+    outros: ['"nenhuma, odeio todos" (2)', 'eca27', 'benjamin constant, nunca reclamaram de nada', 'ufscar aura, divos que fizeram feed de tarô 🥹', 'foc 2026, quem não pede nada', 'delittrus, vem com a d'] },
+  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]] },
 ];
 
 const QUEM_FEZ = [
@@ -147,7 +164,7 @@ FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato'
 P.push({ id: 'placar-2', tipo: 'placar' });
 P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
 PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
-CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', i }));
+CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
 
 // números legais: abre com o chute, que já entrega o número na revelação
 P.push({ id: 'numeros-titulo', tipo: 'titulo', num: 6, faixa: 'números legais', titulo: 'números legais', sub: 'chuta primeiro, descobre depois.' });

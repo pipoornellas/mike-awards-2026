@@ -190,16 +190,37 @@ R.premio = (p) => {
 };
 
 R.chuva = (p) => {
-  const card = (c, lado) => !c ? '' : lado !== 0
-    ? `<div class="abs" style="left:${lado < 0 ? -700 : 1740}px;top:330px;width:880px;height:500px;background:rgba(41,45,40,.12)"></div>`
-    : `<div class="abs caixa" style="left:420px;top:210px;width:1080px;height:760px;padding:64px;display:flex;flex-direction:column;gap:40px">
-      ${PX(esc(c.categoria), 104)}
-      ${c.top.map((t, i) => `<div style="display:flex;align-items:baseline;gap:32px;${i === 0 ? 'border-top:3px solid #fff;padding-top:32px' : ''}">${PX(`${i + 1}º`, i ? 80 : 120, i ? '' : 'color:var(--lima)')}<span style="font-size:${i ? 48 : 64}px;line-height:1.1">${esc(t)}</span></div>`).join('')}
-    </div>`;
-  return `${faixa('chuva de prêmios')}
+  const votos = (n) => n ? `<span style="font-size:32px;color:#fff">${n} votos</span>` : '';
+  const outros = (l, w) => l ? `<div style="display:flex;flex-wrap:wrap;gap:14px 20px;max-width:${w}px;font-size:30px;line-height:1.25;color:#fff">${l.map((t) => `<span style="border:2px solid rgba(255,255,255,.6);padding:8px 16px">${esc(t)}</span>`).join('')}</div>` : '';
+  const topo = `${faixa('chuva de prêmios')}
     <img class="abs" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:200px;object-fit:cover">
-    <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between">${PX('chuva de prêmios', 56)}${PX(`${p.i + 1}/${CHUVA.length}`, 56)}</div>
-    ${card(CHUVA[p.i - 1], -1)}${card(CHUVA[p.i + 1], 1)}${card(CHUVA[p.i], 0)}`;
+    <div class="abs" style="left:120px;top:90px;display:flex;flex-direction:column;gap:4px"><span style="font-size:28px;letter-spacing:.08em">chuva de prêmios</span>${PX(esc(p.categoria), 104, 'line-height:1')}</div>`;
+  if (p.modo === 'lista') return `${topo}
+    <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      ${p.itens.map((t) => `<div class="caixa" style="padding:28px 32px;font-size:36px;line-height:1.25">${esc(t)}</div>`).join('')}
+    </div>`;
+  if (p.modo === 'pessoas') return `${topo}
+    <div class="abs" style="left:120px;top:300px;display:flex;gap:64px;align-items:flex-end">
+      ${p.top.map(([id, n], i) => `<div style="display:flex;flex-direction:column;gap:14px">
+        <img src="${foto(id)}" alt="" style="width:${i ? 380 : 480}px;height:${i ? 380 : 480}px;object-fit:cover;${i ? '' : 'outline:8px solid var(--lima)'}">
+        <div style="display:flex;align-items:baseline;gap:20px">${PX(`${i + 1}º`, i ? 72 : 104, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(id)), i ? 56 : 80)}</div>${votos(n)}</div>`).join('')}
+    </div>`;
+  if (p.modo === 'video' && p.vertical) return `${topo}
+    <video class="abs" src="${p.video}" autoplay loop playsinline style="left:1300px;top:120px;width:506px;height:900px;object-fit:cover"></video>
+    <div class="abs" style="left:120px;top:340px;width:1080px;display:flex;flex-direction:column;gap:20px">
+      ${PX(esc(p.vencedor), 160, 'color:var(--lima);line-height:.9')}${p.sub ? PX(esc(p.sub), 64) : ''}${votos(p.votos)}
+      <div style="height:40px"></div>${outros(p.outros, 1000)}
+    </div>`;
+  if (p.modo === 'video') return `${topo}
+    <video class="abs" src="${p.video}" autoplay loop playsinline style="left:120px;top:330px;width:1120px;height:630px;object-fit:contain;background:var(--tinta)"></video>
+    <div class="abs" style="left:1310px;top:330px;width:500px;display:flex;flex-direction:column;gap:20px">
+      ${PX(esc(p.vencedor), 104, 'color:var(--lima);line-height:.95')}${p.sub ? `<span style="font-size:36px;line-height:1.25">${esc(p.sub)}</span>` : ''}${votos(p.votos)}
+    </div>`;
+  return `${topo}
+    <div class="abs" style="left:120px;top:330px;width:1680px;display:flex;flex-direction:column;gap:20px">
+      ${PX(esc(p.vencedor), p.vencedor.length > 20 ? 140 : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
+      <div style="height:48px"></div>${outros(p.outros, 1500)}
+    </div>`;
 };
 
 const bloco = (big, small) => `<div class="caixa" style="padding:28px;display:flex;flex-direction:column;gap:10px">${PX(big, 80)}<span style="font-size:28px;line-height:1.3">${small}</span></div>`;
