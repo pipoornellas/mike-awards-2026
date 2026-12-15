@@ -228,6 +228,8 @@ R.chute = (p) => {
       <div class="abs" style="left:${reg(p.real) - 12}px;top:-48px;width:24px;height:120px;background:var(--lima)"></div>
     </div>${escala}
     <span class="abs" style="right:120px;top:790px;font-size:40px;color:#fff;text-align:right">a sala chutou, em média, ${fmt(media)}.</span>
+    ${p.premio && votos.length ? (() => { const v = [...votos].sort((a, b) => Math.abs(+a.valor - p.real) - Math.abs(+b.valor - p.real))[0];
+      return `<div class="abs pop" style="left:120px;top:780px;display:flex;align-items:center;gap:24px;animation-delay:.8s"><img src="${foto(v.pessoa)}" alt="" style="width:160px;height:160px;object-fit:cover"><div><span style="font-size:28px;color:#fff">${+v.valor === p.real ? 'cravou!' : 'chegou mais perto'}</span>${PX(esc(nomeDe(v.pessoa)) + ' · ' + fmt(+v.valor), 64, 'display:block;color:var(--lima)')}</div></div>`; })() : ''}
     ${narrador(p.narrador)}`;
 };
 
