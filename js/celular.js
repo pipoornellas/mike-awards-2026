@@ -47,11 +47,10 @@ function telaPasso() {
   } else switch (p.tipo) {
     case 'opcoes': corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p>${p.opcoes.map((o, i) => `<button type="button" class="btn ${String(meus[p.id]) === String(i) ? 'sel' : ''}" data-voto="${i}">${esc(o)}</button>`).join('')}<span class="dica" style="margin-top:12px">toque para votar. dá pra trocar até o tempo acabar.</span></div>`; break;
     case 'quemfez':
-      if (p.autor === eu) { corpo = `<div class="corpo" style="justify-content:center"><span style="font-size:16px">${p.n}/${p.total}</span><p class="px" style="font-size:72px;line-height:.95;margin:0">essa é sua</p><p class="dica" style="font-size:18px;margin:0">fica quietinha e vê se o time te reconhece.</p></div>${bandeja()}`; break; }
+      if (p.autor === eu) { corpo = `<div class="corpo" style="justify-content:center"><p class="px" style="font-size:72px;line-height:.95;margin:0">essa é sua</p><p class="dica" style="font-size:18px;margin:0">fica quietinha e vê se o time te reconhece.</p></div>${bandeja()}`; break; }
       corpo = `<div class="corpo"><p class="t36">quem que fez?</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos')}</div>`; break;
     case 'fato': {
-      const usados = ROTEIRO.filter((x) => x.tipo === 'fato' && x.id !== p.id).map((x) => meus[x.id]).filter(Boolean);
-      corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total} · cada rosto vale uma vez</span><p class="t36" style="font-size:${p.fato.length > 40 ? 28 : 36}px">${esc(p.fato)}</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos cinco', usados)}<span class="dica" style="margin-top:12px">os apagados você já usou</span></div>`; break; }
+      corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total}</span><p class="t36" style="font-size:${p.fato.length > 40 ? 28 : 36}px">${esc(p.fato)}</p>${rostos(p, p.ordem || PESSOAS.map((x) => x.id), 'rostos cinco')}</div>`; break; }
     case 'premio':
       if (p.modo === 'pessoa') { corpo = `<div class="corpo"><p class="t36">${esc(p.categoria)}</p>${rostos(p, PESSOAS.map((x) => x.id), 'rostos')}</div>`; break; }
       corpo = `<div class="corpo"><p class="t36">${esc(p.categoria)}</p><label for="resp" style="font-size:14px">sua resposta</label>
