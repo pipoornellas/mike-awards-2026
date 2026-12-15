@@ -60,9 +60,9 @@ function telaPasso() {
         <button type="button" class="btn px" data-mandar style="margin-top:12px">${meus[p.id] ? 'trocar' : 'mandar'}</button></div>`; break;
     case 'chute': {
       const v = meus[p.id] ?? Math.round((p.min + p.max) / 2 / p.passo) * p.passo;
-      corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p><p class="px" data-val style="font-size:88px;line-height:1;margin:0;color:#fff">${(+v).toLocaleString('pt-BR')}</p>
+      corpo = `<div class="corpo"><p class="t36">${esc(p.pergunta)}</p><p class="px" data-val data-suf="${esc(p.sufixo || '')}" style="font-size:80px;line-height:1;margin:0;color:#fff">${(+v).toLocaleString('pt-BR')}${esc(p.sufixo || '')}</p>
         <label for="chute" class="dica">arrasta para chutar</label><input id="chute" type="range" min="${p.min}" max="${p.max}" step="${p.passo}" value="${v}">
-        <div style="display:flex;justify-content:space-between;font-size:13px;color:#fff"><span>${p.min.toLocaleString('pt-BR')}</span><span>${p.max.toLocaleString('pt-BR')}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#fff"><span>${p.min.toLocaleString('pt-BR')}${esc(p.sufixo || '')}</span><span>${p.max.toLocaleString('pt-BR')}${esc(p.sufixo || '')}</span></div>
         <button type="button" class="btn px" data-cravar style="margin-top:12px">${meus[p.id] != null ? 'trocar o chute' : 'cravar'}</button></div>`; break; }
     case 'erro': corpo = `<div class="corpo"><span style="font-size:14px">${p.n}/${p.total} · saiu assim num card?</span><p class="px" style="font-size:${p.palavra.length > 9 ? 44 : 64}px;line-height:1;margin:0;word-break:break-all">${esc(p.palavra)}</p>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px">${['real', 'inventado'].map((t) => `<button type="button" class="btn px ${meus[p.id] === t ? 'sel' : ''}" data-voto="${t}" style="min-height:120px;font-size:48px">${t}</button>`).join('')}</div></div>`; break;
@@ -97,7 +97,7 @@ app.addEventListener('click', async (e) => {
   if (b.dataset.cravar != null) { const v = document.getElementById('chute')?.value; meus[p.id] = v; await votar(p.id, eu, v); telaPasso(); }
 });
 app.addEventListener('input', (e) => {
-  if (e.target.id === 'chute') { const el = app.querySelector('[data-val]'); if (el) el.textContent = (+e.target.value).toLocaleString('pt-BR'); }
+  if (e.target.id === 'chute') { const el = app.querySelector('[data-val]'); if (el) el.textContent = (+e.target.value).toLocaleString('pt-BR') + (el.dataset.suf || ''); }
 });
 
 async function carregarMeus() {

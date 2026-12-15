@@ -91,12 +91,21 @@ const CARDS = [
     stats: [['cards num dia', '23'], ['telões', '58']], narrador: 'ok pessoal, aqui podemos ver que ele só farmou telão… valeu jp' },
 ];
 
-// números legais: o ano em números (1 slide por tópico)
+// números legais: os números que viram chute (a sala chuta antes, o telão revela)
+const CHUTES = {
+  cards: { pergunta: 'quantos cards o time fez em 2026?', real: 3481, min: 0, max: 6000, passo: 50, unidade: 'cards',
+    texto: 'cerca de 300 por mês e uns 15 por dia útil.', premio: 'quem cravar ganha day off no aniversário' },
+  pontos: { pergunta: 'quantos pontos o time produziu em 2026?', real: 867, sufixo: ' mil', min: 0, max: 2000, passo: 10, unidade: 'mil pontos produzidos',
+    texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
+  urgencias: { pergunta: 'quantas urgências foram aprovadas em 2026?', real: 427, min: 0, max: 1000, passo: 5, unidade: 'urgências aprovadas',
+    texto: 'mais ou menos 1 em cada 8 cards.' },
+  dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 150, passo: 1, unidade: 'pedidos num dia só',
+    texto: 'oh abre alas! 11 de fevereiro, a quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
+};
+
+// o ano em números que não vira chute
 const NUMEROS = [
-  { numero: 3481, unidade: 'cards', texto: 'cerca de 300 por mês e uns 15 por dia útil.' },
-  { numero: 867, sufixo: ' mil', unidade: 'pontos produzidos', texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
   { numero: 232, unidade: 'kvs entregues', texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.' },
-  { numero: 427, unidade: 'urgências aprovadas', texto: 'mais ou menos 1 em cada 8 cards.' },
 ];
 
 // dados curiosos (1 slide por tópico)
@@ -104,7 +113,6 @@ const CURIOSOS = [
   { titulo: 'pedidos de madrugada', blocos: [['201', 'pedidos criados entre meia-noite e 6h'], ['178', 'pedidos depois das 22h'], ['15h', 'o horário com mais pedidos'], ['terça', 'o dia em que mais se pede']] },
   { titulo: 'a turma que mais pediu', destaque: ['espm 26.2', '142 cards'], lista: [['ibmec 2026', '114'], ['fmj 53', '109'], ['direito puc 26', '108']] },
   { titulo: 'as turmas com mais alterações', blocos: [['fmj 53', '26 alterações'], ['espm 26.2', '26 alterações']], texto: 'empate técnico.' },
-  { titulo: 'oh abre alas!', destaque: ['11 de fevereiro', '56 pedidos num dia só'], texto: 'foi na quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 ];
 
 const P = [];
@@ -112,6 +120,7 @@ P.push({ id: 'capa', tipo: 'capa' });
 P.push({ id: 'entrada', tipo: 'entrada' });
 
 // 1ª temporada
+P.push({ id: 'temporada-1', tipo: 'titulo', faixa: '1ª temporada', titulo: '1ª temporada', sub: 'maior lacre, quem que fez? e a id queridinha.' });
 P.push({ id: 'lacre', tipo: 'opcoes', bloco: 'maior lacre', faixa: '1ª temporada', pergunta: 'qual foi o maior lacre de 2026?',
   opcoes: ['malévola no egito', 'show do tim maia no novo anhangabaú', 'nova id da toy!'], correta: 2, tempo: 10 });
 P.push({ id: 'lacre-feed', tipo: 'lacre-feed' });
@@ -122,19 +131,26 @@ P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª t
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
   imgs: ['espm-encore-bea', 'espm-encore-bruno', 'espm-bea', 'espm-bruno', 'espm-rafa'].map((n) => `assets/encore/${n}.jpg`) });
 
+P.push({ id: 'placar-1', tipo: 'placar' });
+
 // 2ª temporada
+P.push({ id: 'temporada-2', tipo: 'titulo', faixa: '2ª temporada', titulo: '2ª temporada', sub: 'os de verdade, prêmios e números legais.' });
 P.push({ id: 'verdade-titulo', tipo: 'titulo', faixa: '2ª temporada', titulo: 'os de verdade eu sei quem são', sub: 'você conhece seu amigo? cada rosto vale uma vez.' });
 FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato', bloco: 'os de verdade', n: i + 1, total: FATOS.length, fato, correta: pessoa }));
+P.push({ id: 'placar-2', tipo: 'placar' });
 P.push({ id: 'premios-titulo', tipo: 'titulo', faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
 PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', i }));
 
-// números legais
+// números legais: abre com o chute, que já entrega o número na revelação
+const chute = (k) => P.push({ id: 'chute-' + k, tipo: 'chute', bloco: 'chutes', ...CHUTES[k] });
+chute('cards');
+chute('pontos');
 NUMEROS.forEach((n, i) => P.push({ id: 'numero-' + i, tipo: 'numero', n: i + 1, total: NUMEROS.length, ...n }));
-P.push({ id: 'chute-cards', tipo: 'chute', pergunta: 'quantos cards o time fez em 2026?', real: 3481, min: 0, max: 6000, passo: 50,
-  premio: 'quem cravar ganha day off no aniversário' });
+chute('urgencias');
 P.push({ id: 'top-categorias', tipo: 'top-categorias' });
 CURIOSOS.forEach((c, i) => P.push({ id: 'curioso-' + i, tipo: 'curioso', n: i + 1, total: CURIOSOS.length, ...c }));
+chute('dia');
 ERROS.forEach((e, i) => P.push({ id: 'erro-' + i, tipo: 'erro', bloco: 'escreveu errado', n: i + 1, total: ERROS.length, ...e, correta: e.real ? 'real' : 'inventado' }));
 P.push({ id: 'einstein', tipo: 'einstein' });
 P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' });

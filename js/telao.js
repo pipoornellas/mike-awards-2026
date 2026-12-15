@@ -133,8 +133,17 @@ R.fato = (p) => {
     <div class="abs grade" style="left:820px;top:140px;width:1046px;grid-template-columns:repeat(5,minmax(0,1fr))">
       ${PESSOAS.map((x) => `<div class="rosto ${revelado() && x.id === p.correta ? 'certo pop' : ''} ${revelado() && x.id !== p.correta ? 'apaga' : ''}"><img src="${foto(x.id)}" alt=""><span>${esc(x.nome)}</span></div>`).join('')}
     </div>
+    ${revelado() ? linhaFato(p) : ''}
     <span class="abs" style="left:120px;bottom:64px;font-size:28px;color:#fff">vamo ve se tu sabe msm</span>`;
 };
+// linha em degrau, estilo nó do figma, do fato até o rosto certo
+function linhaFato(p) {
+  const i = PESSOAS.findIndex((x) => x.id === p.correta), col = i % 5, lin = Math.floor(i / 5);
+  const cx = 820 + col * 214 + 95, topo = 140 + lin * 251, meio = topo - 12;
+  return `<svg class="abs" width="1920" height="1080" style="left:0;top:0;pointer-events:none;z-index:4" shape-rendering="crispEdges" aria-hidden="true">
+    <path d="M690 420 H760 V${meio} H${cx} V${topo}" pathLength="1" fill="none" stroke="#d6fd3a" stroke-width="8" style="stroke-dasharray:1;stroke-dashoffset:1;animation:liga .9s steps(10) .3s forwards"/>
+    <rect x="678" y="408" width="24" height="24" fill="#d6fd3a"/></svg>`;
+}
 
 function topTexto() {
   const g = {}; votos.forEach((v) => { const k = normaliza(v.valor); if (!k) return; g[k] = g[k] || { t: v.valor, n: 0 }; g[k].n++; });
@@ -181,7 +190,7 @@ R.chuva = (p) => {
 
 const bloco = (big, small) => `<div class="caixa" style="padding:28px;display:flex;flex-direction:column;gap:10px">${PX(big, 80)}<span style="font-size:28px;line-height:1.3">${small}</span></div>`;
 R.numero = (p) => `${faixa('números legais')}
-  <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:32px">o ano em números</span>${PX(`${p.n}/${p.total}`, 56)}</div>
+  <div class="abs" style="left:120px;top:96px;width:1680px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:32px">o ano em números</span>${p.total > 1 ? PX(`${p.n}/${p.total}`, 56) : ''}</div>
   <div class="abs" style="left:120px;top:220px;width:1680px;display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;align-items:baseline;gap:32px">${CONTA(p.numero, 360, 'line-height:.9')}${p.sufixo ? PX(p.sufixo, 200, 'line-height:.9') : ''}</div>
     ${PX(esc(p.unidade), 96, 'color:#fff')}
@@ -199,22 +208,25 @@ R.curioso = (p) => `${faixa('números legais')}
 
 R.chute = (p) => {
   const reg = (v) => ((v - p.min) / (p.max - p.min)) * 1680;
-  const escala = `<div class="abs" style="left:120px;top:${revelado() ? 690 : 600}px;width:1680px;display:flex;justify-content:space-between;font-size:28px;color:#fff">${[0, 1, 2, 3, 4].map((i) => `<span>${Math.round(p.min + ((p.max - p.min) * i) / 4).toLocaleString('pt-BR')}</span>`).join('')}</div>`;
-  if (!revelado()) return `${faixa('números legais')}
+  const fmt = (v) => Math.round(v).toLocaleString('pt-BR') + (v ? p.sufixo || '' : '');
+  const escala = `<div class="abs" style="left:120px;top:${revelado() ? 690 : 600}px;width:1680px;display:flex;justify-content:space-between;font-size:28px;color:#fff">${[0, 1, 2, 3, 4].map((i) => `<span>${fmt(p.min + ((p.max - p.min) * i) / 4)}</span>`).join('')}</div>`;
+  if (!revelado()) return `${faixa('números legais · chute')}
     <h1 class="abs px" style="left:120px;top:120px;width:1500px;margin:0;font-size:120px;line-height:.95">${esc(p.pergunta)}</h1>
     <div class="abs" style="left:120px;top:560px;width:1680px;height:24px;background:#fff"></div>${escala}
-    <span class="abs pxo" style="left:120px;top:720px;font-size:80px;color:var(--lima)">${esc(p.premio)}</span>
+    ${p.premio ? `<span class="abs pxo" style="left:120px;top:720px;font-size:80px;color:var(--lima)">${esc(p.premio)}</span>` : ''}
     <div class="rodape"><span>arrasta e crava no celular</span><span>${contador(p)}</span></div>`;
   const nums = votos.map((v) => +v.valor).filter((n) => !isNaN(n));
   const media = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : 0;
   return `${faixa('números legais')}
-    <span class="abs" style="left:120px;top:110px;font-size:40px">${esc(p.pergunta)}</span>
-    ${CONTA(p.real, 280, 'position:absolute;left:120px;top:170px;line-height:.9;color:var(--lima)')}
+    <span class="abs" style="left:120px;top:100px;font-size:36px">${esc(p.pergunta)}</span>
+    <div class="abs" style="left:120px;top:160px;display:flex;align-items:baseline;gap:24px">${CONTA(p.real, 240, 'line-height:.9;color:var(--lima)')}${PX(esc(p.unidade), 72, 'color:#fff')}</div>
+    <span class="abs" style="left:120px;top:420px;width:1680px;font-size:40px;line-height:1.3">${esc(p.texto || '')}</span>
     <div class="abs" style="left:120px;top:640px;width:1680px;height:24px;background:var(--tinta)">
       ${nums.map((n) => `<div class="abs" style="left:${reg(n) - 6}px;top:-28px;width:12px;height:80px;background:#fff"></div>`).join('')}
       <div class="abs" style="left:${reg(p.real) - 12}px;top:-48px;width:24px;height:120px;background:var(--lima)"></div>
     </div>${escala}
-    <span class="abs" style="left:120px;top:800px;font-size:40px;color:#fff">a sala chutou, em média, ${media.toLocaleString('pt-BR')}.</span>`;
+    <span class="abs" style="right:120px;top:790px;font-size:40px;color:#fff;text-align:right">a sala chutou, em média, ${fmt(media)}.</span>
+    ${narrador(p.narrador)}`;
 };
 
 R['top-categorias'] = () => {
@@ -282,7 +294,7 @@ R.placar = () => `${faixa('placar da noite')}<div class="abs" style="left:120px;
 async function preencherPlacar() {
   const todos = await lerVotos();
   const blocos = {};
-  ROTEIRO.filter((p) => COM_RESPOSTA.includes(p.tipo)).forEach((p) => {
+  ROTEIRO.filter((p, i) => COM_RESPOSTA.includes(p.tipo) && i < estado.passo).forEach((p) => {
     const vs = todos.filter((v) => v.passo === p.id); const b = (blocos[p.bloco] = blocos[p.bloco] || { ok: 0, n: 0 });
     b.ok += acertos(p, vs); b.n += vs.length;
   });

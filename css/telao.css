@@ -67,3 +67,5 @@ img:hover.troca { transform: scale(1.02); }
 #trans i { opacity: 0; animation: bloco .75s steps(1) both; }
 @keyframes bloco { 0% { opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@keyframes liga { to { stroke-dashoffset: 0; } }
