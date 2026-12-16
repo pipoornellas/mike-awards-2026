@@ -77,3 +77,8 @@ img:hover.troca { transform: scale(1.02); }
 .trilha rect:first-child { opacity: 1; animation: none; }
 @keyframes acende { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .trilha rect { opacity: 1; } }
+
+/* volume do telão */
+.volume { position: fixed; right: 70px; bottom: 6px; z-index: 50; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tinta); opacity: .35; transition: opacity .2s steps(2); }
+.volume:hover, .volume:focus-within { opacity: 1; }
+.volume input { width: 110px; accent-color: var(--tinta); }

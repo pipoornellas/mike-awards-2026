@@ -414,7 +414,26 @@ async function preencherVencedor(p) {
 
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:560px;top:120px;width:1200px;height:460px;object-fit:contain">
-  <span class="abs pxo" style="left:0;top:590px;width:1920px;text-align:center;font-size:96px;color:#fff">até 2027</span>${narrador(p.narrador)}`;
+  <span class="abs pxo" style="left:0;top:590px;width:1920px;text-align:center;font-size:96px;color:#fff">até 2027</span>
+  <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="left:560px;top:700px;height:240px;width:auto;border:6px solid var(--tinta);animation-delay:.4s">
+  <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="left:900px;top:700px;height:240px;width:auto;border:6px solid var(--tinta);animation-delay:.6s">${narrador(p.narrador, true)}`;
+
+// ---------- música de fundo e volume
+const som = new Audio(); som.loop = true; let somAtual = '';
+let volume = 0.8; try { const v = parseFloat(localStorage.getItem('mike-volume')); if (!isNaN(v)) volume = v; } catch (e) {}
+function aplicaVolume() { som.volume = volume; tela.querySelectorAll('video, audio').forEach((m) => (m.volume = volume)); }
+function tocaMusica(p) {
+  const m = p.musica || ''; if (m === somAtual) return; somAtual = m;
+  if (!m) { som.pause(); return; }
+  som.src = m; som.currentTime = 0; aplicaVolume(); som.play().catch(() => {});
+}
+const vol = document.createElement('label'); vol.className = 'volume';
+vol.innerHTML = `<span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.05" value="${volume}" aria-label="volume">`;
+document.body.appendChild(vol);
+const volIn = vol.querySelector('input');
+volIn.addEventListener('input', () => { volume = +volIn.value; aplicaVolume(); try { localStorage.setItem('mike-volume', volume); } catch (e) {} });
+volIn.addEventListener('change', () => volIn.blur());
+volIn.addEventListener('keydown', (e) => e.stopPropagation());
 
 // ---------- render
 function render() {
@@ -424,6 +443,7 @@ function render() {
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}<span class="nslide">${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
   animar();
   cronometro();
+  tocaMusica(p); aplicaVolume();
   const lg = tela.querySelector('[data-legenda]'), vd = tela.querySelector('video');
   if (lg && vd && p.legenda) vd.addEventListener('timeupdate', () => { const f = p.legenda.find(([a, b]) => vd.currentTime >= a && vd.currentTime < b); lg.textContent = f ? f[2] : ''; });
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });

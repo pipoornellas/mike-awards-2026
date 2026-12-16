@@ -191,6 +191,16 @@ P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem
 P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;
+// música de fundo por tela. telas seguidas com a mesma música continuam tocando sem recomeçar.
+const MUSICAS = {
+  'temporada-1': 'sequencia-cunt', 'lacre-titulo': 'sequencia-cunt',
+  'quemfez-titulo': 'sulamericano',
+  'queridinha-titulo': 'eu-sou-o-crime',
+  'temporada-2': 'so-quero-dinheiro', 'verdade-titulo': 'so-quero-dinheiro',
+  'premios-titulo': 'foguinho',
+};
+P.forEach((p) => { if (MUSICAS[p.id]) p.musica = `assets/musica/${MUSICAS[p.id]}.m4a`; });
+
 export const FORA_DO_RANKING = ['felipe'];
 export const VOTAVEIS = ['opcoes', 'quemfez', 'fato', 'premio', 'chute', 'erro'];
 export const COM_RESPOSTA = ['opcoes', 'quemfez', 'fato', 'erro'];
