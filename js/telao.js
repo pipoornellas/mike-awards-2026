@@ -185,6 +185,7 @@ R.premio = (p) => {
     <img class="abs chove" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:300px;object-fit:cover">
     <h1 class="abs px" style="left:0;top:90px;width:1920px;text-align:center;margin:0;font-size:80px;line-height:1">${esc(p.categoria)}</h1>
     <video class="abs" src="${p.video}" autoplay loop playsinline style="left:722px;top:210px;width:476px;height:846px;object-fit:cover;border:10px solid var(--tinta);box-shadow:16px 16px 0 var(--lima);box-sizing:border-box"></video>
+    ${p.legenda ? '<div class="abs px" data-legenda style="left:732px;top:700px;width:456px;min-height:200px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:52px;line-height:1;color:#fff;text-shadow:3px 3px 0 var(--tinta),-3px -3px 0 var(--tinta),3px -3px 0 var(--tinta),-3px 3px 0 var(--tinta);z-index:3"></div>' : ''}
     ${top.map((t, i) => `<div class="abs ${i ? 'caixa entra' : 'pop'}" style="${lugar[i][0]};width:520px;padding:28px;display:flex;flex-direction:column;gap:12px;${i ? '' : 'background:var(--lima)'}">
       ${i ? '' : '<img src="assets/ui/icone-coroa.svg" alt="" style="width:56px;height:56px">'}${PX(esc(t.nome), i ? 52 : 72)}<span style="font-size:28px">${t.n} votos</span></div>`).join('') || '<span class="abs" style="left:120px;top:300px;font-size:40px">ninguém votou</span>'}`;
   }
@@ -374,6 +375,8 @@ function render() {
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}<span class="nslide">${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
   animar();
   cronometro();
+  const lg = tela.querySelector('[data-legenda]'), vd = tela.querySelector('video');
+  if (lg && vd && p.legenda) vd.addEventListener('timeupdate', () => { const f = p.legenda.find(([a, b]) => vd.currentTime >= a && vd.currentTime < b); lg.textContent = f ? f[2] : ''; });
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
   if (p.tipo === 'loop') {
