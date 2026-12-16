@@ -422,10 +422,13 @@ R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
 const som = new Audio(); som.loop = true; let somAtual = '';
 let volume = 0.8; try { const v = parseFloat(localStorage.getItem('mike-volume')); if (!isNaN(v)) volume = v; } catch (e) {}
 function aplicaVolume() { som.volume = volume; tela.querySelectorAll('video, audio').forEach((m) => (m.volume = volume)); }
+// telas com vídeo ou áudio próprio pausam a música, que volta de onde parou na tela seguinte
+const temSom = (p) => (p.tipo === 'chuva' && p.video) || p.audio || (p.tipo === 'premio' && p.video && revelado());
 function tocaMusica(p) {
-  const m = p.musica || ''; if (m === somAtual) return; somAtual = m;
-  if (!m) { som.pause(); return; }
-  som.src = m; som.currentTime = 0; aplicaVolume(); som.play().catch(() => {});
+  const m = p.musica || '';
+  if (m !== somAtual) { somAtual = m; if (!m) { som.pause(); return; } som.src = m; som.currentTime = 0; }
+  if (!m) return;
+  if (temSom(p)) som.pause(); else if (som.paused) { aplicaVolume(); som.play().catch(() => {}); }
 }
 const vol = document.createElement('label'); vol.className = 'volume';
 vol.innerHTML = `<span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.05" value="${volume}" aria-label="volume">`;

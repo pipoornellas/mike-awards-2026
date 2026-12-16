@@ -16,7 +16,7 @@ const passo = () => ROTEIRO[estado?.passo ?? 0] || ROTEIRO[0];
 const revelado = () => estado?.fase === 'revelado';
 const tempoAcabou = (p) => p.tempo && Date.now() - new Date(estado.aberto_em).getTime() > p.tempo * 1000;
 const travado = (p) => revelado() || tempoAcabou(p);
-const topo = (t) => `<div class="topo"><span>${esc(t || 'mike awards 2026')}</span><span>${esc(eu ? nomeDe(eu) : '')}</span></div>`;
+const topo = (t) => `<div class="topo"><span>${esc(t || 'mike awards 2026')}</span>${eu ? `<button type="button" class="trocar" data-trocar>${esc(nomeDe(eu))} · trocar</button>` : '<span></span>'}</div>`;
 const bandeja = () => `<div class="bandeja"><span style="font-size:13px;letter-spacing:.08em">reage no telão</span><div>${FIGURINHAS.map((f) => `<button type="button" data-fig="${f}" aria-label="reagir com figurinha"><img src="assets/fig/${f}" alt=""></button>`).join('')}</div></div>`;
 const espera = (t, sub, img) => `<div class="corpo centro">${img ? `<img src="${img}" alt="" style="width:240px;height:auto">` : '<img src="assets/ui/mike-pixel-lima.svg" alt="" style="width:120px;height:120px">'}<p class="px" style="font-size:48px;line-height:1;margin:0">${esc(t)}</p><p class="dica" style="font-size:18px;margin:0">${esc(sub || '')}</p></div>${bandeja()}`;
 
@@ -84,6 +84,11 @@ app.addEventListener('click', async (e) => {
   if (b.dataset.eu) {
     if (b.dataset.ja && !confirm(`${nomeDe(b.dataset.eu)} já entrou em outro celular. é você mesmo?`)) return;
     eu = b.dataset.eu; guarda.set('mike-eu', eu); entrarNaSala(); await carregarMeus(); telaPasso(); return;
+  }
+  if (b.dataset.trocar != null) {
+    if (!confirm(`sair de ${nomeDe(eu)} e escolher outro nome?`)) return;
+    try { localStorage.removeItem('mike-eu'); } catch {}
+    location.reload(); return;
   }
   if (b.dataset.fig) {
     if (Date.now() - ultimaFig < 3000) return; ultimaFig = Date.now();
