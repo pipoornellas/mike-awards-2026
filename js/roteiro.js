@@ -198,12 +198,15 @@ const MUSICAS = {
   'queridinha-titulo': 'eu-sou-o-crime',
   'temporada-2': 'so-quero-dinheiro', 'verdade-titulo': 'so-quero-dinheiro',
   'premios-titulo': 'foguinho',
+  'numeros-titulo': 'samurai',
+  'designers-titulo': 'pericles',
+  'vencedor-titulo': 'end-of-beginning',
 };
 // a música de uma abertura continua pelas telas da dinâmica, até a próxima abertura
 let musicaAtual = null;
 P.forEach((p) => {
   if (p.tipo === 'titulo') musicaAtual = MUSICAS[p.id] ? `assets/musica/${MUSICAS[p.id]}.m4a` : null;
-  if (['fim', 'placar'].includes(p.tipo)) musicaAtual = null;
+  if (p.tipo === 'placar') musicaAtual = null;
   if (musicaAtual) p.musica = musicaAtual;
 });
 
