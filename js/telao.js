@@ -165,6 +165,9 @@ function topTexto() {
 function topPessoa() {
   const c = contar(votos); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ id, n }));
 }
+const adri = (fala) => `<div class="abs pop" style="right:60px;bottom:140px;display:flex;align-items:flex-end;gap:20px;animation-delay:.8s;z-index:8">
+  <span class="px" style="background:var(--tinta);color:#fff;font-size:40px;line-height:1;padding:18px 26px;margin-bottom:150px">${esc(fala)}</span>
+  <img src="${foto('adri')}" alt="adri" style="width:260px;height:260px;object-fit:cover;border:6px solid var(--tinta)"></div>`;
 R.premio = (p) => {
   const cab = `${faixa('prêmios')}`;
   if (!revelado()) return `${cab}
@@ -174,8 +177,17 @@ R.premio = (p) => {
     </div>
     ${p.modo === 'pessoa' ? `<div class="abs grade" style="left:120px;top:330px;width:1680px;gap:16px;grid-template-columns:repeat(10,minmax(0,1fr))">${PESSOAS.map((x) => `<div class="rosto"><img src="${foto(x.id)}" alt=""><span>${esc(x.nome)}</span></div>`).join('')}</div>` : `<span class="abs pxo" style="left:120px;top:360px;font-size:96px;color:#fff">escreve no celular</span>`}
     ${p.sub ? `<span class="abs pxo" style="left:120px;top:600px;font-size:72px;color:#fff">${esc(p.sub)}</span>` : ''}
-    <div class="rodape"><span></span><span>${contador(p)}</span></div>`;
+    <div class="rodape"><span></span><span>${contador(p)}</span></div>${p.adri ? narrador(p.narrador, true) + adri(p.adri) : ''}`;
   const top = p.modo === 'pessoa' ? topPessoa().map((t) => ({ img: foto(t.id), nome: nomeDe(t.id), n: t.n })) : topTexto().map((t) => ({ nome: t.t, n: t.n }));
+  if (p.video) {
+    const lugar = [['left:120px;top:300px', 1], ['right:120px;top:300px', 0], ['right:120px;top:620px', 0]];
+    return `${cab}
+    <img class="abs chove" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:300px;object-fit:cover">
+    <h1 class="abs px" style="left:0;top:90px;width:1920px;text-align:center;margin:0;font-size:80px;line-height:1">${esc(p.categoria)}</h1>
+    <video class="abs" src="${p.video}" autoplay loop playsinline style="left:722px;top:210px;width:476px;height:846px;object-fit:cover;border:10px solid var(--tinta);box-shadow:16px 16px 0 var(--lima);box-sizing:border-box"></video>
+    ${top.map((t, i) => `<div class="abs ${i ? 'caixa entra' : 'pop'}" style="${lugar[i][0]};width:520px;padding:28px;display:flex;flex-direction:column;gap:12px;${i ? '' : 'background:var(--lima)'}">
+      ${i ? '' : '<img src="assets/ui/icone-coroa.svg" alt="" style="width:56px;height:56px">'}${PX(esc(t.nome), i ? 52 : 72)}<span style="font-size:28px">${t.n} votos</span></div>`).join('') || '<span class="abs" style="left:120px;top:300px;font-size:40px">ninguém votou</span>'}`;
+  }
   const ord = top.length === 3 ? [top[1], top[0], top[2]] : top;
   return `${cab}
     <img class="abs chove" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:300px;object-fit:cover">
@@ -187,9 +199,7 @@ R.premio = (p) => {
           ${t.img ? `<img src="${t.img}" alt="" style="width:${w ? 400 : 340}px;height:${w ? 400 : 340}px;object-fit:cover">` : ''}
           ${PX(esc(t.nome), w ? (t.img ? 80 : 64) : (t.img ? 56 : 44))}
           <span style="font-size:28px">${t.n} votos</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
-    </div>${narrador(p.narrador, true)}${p.adri ? `<div class="abs pop" style="right:60px;bottom:60px;display:flex;align-items:flex-end;gap:20px;animation-delay:.8s">
-      <span class="px" style="background:var(--tinta);color:#fff;font-size:40px;line-height:1;padding:18px 26px;margin-bottom:150px">${esc(p.adri)}</span>
-      <img src="${foto('adri')}" alt="adri" style="width:260px;height:260px;object-fit:cover;border:6px solid var(--tinta)"></div>` : ''}`;
+    </div>${narrador(p.narrador, true)}`;
 };
 
 R.chuva = (p) => chuvaBase(p) + narrador(p.narrador, true) + (p.emoji ? emojis(p.emoji) : '');
@@ -221,6 +231,9 @@ const chuvaBase = (p) => {
     <video class="abs" src="${p.video}" autoplay loop playsinline ${p.audio ? 'muted' : ''} style="left:120px;top:330px;width:1120px;height:630px;object-fit:contain;background:var(--tinta)"></video>
     <div class="abs" style="left:1310px;top:330px;width:500px;display:flex;flex-direction:column;gap:20px">
       ${PX(esc(p.vencedor), 104, 'color:var(--lima);line-height:.95')}${p.sub ? `<span style="font-size:36px;line-height:1.25">${esc(p.sub)}</span>` : ''}${votos(p.votos)}
+      ${p.crono ? `<div class="caixa" style="margin-top:40px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div data-crono="${new Date(p.crono.desde).getTime() + p.crono.dias * 864e5}" style="display:grid;grid-template-columns:repeat(5,auto);gap:6px 14px;align-items:baseline"></div>
+        <span style="font-size:30px">${esc(p.crono.texto)}</span></div>` : ''}
     </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1250px;top:660px;width:400px;height:auto">
     <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1590px;top:610px;height:340px;width:auto">` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
   return `${topo}
@@ -360,6 +373,7 @@ function render() {
   const html = (R[p.tipo] || R.capa)(p);
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}<span class="nslide">${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
   animar();
+  cronometro();
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
   if (p.tipo === 'loop') {
@@ -401,6 +415,15 @@ function transicao(troca) {
   setTimeout(troca, 330);
   setTimeout(() => t.remove(), 1100);
 }
+function cronometro() {
+  tela.querySelectorAll('[data-crono]').forEach((el) => {
+    let r = Math.max(0, Math.floor((+el.dataset.crono - Date.now()) / 1000));
+    const a = Math.floor(r / 31536000); r -= a * 31536000; const d = Math.floor(r / 86400); r -= d * 86400;
+    const h = Math.floor(r / 3600); r -= h * 3600; const m = Math.floor(r / 60), sg = r - m * 60;
+    el.innerHTML = [[a, 'anos'], [d, 'dias'], [h, 'h'], [m, 'min'], [sg, 's']].map(([v, u]) => `<span style="display:flex;flex-direction:column">${PX(String(v).padStart(2, '0'), 64, 'color:var(--lima);line-height:1')}<span style="font-size:20px">${u}</span></span>`).join('');
+  });
+}
+setInterval(cronometro, 1000);
 function atualizaContador() { tela.querySelectorAll('[data-n]').forEach((e) => (e.textContent = votos.length)); }
 setInterval(() => {
   const p = passo(); const t = tela.querySelector('[data-timer]'); if (!t || !p.tempo) return;

@@ -39,7 +39,7 @@ export const CHUVA = [
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true },
-  { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8 },
+  { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8, crono: { dias: 9455, desde: '2026-12-16T00:00:00-03:00', texto: 'pro bozo ser solto' } },
   { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3, emoji: '😈' },
   { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4,
     outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
@@ -79,7 +79,7 @@ const PREMIOS = [
   { categoria: 'comediante', modo: 'pessoa', narrador: 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk' },
   { categoria: 'atraso do ano', modo: 'pessoa', sub: 'atraso ou personalidade forte?', narrador: 'isso são horas???????' },
   { categoria: 'pontualidade do ano', modo: 'pessoa', narrador: 'dormiu na toy é' },
-  { categoria: 'melhor almoço da adri', modo: 'texto', narrador: 'rafa, cade o tierlist????????', adri: 'um beijo pra criação!' },
+  { categoria: 'melhor almoço da adri', modo: 'texto', narrador: 'rafa, cade o tierlist????????', adri: 'tô de olho!', video: 'assets/chuva/adri.mp4' },
   { categoria: 'item de decoração da sala mais carismático', modo: 'texto', narrador: 'sdds malditinha' },
 ];
 
