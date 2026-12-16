@@ -413,10 +413,12 @@ async function preencherVencedor(p) {
 }
 
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
-  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:560px;top:120px;width:1200px;height:460px;object-fit:contain">
-  <span class="abs pxo" style="left:0;top:590px;width:1920px;text-align:center;font-size:96px;color:#fff">até 2027</span>
-  <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="left:560px;top:700px;height:240px;width:auto;border:6px solid var(--tinta);animation-delay:.4s">
-  <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="left:900px;top:700px;height:240px;width:auto;border:6px solid var(--tinta);animation-delay:.6s">${narrador(p.narrador, true)}`;
+  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:80px;width:780px;height:340px;object-fit:contain;object-position:left center">
+  <span class="abs pxo" style="left:120px;top:470px;font-size:110px;line-height:1;color:#fff">até 2027</span>
+  <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="right:110px;top:90px;height:330px;width:auto;animation-delay:.3s">
+  <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="right:110px;top:440px;height:230px;width:auto;animation-delay:.5s">
+  <img class="abs pop" src="assets/ui/avatares.png" alt="" style="left:300px;top:710px;width:1510px;height:auto;image-rendering:pixelated;animation-delay:.7s">
+  ${narrador(p.narrador, true)}`;
 
 // ---------- música de fundo e volume
 const som = new Audio(); som.loop = true; let somAtual = '';
