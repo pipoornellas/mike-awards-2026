@@ -105,7 +105,7 @@ const midia = (p, estilo) => p.video
 R.quemfez = (p) => {
   const total = votos.length, ok = acertos(p);
   if (revelado()) return `${faixa('quem que fez?')}
-    ${p.formato === 'poster' ? `<img class="abs" src="${p.img}" alt="" style="left:120px;top:150px;height:880px;width:auto">` : midia(p, 'left:120px;top:225px;width:1120px;height:630px;object-fit:cover;background:var(--tinta)')}
+    ${p.formato === 'poster' ? `<img class="abs" src="${p.img}" alt="" style="left:120px;top:150px;height:880px;width:auto">` : midia(p, `left:120px;top:225px;width:1120px;height:630px;${p.formato === 'telao' ? 'object-fit:contain' : 'object-fit:cover;background:var(--tinta)'}`)}
     <div class="abs" style="left:1320px;top:150px;width:480px;display:flex;flex-direction:column;gap:20px">
       <img class="pop" src="${foto(p.autor)}" alt="" style="width:480px;height:480px;object-fit:cover;animation-delay:.3s">
       <span class="px" style="font-size:120px;line-height:.95;color:var(--lima)">foi ${p.autor === 'felipe' || p.autor === 'brunao' || p.autor === 'jp' || p.autor === 'rafa' || p.autor === 'pedro' ? 'o' : 'a'} ${esc(nomeDe(p.autor))}!</span>
@@ -137,26 +137,30 @@ R.fato = (p) => {
       <span style="font-size:32px">${revelado() ? `${pct(ok, total)}% sabiam` : contador(p)}</span>
     </div>
     <div class="abs grade" style="left:820px;top:140px;width:1046px;grid-template-columns:repeat(5,minmax(0,1fr))">
-      ${(p.ordem || PESSOAS.map((x) => x.id)).map((id) => `<div class="rosto ${revelado() && id === p.correta ? 'certo pop' : ''} ${revelado() && id !== p.correta ? 'apaga' : ''}"><img src="${foto(id)}" alt=""><span>${esc(nomeDe(id))}</span></div>`).join('')}
+      ${(p.ordem || PESSOAS.map((x) => x.id)).map((id) => `<div class="rosto ${revelado() && id === p.correta ? (desdeRevelar() > 600 ? 'certo' : 'certo pop') : ''} ${revelado() && id !== p.correta ? 'apaga' : ''}"><img src="${foto(id)}" alt=""><span>${esc(nomeDe(id))}</span></div>`).join('')}
     </div>
     ${revelado() ? linhaFato(p) : ''}
     <span class="abs" style="left:120px;bottom:64px;font-size:28px;color:#fff">vamo ve se tu sabe msm</span>`;
 };
 // trilha de quadradinhos que acendem um a um, do fato até o rosto certo, e o ícone da resposta
+// hora da revelação desta tela: animações calculadas a partir dela não recomeçam quando a tela é redesenhada
+let revelouEm = { passo: -1, t: 0 };
+const desdeRevelar = () => (revelouEm.passo === estado.passo ? Date.now() - revelouEm.t : 0);
 function linhaFato(p) {
   const i = (p.ordem || PESSOAS.map((x) => x.id)).indexOf(p.correta), col = i % 5, lin = Math.floor(i / 5);
+  const dt = desdeRevelar();
   const esq = 820 + col * 214, cx = esq + 95, topo = 140 + lin * 251, meio = topo - 12;
   const pts = [[690, 420], [760, 420], [760, meio], [cx, meio], [cx, topo - 8]];
   let q = '', k = 0;
   for (let s = 0; s < pts.length - 1; s++) {
     const [x0, y0] = pts[s], [x1, y1] = pts[s + 1], d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(d / 24));
     for (let j = s ? 1 : 0; j <= n; j++) { const x = x0 + ((x1 - x0) * j) / n, y = y0 + ((y1 - y0) * j) / n;
-      q += `<rect x="${Math.round(x - 6)}" y="${Math.round(y - 6)}" width="12" height="12" fill="${k % 2 ? '#ffffff' : '#d6fd3a'}" style="animation-delay:${300 + k++ * 30}ms"/>`; }
+      q += `<rect x="${Math.round(x - 6)}" y="${Math.round(y - 6)}" width="12" height="12" fill="${k % 2 ? '#ffffff' : '#d6fd3a'}" style="animation-delay:${300 + k++ * 30 - dt}ms"/>`; }
   }
   const ix = Math.min(esq + 110, 1920 - 130), atraso = 300 + k * 30;
   return `<svg class="abs trilha" width="1920" height="1080" style="left:0;top:0;pointer-events:none;z-index:4" shape-rendering="crispEdges" aria-hidden="true">
     <rect x="672" y="402" width="36" height="36" fill="#d6fd3a"/>${q}</svg>
-    <div class="abs pop" style="left:${ix}px;top:${topo - 40}px;z-index:5;animation-delay:${atraso}ms">${icone(p.correta, 112)}</div>`;
+    <div class="abs ${dt > atraso + 600 ? '' : 'pop'}" style="left:${ix}px;top:${topo - 40}px;z-index:5;animation-delay:${atraso - dt}ms">${icone(p.correta, 112)}</div>`;
 }
 
 function topTexto() {
@@ -365,16 +369,18 @@ async function preencherPlacar() {
   if (bl) bl.innerHTML = Object.entries(blocos).map(([n, b]) => `<div><div style="display:flex;justify-content:space-between;font-size:32px"><span>${esc(n)}</span>${PX(pct(b.ok, b.n) + '%', 32)}</div><div style="height:20px;background:rgba(255,255,255,.35);margin-top:8px"><div style="width:${pct(b.ok, b.n)}%;height:20px;background:var(--tinta)"></div></div></div>`).join('');
 }
 
-// ---------- vencedor da noite: 1 ponto por acerto; nos chutes, 3/2/1 pros mais próximos. desempate: soma das distâncias nos chutes
+// ---------- vencedor da noite: acerto vale 5 a 1 pela ordem de voto; nos chutes, 5 a 1 pros 5 mais próximos. desempate: soma das distâncias nos chutes
 async function ranking() {
   const todos = await lerVotos(); const pts = {}, dist = {};
   PESSOAS.filter((x) => !FORA_DO_RANKING.includes(x.id)).forEach((x) => { pts[x.id] = 0; dist[x.id] = 0; });
   ROTEIRO.forEach((p) => {
     const vs = todos.filter((v) => v.passo === p.id && v.pessoa in pts);
-    if (COM_RESPOSTA.includes(p.tipo)) vs.forEach((v) => { if (v.valor === String(p.correta)) pts[v.pessoa]++; });
+    // acerto vale mais pra quem votou antes: 5, 4, 3, 2 e 1 ponto do 5º acerto em diante
+    if (COM_RESPOSTA.includes(p.tipo)) vs.filter((v) => v.valor === String(p.correta)).sort((a, b) => new Date(a.criado) - new Date(b.criado))
+      .forEach((v, i) => (pts[v.pessoa] += Math.max(1, 5 - i)));
     if (p.tipo === 'chute') {
       const d = (v) => Math.abs(+v.valor - p.real);
-      [...vs].sort((a, b) => d(a) - d(b)).slice(0, 3).forEach((v, i) => (pts[v.pessoa] += 3 - i));
+      [...vs].sort((a, b) => d(a) - d(b)).slice(0, 5).forEach((v, i) => (pts[v.pessoa] += 5 - i));
       Object.keys(pts).forEach((id) => { const v = vs.find((x) => x.pessoa === id); dist[id] += v ? d(v) / (p.max - p.min) : 1; });
     }
   });
@@ -453,6 +459,7 @@ function linhaDoTempo() {
 
 // ---------- render
 function render() {
+  if (estado.fase === 'revelado') { if (revelouEm.passo !== estado.passo) revelouEm = { passo: estado.passo, t: Date.now() }; } else revelouEm = { passo: -1, t: 0 };
   const p = passo();
   clearInterval(loopTimer);
   const html = (R[p.tipo] || R.capa)(p);
