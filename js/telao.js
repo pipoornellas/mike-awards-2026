@@ -218,10 +218,11 @@ const chuvaBase = (p) => {
       <div style="height:40px"></div>${outros(p.outros, 1000)}
     </div>`;
   if (p.modo === 'video') return `${topo}
-    <video class="abs" src="${p.video}" autoplay loop playsinline style="left:120px;top:330px;width:1120px;height:630px;object-fit:contain;background:var(--tinta)"></video>
+    <video class="abs" src="${p.video}" autoplay loop playsinline ${p.audio ? 'muted' : ''} style="left:120px;top:330px;width:1120px;height:630px;object-fit:contain;background:var(--tinta)"></video>
     <div class="abs" style="left:1310px;top:330px;width:500px;display:flex;flex-direction:column;gap:20px">
       ${PX(esc(p.vencedor), 104, 'color:var(--lima);line-height:.95')}${p.sub ? `<span style="font-size:36px;line-height:1.25">${esc(p.sub)}</span>` : ''}${votos(p.votos)}
-    </div>${p.chimpanze ? '<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1290px;top:580px;width:540px;height:auto">' : ''}`;
+    </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1250px;top:660px;width:400px;height:auto">
+    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1590px;top:610px;height:340px;width:auto">` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
   return `${topo}
     <div class="abs" style="left:120px;top:330px;width:1680px;display:flex;flex-direction:column;gap:20px">
       ${PX(esc(p.vencedor), p.vencedor.length > 20 ? 140 : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}

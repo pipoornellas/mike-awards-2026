@@ -21,6 +21,7 @@ export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp
 // Resultado do formulário (chuva de prêmios). Preencha o top 3 de cada um.
 // respostas do forms (organizadas com o felipe em 15/12). modo diz o tipo de slide.
 export const CHUVA = [
+  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' },
   { categoria: 'brisa do ano', modo: 'lista', itens: [
     'jp e bea surpresos que o 100% do photoshop é o tamanho real da impressão',
     'malévola no egito e no afeganistão 💜',
@@ -34,7 +35,7 @@ export const CHUVA = [
   { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-lobo.mp4', vencedor: 'lobo dançante', sub: 'ikililiki', votos: 4,
     outros: ['gnomo com ukulele', 'simone e a caixa de pandora'] },
   { categoria: 'meme do ano', modo: 'video', video: 'assets/chuva/meme-timmaia.mp4', vencedor: 'morreu?! de covid?!', sub: 'tim maia morreu', votos: 4 },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true, audio: 'assets/chuva/lobo-audio.m4a' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true },
@@ -44,7 +45,6 @@ export const CHUVA = [
     outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
   { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2,
     outros: ['"nenhuma, odeio todos" (2)', 'eca27', 'benjamin constant, nunca reclamaram de nada', 'ufscar aura, divos que fizeram feed de tarô 🥹', 'foc 2026, quem não pede nada', 'delittrus, vem com a d'] },
-  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' },
 ];
 
 const QUEM_FEZ = [
