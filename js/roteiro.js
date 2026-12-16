@@ -14,14 +14,14 @@ export const PESSOAS = [
   { id: 'nena', nome: 'nena' },
 ];
 export const nomeDe = (id) => (PESSOAS.find((p) => p.id === id) || { nome: id }).nome;
-export const foto = (id) => `assets/fotos/${id}.jpg`;
+export const foto = (id) => `assets/fotos/${id}.jpg?v=4`;
 
 export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp', 'tigre.webp', 'serve.gif'];
 
 // Resultado do formulário (chuva de prêmios). Preencha o top 3 de cada um.
 // respostas do forms (organizadas com o felipe em 15/12). modo diz o tipo de slide.
+export const CVNT = { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' };
 export const CHUVA = [
-  { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' },
   { categoria: 'brisa do ano', modo: 'lista', itens: [
     'jp e bea surpresos que o 100% do photoshop é o tamanho real da impressão',
     'malévola no egito e no afeganistão 💜',
@@ -164,8 +164,13 @@ FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato'
   ordem: embaralha(PESSOAS.map((x) => x.id), i + 7) }));
 P.push({ id: 'placar-2', tipo: 'placar', narrador: 'pooorra..........' });
 P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
-PREMIOS.forEach((p, i) => P.push({ id: 'premio-' + i, tipo: 'premio', ...p }));
+// o almoço da adri fecha o bloco, depois da chuva e da pessoa mais cvnt
+const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
+PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
+P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'pessoa mais cvnt', destaque: 'e a mais cvnt do ano é…', sub: '' });
+P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT });
+P.push({ id: 'premio-' + ALMOCO, tipo: 'premio', ...PREMIOS[ALMOCO] });
 
 // números legais: abre com o chute, que já entrega o número na revelação
 P.push({ id: 'numeros-titulo', tipo: 'titulo', num: 6, faixa: 'números legais', titulo: 'números legais', sub: 'chuta primeiro, descobre depois.' });
@@ -194,9 +199,10 @@ export const ROTEIRO = P;
 // música de fundo de cada abertura de dinâmica.
 const MUSICAS = {
   capa: 'super-freaky', entrada: 'super-freaky',
+  'cvnt-suspense': 'sequencia-cunt', 'chuva-cvnt': 'sequencia-cunt', 'premio-7': 'sequencia-cunt',
   'placar-1': 'wii', 'placar-2': 'wii', placar: 'wii',
   fim: 'voyage',
-  'temporada-1': 'sequencia-cunt', 'lacre-titulo': 'sequencia-cunt',
+  'temporada-1': 'mandinga', 'lacre-titulo': 'mandinga',
   'quemfez-titulo': 'sulamericano',
   'queridinha-titulo': 'eu-sou-o-crime',
   'temporada-2': 'so-quero-dinheiro', 'verdade-titulo': 'so-quero-dinheiro',

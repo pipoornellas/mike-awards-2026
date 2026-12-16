@@ -440,12 +440,21 @@ volIn.addEventListener('input', () => { volume = +volIn.value; aplicaVolume(); t
 volIn.addEventListener('change', () => volIn.blur());
 volIn.addEventListener('keydown', (e) => e.stopPropagation());
 
+// linha do tempo no rodapé: progresso, uma marca por abertura de dinâmica e o número do slide
+const MARCAS = ROTEIRO.map((p, i) => (p.tipo === 'titulo' ? i : -1)).filter((i) => i >= 0);
+function linhaDoTempo() {
+  const n = ROTEIRO.length - 1, x = (i) => (i / n) * 100;
+  return `<div class="tempo" aria-hidden="true"><div class="trilho-t"><div class="feito" style="width:${x(estado.passo)}%"></div>
+    ${MARCAS.map((i) => `<i style="left:${x(i)}%"${i <= estado.passo ? ' class="ok"' : ''}></i>`).join('')}<b style="left:${x(estado.passo)}%"></b></div>
+    <span>${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
+}
+
 // ---------- render
 function render() {
   const p = passo();
   clearInterval(loopTimer);
   const html = (R[p.tipo] || R.capa)(p);
-  tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}<span class="nslide">${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
+  tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''} ${['lacre-feed', 'loop'].includes(p.tipo) ? 'escura' : ''}">${html}${linhaDoTempo()}</div>`;
   animar();
   cronometro();
   tocaMusica(p); aplicaVolume();
