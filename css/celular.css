@@ -28,9 +28,11 @@ input[type=text] { min-height: 56px; border: 0; background: #fff; color: var(--t
 input[type=range] { width: 100%; accent-color: var(--lima); height: 48px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; border: 2px solid var(--tinta); background: transparent; color: var(--tinta); padding: 0 14px; font-size: 16px; }
-.acesa { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; background: var(--lima); animation: pisca 0.3s steps(2) 3; }
-.acesa.venceu { background: var(--azul); color: #fff; }
+.acesa { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; background: var(--lima); animation: alterna 0.5s steps(1) infinite; }
+.acesa.venceu { background: var(--azul); color: #fff; animation-name: alterna-azul; }
 @keyframes pisca { 50% { opacity: .6; } }
+@keyframes alterna { 0% { background: var(--lima); } 50% { background: var(--lilas, #9f9afb); } }
+@keyframes alterna-azul { 0% { background: var(--azul); } 50% { background: var(--lima); color: var(--tinta); } }
 
 /* movimento (sempre em degraus) */
 .corpo > * { animation: entraCel .32s steps(4) both; }

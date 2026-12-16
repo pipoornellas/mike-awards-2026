@@ -16,7 +16,7 @@ export const PESSOAS = [
 export const nomeDe = (id) => (PESSOAS.find((p) => p.id === id) || { nome: id }).nome;
 export const foto = (id) => `assets/fotos/${id}.jpg?v=4`;
 
-export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp', 'tigre.webp', 'serve.gif'];
+export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp', 'tigre.webp', 'serve.gif', 'deus.webp', 'macaco.webp', 'cachorro.webp', 'cunt.webp'];
 
 // Resultado do formulário (chuva de prêmios). Preencha o top 3 de cada um.
 // respostas do forms (organizadas com o felipe em 15/12). modo diz o tipo de slide.

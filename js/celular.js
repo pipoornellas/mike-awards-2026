@@ -10,6 +10,8 @@ let outros = [];          // votos do passo atual (para sugestões)
 let presentes = [];
 let canal = null;
 let ultimaFig = 0;
+// macaco e lobo se revezam a cada tela
+const bicho = (p) => (ROTEIRO.indexOf(p) % 2 ? '<img src="assets/ui/lobo.webp" alt="" style="height:220px;width:auto">' : '<img src="assets/ui/chimpanze.webp" alt="" style="width:240px;height:auto">');
 let acesaMostrada = '';
 
 const passo = () => ROTEIRO[estado?.passo ?? 0] || ROTEIRO[0];
@@ -18,7 +20,7 @@ const tempoAcabou = (p) => p.tempo && Date.now() - new Date(estado.aberto_em).ge
 const travado = (p) => revelado() || tempoAcabou(p);
 const topo = (t) => `<div class="topo"><span>${esc(t || 'mike awards 2026')}</span>${eu ? `<button type="button" class="trocar" data-trocar>${esc(nomeDe(eu))} · trocar</button>` : '<span></span>'}</div>`;
 const bandeja = () => `<div class="bandeja"><span style="font-size:13px;letter-spacing:.08em">reage no telão</span><div>${FIGURINHAS.map((f) => `<button type="button" data-fig="${f}" aria-label="reagir com figurinha"><img src="assets/fig/${f}" alt=""></button>`).join('')}</div></div>`;
-const espera = (t, sub, img) => `<div class="corpo centro">${img ? `<img src="${img}" alt="" style="width:240px;height:auto">` : '<img src="assets/ui/mike-pixel-lima.svg" alt="" style="width:120px;height:120px">'}<p class="px" style="font-size:48px;line-height:1;margin:0">${esc(t)}</p><p class="dica" style="font-size:18px;margin:0">${esc(sub || '')}</p></div>${bandeja()}`;
+const espera = (t, sub, img) => `<div class="corpo centro">${img ? img : '<img src="assets/ui/mike-pixel-lima.svg" alt="" style="width:120px;height:120px">'}<p class="px" style="font-size:48px;line-height:1;margin:0">${esc(t)}</p><p class="dica" style="font-size:18px;margin:0">${esc(sub || '')}</p></div>${bandeja()}`;
 
 // ---------- escolher o nome
 function telaNome() {
@@ -36,12 +38,12 @@ function telaPasso() {
     acesaMostrada = p.id;
     const venceu = estado.extra.vencedor && estado.extra.vencedor === eu;
     const el = document.createElement('div'); el.className = 'acesa' + (venceu ? ' venceu' : '');
-    el.innerHTML = `<img src="assets/ui/chimpanze.webp" alt="" style="width:240px;height:auto"><img src="assets/ui/icone-coroa.svg" alt="" style="width:72px;height:72px"><p class="px" style="font-size:64px;line-height:.95;margin:0">${venceu ? 'é você!' : 'levanta o celular!'}</p><p style="font-size:18px;margin:0">${esc(p.categoria)}</p>`;
+    el.innerHTML = `${bicho(p)}<img src="assets/ui/icone-coroa.svg" alt="" style="width:72px;height:72px"><p class="px" style="font-size:64px;line-height:.95;margin:0">${venceu ? 'é você!' : 'levanta o celular!'}</p><p style="font-size:18px;margin:0">${esc(p.categoria)}</p>`;
     document.body.appendChild(el); setTimeout(() => el.remove(), 4000);
   }
   if (revelado() && COM_RESPOSTA.includes(p.tipo) && meus[p.id] != null) {
     const ok = String(meus[p.id]) === String(p.correta);
-    corpo = espera(ok ? 'acertou!' : 'errou', 'olha pro telão', ok ? 'assets/ui/chimpanze.webp' : '');
+    corpo = espera(ok ? 'acertou!' : 'errou', 'olha pro telão', ok ? bicho(p) : '');
   } else if (revelado() || travado(p) && !['premio', 'chute'].includes(p.tipo)) {
     corpo = espera('olha pro telão', travado(p) && !revelado() ? 'tempo!' : '');
   } else switch (p.tipo) {

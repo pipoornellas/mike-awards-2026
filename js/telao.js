@@ -479,17 +479,20 @@ function render() {
   }
 }
 // entrada em cascata + números contando
+// a entrada escalonada roda só quando a tela muda; ao revelar, os elementos ficam parados
+let ultimoAnimado = -1;
 function animar() {
   const raiz = tela.firstElementChild; if (!raiz) return;
-  let i = 0;
+  let i = 0; const nova = ultimoAnimado !== estado.passo; ultimoAnimado = estado.passo;
   [...raiz.children].forEach((el) => {
-    if (el.classList.contains('faixa') || el.classList.contains('narr') || el.classList.contains('pop') || el.classList.contains('chove')) return;
+    if (!nova) return;
+    if (el.classList.contains('faixa') || el.classList.contains('narr') || el.classList.contains('pop') || el.classList.contains('chove') || el.classList.contains('trilha') || el.classList.contains('tempo')) return;
     const fundo = el.tagName === 'IMG' && (el.style.inset === '0px' || el.getAttribute('style')?.includes('inset:0'));
     if (fundo || (el.getAttribute('style') || '').includes('transform') || el.classList.contains('balanca') || el.classList.contains('flutua') || el.classList.contains('pisca')) return;
     el.classList.add('entra'); el.style.animationDelay = `${i++ * 90}ms`;
     el.querySelectorAll(':scope > .grade > *, :scope.grade > *').forEach((g, j) => { g.classList.add('entra'); g.style.animationDelay = `${i * 90 + j * 50}ms`; });
   });
-  raiz.querySelectorAll('.grade > *').forEach((g, j) => { if (!g.classList.contains('entra')) { g.classList.add('entra'); g.style.animationDelay = `${200 + j * 50}ms`; } });
+  if (nova) raiz.querySelectorAll('.grade > *').forEach((g, j) => { if (!g.classList.contains('entra')) { g.classList.add('entra'); g.style.animationDelay = `${200 + j * 50}ms`; } });
   raiz.querySelectorAll('[data-conta]').forEach((el) => {
     const alvo = +el.dataset.conta, passos = 14; let k = 0;
     const t = setInterval(() => { k++; el.textContent = Math.round((alvo * k) / passos).toLocaleString('pt-BR'); if (k >= passos) clearInterval(t); }, 70);
