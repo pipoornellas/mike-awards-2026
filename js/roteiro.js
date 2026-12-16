@@ -193,6 +193,9 @@ P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mik
 export const ROTEIRO = P;
 // música de fundo de cada abertura de dinâmica.
 const MUSICAS = {
+  capa: 'super-freaky', entrada: 'super-freaky',
+  'placar-1': 'wii', 'placar-2': 'wii', placar: 'wii',
+  fim: 'voyage',
   'temporada-1': 'sequencia-cunt', 'lacre-titulo': 'sequencia-cunt',
   'quemfez-titulo': 'sulamericano',
   'queridinha-titulo': 'eu-sou-o-crime',
@@ -204,10 +207,12 @@ const MUSICAS = {
 };
 // a música de uma abertura continua pelas telas da dinâmica, até a próxima abertura
 let musicaAtual = null;
+const arq = (n) => `assets/musica/${n}.m4a`;
 P.forEach((p) => {
-  if (p.tipo === 'titulo') musicaAtual = MUSICAS[p.id] ? `assets/musica/${MUSICAS[p.id]}.m4a` : null;
+  if (p.tipo === 'titulo') musicaAtual = MUSICAS[p.id] ? arq(MUSICAS[p.id]) : null;
   if (p.tipo === 'placar') musicaAtual = null;
-  if (musicaAtual) p.musica = musicaAtual;
+  if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, fim)
+  else if (musicaAtual) p.musica = musicaAtual;
 });
 
 export const FORA_DO_RANKING = ['felipe'];

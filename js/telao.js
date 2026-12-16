@@ -430,6 +430,8 @@ function tocaMusica(p) {
   if (!m) return;
   if (temSom(p)) som.pause(); else if (som.paused) { aplicaVolume(); som.play().catch(() => {}); }
 }
+// o navegador só libera o som depois da primeira tecla ou clique: aí a música da tela começa
+['keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, () => { const p = passo(); if (somAtual && som.paused && !temSom(p)) { aplicaVolume(); som.play().catch(() => {}); } }));
 const vol = document.createElement('label'); vol.className = 'volume';
 vol.innerHTML = `<span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.05" value="${volume}" aria-label="volume">`;
 document.body.appendChild(vol);
