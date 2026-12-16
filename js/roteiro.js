@@ -103,7 +103,7 @@ const CARDS = [
     stats: [['kvs', '55'], ['ônibus quebrados', '8'], ['pôsteres criados', 'vários']], narrador: 'palmas pra ela, ela é foda…' },
   { pessoas: ['brunao'], titulo: 'rei dos reels', texto: 'mais de 90 reels, entre animados e filmados. quase 1 em cada 5 cards dele foi urgente.',
     stats: [['reels', '90+'], ['urgentes', '~1 em 5']], narrador: 'pode reclamar, bruno, você merece' },
-  { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer telão lindo, com 46 (chupa jp).',
+  { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer arte bonita e telão lindo, com 46 (chupa jp).',
     stats: [['telões', '46'], ['reels', '30']], narrador: 'tinha até esquecido o que era um kv né kkkk' },
   { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', texto: 'pedro e nena mal chegaram e cresceram muito no segundo semestre: de setembro a dezembro foi o pico deles.',
     stats: [['pico', 'set a dez']], narrador: 'divaram muito, crianças, sigam assim <3' },
@@ -168,7 +168,7 @@ P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', t
 const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
 PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
-P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'pessoa mais cvnt', destaque: 'e a mais cvnt do ano é…', sub: '' });
+P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'pessoa mais cvnt', destaque: 'e pessoa mais cvnt do ano é…', sub: '' });
 P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT });
 P.push({ id: 'premio-' + ALMOCO, tipo: 'premio', ...PREMIOS[ALMOCO] });
 
@@ -201,7 +201,7 @@ const MUSICAS = {
   capa: 'super-freaky', entrada: 'super-freaky',
   'cvnt-suspense': 'sequencia-cunt', 'chuva-cvnt': 'sequencia-cunt', 'premio-7': 'sequencia-cunt',
   'placar-1': 'wii', 'placar-2': 'wii', placar: 'wii',
-  fim: 'voyage',
+  'chuva-8': 'quarta-cadeira', 'chuva-9': 'quarta-cadeira', 'chuva-10': 'quarta-cadeira',
   'temporada-1': 'mandinga', 'lacre-titulo': 'mandinga',
   'quemfez-titulo': 'sulamericano',
   'queridinha-titulo': 'eu-sou-o-crime',
@@ -217,7 +217,8 @@ const arq = (n) => `assets/musica/${n}.m4a`;
 P.forEach((p) => {
   if (p.tipo === 'titulo') musicaAtual = MUSICAS[p.id] ? arq(MUSICAS[p.id]) : null;
   if (p.tipo === 'placar') musicaAtual = null;
-  if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, fim)
+  if (['erro', 'einstein'].includes(p.tipo)) p.musica = arq('voyage'); // real ou inventado
+  else if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, chuva)
   else if (musicaAtual) p.musica = musicaAtual;
 });
 
