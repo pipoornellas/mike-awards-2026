@@ -79,10 +79,10 @@ const PREMIOS = [
   { categoria: 'comediante', modo: 'pessoa', narrador: 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk' },
   { categoria: 'atraso do ano', modo: 'pessoa', sub: 'atraso ou personalidade forte?', narrador: 'isso são horas???????' },
   { categoria: 'pontualidade do ano', modo: 'pessoa', narrador: 'dormiu na toy é' },
+  { categoria: 'item de decoração da sala mais carismático', modo: 'texto', narrador: 'sdds malditinha' },
   { categoria: 'melhor almoço da adri', modo: 'texto', narrador: 'rafa, cade o tierlist????????', adri: 'tô de olho!', video: 'assets/chuva/adri.mp4',
     legenda: [[1.3, 4.4, 'olá galera da criação, beijão'], [4.5, 7.2, 'muito obrigada por 2026'], [7.3, 10.7, 'pela parceria, por tudo, ter vcs do meu lado'],
       [10.8, 12.3, 'obrigada por tudo'], [12.4, 15.5, 'que 2027 venha repleto de coisas boas'], [15.6, 18.1, 'EU AMO VOCÊS']] },
-  { categoria: 'item de decoração da sala mais carismático', modo: 'texto', narrador: 'sdds malditinha' },
 ];
 
 const ERROS = [
