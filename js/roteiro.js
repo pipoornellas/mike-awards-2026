@@ -16,11 +16,11 @@ export const PESSOAS = [
 export const nomeDe = (id) => (PESSOAS.find((p) => p.id === id) || { nome: id }).nome;
 export const foto = (id) => `assets/fotos/${id}.jpg?v=4`;
 
-export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'lobo.gif', 'bateria.webp', 'tigre.webp', 'serve.gif', 'deus.webp', 'macaco.webp', 'cachorro.webp', 'cunt.webp'];
+export const FIGURINHAS = ['gnomo.webp', 'danca.webp', 'leque.webp', 'bateria.webp', 'tigre.webp', 'serve.gif', 'deus.webp', 'macaco.webp', 'cachorro.webp', 'cunt.webp'];
 
 // Resultado do formulário (chuva de prêmios). Preencha o top 3 de cada um.
 // respostas do forms (organizadas com o felipe em 15/12). modo diz o tipo de slide.
-export const CVNT = { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem' };
+export const CVNT = { categoria: 'pessoa mais cvnt', modo: 'pessoas', top: [['pedro', 5], ['gabi-nacif', 2], ['nena', 2]], narrador: 'todos servem', gif: 'assets/fig/leque.webp' };
 export const CHUVA = [
   { categoria: 'brisa do ano', modo: 'lista', itens: [
     'jp e bea surpresos que o 100% do photoshop é o tamanho real da impressão',

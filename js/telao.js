@@ -221,7 +221,7 @@ const chuvaBase = (p) => {
     <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
       ${p.itens.map((t) => `<div class="caixa" style="padding:28px 32px;font-size:36px;line-height:1.25">${esc(t)}</div>`).join('')}
     </div>`;
-  if (p.modo === 'pessoas') return `${topo}
+  if (p.modo === 'pessoas') return `${topo}${p.gif ? `<img class="abs pop" src="${p.gif}" alt="" style="right:110px;top:60px;height:230px;width:auto;animation-delay:.6s">` : ''}
     <div class="abs" style="left:340px;top:280px;display:flex;gap:64px;align-items:flex-end">
       ${p.top.map(([id, n], i) => `<div style="display:flex;flex-direction:column;gap:14px">
         <img src="${foto(id)}" alt="" style="width:${i ? 380 : 480}px;height:${i ? 380 : 480}px;object-fit:cover;${i ? '' : 'outline:8px solid var(--lima)'}">
@@ -419,8 +419,11 @@ async function preencherVencedor(p) {
 }
 
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
-  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:80px;width:780px;height:340px;object-fit:contain;object-position:left center">
-  <span class="abs pxo" style="left:120px;top:470px;font-size:110px;line-height:1;color:#fff">até 2027</span>
+  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:70px;width:640px;height:260px;object-fit:contain;object-position:left center">
+  <span class="abs px" style="left:110px;top:350px;font-size:190px;line-height:1;color:var(--lima)">acabou</span>
+  <span class="abs pxo" style="left:120px;top:570px;font-size:72px;line-height:1;color:#fff">até 2027</span>
+  <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1560px;top:900px;width:150px;height:auto">
+  <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1710px;top:900px;height:130px;width:auto">
   <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="right:110px;top:90px;height:330px;width:auto;animation-delay:.3s">
   <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="right:110px;top:440px;height:230px;width:auto;animation-delay:.5s">
   <img class="abs pop" src="assets/ui/avatares.png" alt="" style="left:300px;top:710px;width:1510px;height:auto;image-rendering:pixelated;animation-delay:.7s">
