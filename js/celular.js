@@ -32,7 +32,7 @@ function telaPasso() {
   const p = passo();
   const etapa = p.faixa || p.bloco || (p.tipo === 'premio' || p.tipo === 'chuva' ? 'prêmios' : '');
   let corpo = '';
-  if (p.tipo === 'premio' && revelado() && estado.extra?.sala && acesaMostrada !== p.id) {
+  if ((p.tipo === 'premio' && revelado() || p.tipo === 'vencedor') && estado.extra?.sala && acesaMostrada !== p.id) {
     acesaMostrada = p.id;
     const venceu = estado.extra.vencedor && estado.extra.vencedor === eu;
     const el = document.createElement('div'); el.className = 'acesa' + (venceu ? ' venceu' : '');

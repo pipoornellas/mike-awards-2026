@@ -40,10 +40,10 @@ export const CHUVA = [
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true },
   { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8, crono: { dias: 9455, desde: '2026-12-16T00:00:00-03:00', texto: 'pro bozo ser solto' } },
-  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3, emoji: '😈' },
-  { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4,
+  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3, emoji: '😈', img: 'assets/chuva/cafe-com-t.jpg' },
+  { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4, img: 'assets/chuva/solaris.jpg',
     outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
-  { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2,
+  { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2, img: 'assets/chuva/t20.jpg',
     outros: ['"nenhuma, odeio todos" (2)', 'eca27', 'benjamin constant, nunca reclamaram de nada', 'ufscar aura, divos que fizeram feed de tarô 🥹', 'foc 2026, quem não pede nada', 'delittrus, vem com a d'] },
 ];
 
@@ -117,16 +117,14 @@ const CHUTES = {
     texto: 'cerca de 300 por mês e uns 15 por dia útil.', premio: 'quem cravar ganha day off no aniversário' },
   pontos: { pergunta: 'quantos pontos o time produziu em 2026?', real: 867, sufixo: ' mil', min: 0, max: 2000, passo: 10, unidade: 'mil pontos produzidos',
     texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
+  kvs: { pergunta: 'quantos kvs o time entregou em 2026?', real: 232, min: 0, max: 500, passo: 1, unidade: 'kvs entregues',
+    texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.', narrador: 'É KV KRA K7 NÓSSASINHORA' },
   urgencias: { pergunta: 'quantas urgências foram aprovadas em 2026?', real: 427, min: 0, max: 1000, passo: 5, unidade: 'urgências aprovadas',
     texto: 'mais ou menos 1 em cada 8 cards.', narrador: 'se tudo é urgente, nada é urgente' },
   dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 150, passo: 1, unidade: 'pedidos num dia só',
     texto: 'oh abre alas! 11 de fevereiro, a quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 };
 
-// o ano em números que não vira chute
-const NUMEROS = [
-  { numero: 232, unidade: 'kvs entregues', texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.', narrador: 'É KV KRA K7 NÓSSASINHORA' },
-];
 
 // dados curiosos (1 slide por tópico)
 const CURIOSOS = [
@@ -174,21 +172,26 @@ P.push({ id: 'numeros-titulo', tipo: 'titulo', num: 6, faixa: 'números legais',
 const chute = (k) => P.push({ id: 'chute-' + k, tipo: 'chute', bloco: 'chutes', ...CHUTES[k] });
 chute('cards');
 chute('pontos');
-NUMEROS.forEach((n, i) => P.push({ id: 'numero-' + i, tipo: 'numero', n: i + 1, total: NUMEROS.length, ...n }));
+chute('kvs');
 chute('urgencias');
 P.push({ id: 'top-categorias', tipo: 'top-categorias' });
 CURIOSOS.forEach((c, i) => P.push({ id: 'curioso-' + i, tipo: 'curioso', n: i + 1, total: CURIOSOS.length, ...c }));
 chute('dia');
 ERROS.forEach((e, i) => P.push({ id: 'erro-' + i, tipo: 'erro', bloco: 'escreveu errado', n: i + 1, total: ERROS.length, ...e, correta: e.real ? 'real' : 'inventado' }));
 P.push({ id: 'einstein', tipo: 'einstein' });
-P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' });
+P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' , logo: true });
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim
 P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.' });
+// o vencedor da noite: quem mais acertou (o felipe fica de fora)
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
+[3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
+P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027' });
 P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;
+export const FORA_DO_RANKING = ['felipe'];
 export const VOTAVEIS = ['opcoes', 'quemfez', 'fato', 'premio', 'chute', 'erro'];
 export const COM_RESPOSTA = ['opcoes', 'quemfez', 'fato', 'erro'];
 export const normaliza = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();

@@ -1,4 +1,4 @@
-import { ROTEIRO, PESSOAS, CHUVA, FIGURINHAS, VOTAVEIS, COM_RESPOSTA, nomeDe, foto, normaliza } from './roteiro.js';
+import { ROTEIRO, PESSOAS, CHUVA, FIGURINHAS, VOTAVEIS, COM_RESPOSTA, FORA_DO_RANKING, nomeDe, foto, normaliza } from './roteiro.js';
 import { lerEstado, mudarEstado, ouvirEstado, lerVotos, ouvirVotos, zerarVotos, sala, contar, esc } from './comum.js';
 import { SITE_URL } from './config.js';
 import { icone } from './icones.js';
@@ -62,7 +62,8 @@ R.titulo = (p) => `${faixa(p.faixa)}
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${esc(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
-  </div>`;
+  </div>${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
+  <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1220px;top:480px;width:560px;height:auto">` : ''}`;
 
 R.opcoes = (p) => {
   const c = contar(votos), total = votos.length, max = Math.max(1, ...Object.values(c));
@@ -204,7 +205,7 @@ R.premio = (p) => {
 };
 
 R.chuva = (p) => chuvaBase(p) + narrador(p.narrador, true) + (p.emoji ? emojis(p.emoji) : '');
-const emojis = (e) => [[1560, 80, 150], [1300, 620, 200], [1690, 660, 140], [880, 720, 120], [300, 640, 110], [1120, 110, 100]]
+const emojis = (e) => [[1560, 80, 150], [1720, 420, 170], [1690, 120, 120], [880, 720, 120], [620, 880, 110], [1120, 110, 100]]
   .map(([x, y, t], k) => `<span class="abs ${k % 2 ? 'flutua' : 'balanca'}" style="left:${x}px;top:${y}px;font-size:${t}px;line-height:1">${e}</span>`).join('');
 const chuvaBase = (p) => {
   const votos = (n) => n ? `<span style="font-size:32px;color:#fff">${n} votos</span>` : '';
@@ -238,10 +239,10 @@ const chuvaBase = (p) => {
     </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1250px;top:660px;width:400px;height:auto">
     <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1590px;top:610px;height:340px;width:auto">` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
   return `${topo}
-    <div class="abs" style="left:120px;top:330px;width:1680px;display:flex;flex-direction:column;gap:20px">
-      ${PX(esc(p.vencedor), p.vencedor.length > 20 ? 140 : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
-      <div style="height:48px"></div>${outros(p.outros, 1500)}
-    </div>`;
+    <div class="abs" style="left:120px;top:330px;width:${p.img ? 1060 : 1680}px;display:flex;flex-direction:column;gap:20px">
+      ${PX(esc(p.vencedor), p.vencedor.length > 20 ? (p.img ? 110 : 140) : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
+      <div style="height:48px"></div>${outros(p.outros, p.img ? 1040 : 1500)}
+    </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="right:120px;top:${p.outros ? 300 : 560}px;max-width:${p.outros ? 560 : 520}px;max-height:${p.outros ? 620 : 420}px;border:8px solid var(--tinta);box-shadow:12px 12px 0 var(--lima)">` : ''}`;
 };
 
 const bloco = (big, small) => `<div class="caixa" style="padding:28px;display:flex;flex-direction:column;gap:10px">${PX(big, 80)}<span style="font-size:28px;line-height:1.3">${small}</span></div>`;
@@ -326,7 +327,8 @@ R.einstein = () => {
     </div>
     <div class="abs" style="left:1100px;top:380px;width:700px;display:flex;flex-direction:column;gap:20px">
       <div style="background:var(--lima);padding:40px">${PX('EINTEIN 28 PEDIDO CERTO PRODUTOS', 64, 'line-height:1.05')}</div>
-      <span style="font-size:32px">o pedido tava certo. a turma, nem tanto.</span></div>
+      <span style="font-size:32px">o pedido tava certo. a turma, nem tanto.</span>
+      <img class="pop" src="assets/ui/rq.png" alt="" style="width:700px;height:auto;margin-top:20px;border:6px solid var(--tinta);animation-delay:.6s"></div>
     <div class="abs" style="left:120px;bottom:64px;display:flex;align-items:baseline;gap:24px;color:#fff">${PX('1 em cada 11', 72)}<span style="font-size:32px">títulos da turma saiu com o nome errado</span></div>`;
 };
 
@@ -363,6 +365,51 @@ async function preencherPlacar() {
   if (bl) bl.innerHTML = Object.entries(blocos).map(([n, b]) => `<div><div style="display:flex;justify-content:space-between;font-size:32px"><span>${esc(n)}</span>${PX(pct(b.ok, b.n) + '%', 32)}</div><div style="height:20px;background:rgba(255,255,255,.35);margin-top:8px"><div style="width:${pct(b.ok, b.n)}%;height:20px;background:var(--tinta)"></div></div></div>`).join('');
 }
 
+// ---------- vencedor da noite: 1 ponto por acerto; nos chutes, 3/2/1 pros mais próximos. desempate: soma das distâncias nos chutes
+async function ranking() {
+  const todos = await lerVotos(); const pts = {}, dist = {};
+  PESSOAS.filter((x) => !FORA_DO_RANKING.includes(x.id)).forEach((x) => { pts[x.id] = 0; dist[x.id] = 0; });
+  ROTEIRO.forEach((p) => {
+    const vs = todos.filter((v) => v.passo === p.id && v.pessoa in pts);
+    if (COM_RESPOSTA.includes(p.tipo)) vs.forEach((v) => { if (v.valor === String(p.correta)) pts[v.pessoa]++; });
+    if (p.tipo === 'chute') {
+      const d = (v) => Math.abs(+v.valor - p.real);
+      [...vs].sort((a, b) => d(a) - d(b)).slice(0, 3).forEach((v, i) => (pts[v.pessoa] += 3 - i));
+      Object.keys(pts).forEach((id) => { const v = vs.find((x) => x.pessoa === id); dist[id] += v ? d(v) / (p.max - p.min) : 1; });
+    }
+  });
+  return Object.keys(pts).map((id) => ({ id, pts: pts[id], dist: dist[id] })).sort((a, b) => b.pts - a.pts || a.dist - b.dist);
+}
+R.podio = (p) => `${faixa('o vencedor')}
+  <h1 class="abs px" style="left:0;top:90px;width:1920px;text-align:center;margin:0;font-size:96px;line-height:1">quem mais conhece o time?</h1>
+  <div class="abs" data-podio style="left:0;top:200px;width:1920px;height:840px"></div>`;
+async function preencherPodio(p) {
+  const r = await ranking(), el = tela.querySelector('[data-podio]'); if (!el || passo() !== p) return;
+  const col = (pos, x, alt) => { const t = r[pos - 1], vis = pos >= p.ate && t;
+    return `<div class="abs ${vis && pos === p.ate ? 'pop' : ''}" style="left:${x}px;bottom:0;width:440px;display:flex;flex-direction:column;align-items:center;gap:14px">
+      ${vis ? `<img src="${foto(t.id)}" alt="" style="width:${pos === 1 ? 380 : 300}px;height:${pos === 1 ? 380 : 300}px;object-fit:cover;${pos === 1 ? 'outline:8px solid var(--lima)' : ''}">
+        ${PX(esc(nomeDe(t.id)), pos === 1 ? 80 : 56)}<span style="font-size:28px">${t.pts} pontos</span>`
+      : `<div style="width:300px;height:300px;background:var(--tinta);display:flex;align-items:center;justify-content:center">${PX('?', 200, 'color:var(--lima)')}</div>`}
+      <div style="width:440px;height:${alt}px;background:${pos === 1 ? 'var(--lima)' : 'var(--tinta)'};color:${pos === 1 ? 'var(--tinta)' : '#fff'};display:flex;justify-content:center;padding-top:16px">${PX(pos + 'º', 96)}</div></div>`; };
+  el.innerHTML = col(2, 260, 160) + col(1, 740, 230) + col(3, 1220, 110);
+}
+R.vencedor = (p) => `${faixa('o vencedor')}
+  <img class="abs chove" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:300px;object-fit:cover">
+  <div class="abs" data-vencedor style="left:0;top:0;width:1920px;height:1080px"></div>`;
+async function preencherVencedor(p) {
+  const r = await ranking(), el = tela.querySelector('[data-vencedor]'); if (!el || passo() !== p) return;
+  const t = r[0]; if (!t) { el.innerHTML = `<span class="abs" style="left:120px;top:300px;font-size:40px">ninguém votou</span>`; return; }
+  el.innerHTML = `<img class="abs pop" src="${foto(t.id)}" alt="" style="left:120px;top:160px;width:620px;height:620px;object-fit:cover;outline:10px solid var(--lima)">
+    <img class="abs" src="assets/ui/icone-coroa.svg" alt="" style="left:80px;top:100px;width:140px;height:140px;transform:rotate(-12deg)">
+    <div class="abs" style="left:820px;top:180px;width:1000px;display:flex;flex-direction:column;gap:24px">
+      <span style="font-size:36px">${esc(p.categoria)}</span>
+      ${PX(esc(nomeDe(t.id)), 220, 'color:var(--lima);line-height:.9')}
+      <span style="font-size:40px;color:#fff">${t.pts} pontos</span>
+      <div class="caixa" style="padding:32px;margin-top:24px"><span style="font-size:24px;letter-spacing:.1em">ganhou</span>${PX(esc(p.premio), 64, 'display:block;margin-top:10px;line-height:1.05')}</div>
+    </div>`;
+  if (estado.extra?.vencedor !== t.id) { estado.extra = { sala: true, vencedor: t.id }; await mudarEstado({ extra: estado.extra }); }
+}
+
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:560px;top:120px;width:1200px;height:460px;object-fit:contain">
   <span class="abs pxo" style="left:0;top:590px;width:1920px;text-align:center;font-size:96px;color:#fff">até 2027</span>${narrador(p.narrador)}`;
@@ -379,6 +426,8 @@ function render() {
   if (lg && vd && p.legenda) vd.addEventListener('timeupdate', () => { const f = p.legenda.find(([a, b]) => vd.currentTime >= a && vd.currentTime < b); lg.textContent = f ? f[2] : ''; });
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
+  if (p.tipo === 'podio') preencherPodio(p);
+  if (p.tipo === 'vencedor') preencherVencedor(p);
   if (p.tipo === 'loop') {
     let i = 0; const pre = p.imgs.map((src) => { const im = new Image(); im.src = src; return im; });
     loopTimer = setInterval(() => {
