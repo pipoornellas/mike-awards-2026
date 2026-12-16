@@ -406,7 +406,9 @@ async function preencherVencedor(p) {
       ${PX(esc(nomeDe(t.id)), 220, 'color:var(--lima);line-height:.9')}
       <span style="font-size:40px;color:#fff">${t.pts} pontos</span>
       <div class="caixa" style="padding:32px;margin-top:24px"><span style="font-size:24px;letter-spacing:.1em">ganhou</span>${PX(esc(p.premio), 64, 'display:block;margin-top:10px;line-height:1.05')}</div>
-    </div>`;
+    </div>
+    <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1180px;top:820px;width:340px;height:auto">
+    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1580px;top:810px;height:260px;width:auto">`;
   if (estado.extra?.vencedor !== t.id) { estado.extra = { sala: true, vencedor: t.id }; await mudarEstado({ extra: estado.extra }); }
 }
 
