@@ -51,7 +51,8 @@ R.entrada = () => `${faixa('mike awards 2026')}
     ${PX(`<span data-presentes>${presentes.length}</span>/${PESSOAS.length}`, 72)}
     <span style="font-size:28px;margin-bottom:12px">entraram</span>
     <div data-lista style="display:flex;flex-direction:column;gap:14px">${listaPresenca()}</div>
-  </div>`;
+  </div>
+  <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:820px;top:820px;width:260px;height:auto">`;
 const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p.id);
   return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
 
@@ -186,7 +187,9 @@ R.premio = (p) => {
           ${t.img ? `<img src="${t.img}" alt="" style="width:${w ? 400 : 340}px;height:${w ? 400 : 340}px;object-fit:cover">` : ''}
           ${PX(esc(t.nome), w ? (t.img ? 80 : 64) : (t.img ? 56 : 44))}
           <span style="font-size:28px">${t.n} votos</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
-    </div>${narrador(p.narrador, true)}`;
+    </div>${narrador(p.narrador, true)}${p.adri ? `<div class="abs pop" style="right:60px;bottom:60px;display:flex;align-items:flex-end;gap:20px;animation-delay:.8s">
+      <span class="px" style="background:var(--tinta);color:#fff;font-size:40px;line-height:1;padding:18px 26px;margin-bottom:150px">${esc(p.adri)}</span>
+      <img src="${foto('adri')}" alt="adri" style="width:260px;height:260px;object-fit:cover;border:6px solid var(--tinta)"></div>` : ''}`;
 };
 
 R.chuva = (p) => chuvaBase(p) + narrador(p.narrador, true) + (p.emoji ? emojis(p.emoji) : '');
@@ -218,7 +221,7 @@ const chuvaBase = (p) => {
     <video class="abs" src="${p.video}" autoplay loop playsinline style="left:120px;top:330px;width:1120px;height:630px;object-fit:contain;background:var(--tinta)"></video>
     <div class="abs" style="left:1310px;top:330px;width:500px;display:flex;flex-direction:column;gap:20px">
       ${PX(esc(p.vencedor), 104, 'color:var(--lima);line-height:.95')}${p.sub ? `<span style="font-size:36px;line-height:1.25">${esc(p.sub)}</span>` : ''}${votos(p.votos)}
-    </div>`;
+    </div>${p.chimpanze ? '<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1290px;top:580px;width:540px;height:auto">' : ''}`;
   return `${topo}
     <div class="abs" style="left:120px;top:330px;width:1680px;display:flex;flex-direction:column;gap:20px">
       ${PX(esc(p.vencedor), p.vencedor.length > 20 ? 140 : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
@@ -354,7 +357,7 @@ function render() {
   const p = passo();
   clearInterval(loopTimer);
   const html = (R[p.tipo] || R.capa)(p);
-  tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}</div>`;
+  tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''}">${html}<span class="nslide">${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
   animar();
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
   if (p.tipo === 'placar') preencherPlacar();
