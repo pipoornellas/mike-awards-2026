@@ -205,7 +205,7 @@ const MUSICAS = {
   'cvnt-suspense': 'sequencia-cunt', 'chuva-cvnt': 'sequencia-cunt', 'premio-7': 'sequencia-cunt',
   'placar-1': 'wii', 'placar-2': 'wii', placar: 'wii',
   'temporada-1': 'mandinga', 'lacre-titulo': 'mandinga',
-  'quemfez-titulo': 'sulamericano',
+  'quemfez-titulo': 'caminho-do-bem',
   'queridinha-titulo': 'eu-sou-o-crime',
   'temporada-2': 'so-quero-dinheiro', 'verdade-titulo': 'so-quero-dinheiro',
   'premios-titulo': 'foguinho',
