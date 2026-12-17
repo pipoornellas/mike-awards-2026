@@ -34,16 +34,16 @@ export const CHUVA = [
   ] },
   { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-lobo.mp4', vencedor: 'lobo dançante', sub: 'ikililiki', votos: 4,
     outros: ['simone e a caixa de pandora'] },
-  { categoria: 'meme do ano', modo: 'video', video: 'assets/chuva/meme-timmaia.mp4', vencedor: 'morreu?! de covid?!', sub: 'tim maia morreu', votos: 4 },
+  { categoria: 'meme do ano', modo: 'video', video: 'assets/chuva/meme-timmaia.mp4', vencedor: 'morreu?!\nde covid?!', sub: 'tim maia morreu', votos: 4 },
   { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-gnomio.mp4', vencedor: 'saaaaai gnomio', sub: 'o gnomo com ukulele' },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true, audio: 'assets/chuva/lobo-audio.m4a' },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true, fala: 'essa eu sei kkk', audio: 'assets/chuva/lobo-audio.m4a' },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true, fala: 'os cowboy vai litorando kkk' },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true, fala: 'ala os corno kkkkk', formato: [1120, 560] },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true, fala: 'faça o L ai por gentileza', formato: [700, 700] },
   { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8, crono: { dias: 9455, desde: '2026-12-16T00:00:00-03:00', texto: 'pro bozo ser solto' } },
-  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t, com simone e aline', votos: 3, emoji: '😈', img: 'assets/chuva/cafe-com-t.jpg' },
+  { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t,\ncom simone e aline', votos: 3, emoji: '😈', img: 'assets/chuva/cafe-com-t.jpg' },
   { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4, img: 'assets/chuva/solaris.jpg',
-    outros: ['fmu 28', 'inteli (dos jogos vermelhos com a foto do lula) ☠️', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
+    outros: ['fmu 28', { texto: 'inteli (dos jogos vermelhos com a foto do lula) ☠️', img: 'assets/chuva/inteli.jpg' }, '\n', 'mobli', 'espm 26.2', 'ibmec 26', 'fau mack ou a mellis'] },
   { categoria: 'comissão amorzinho', modo: 'vencedor', vencedor: 't20', votos: 2, img: 'assets/chuva/t20.jpg',
     outros: ['"nenhuma, odeio todos" (2)', 'eca27', 'benjamin constant, nunca reclamaram de nada', 'ufscar aura, divos que fizeram feed de tarô 🥹', 'foc 2026, quem não pede nada', 'delittrus, vem com a d'] },
 ];
@@ -96,7 +96,7 @@ const ERROS = [
 ];
 
 const CARDS = [
-  { pessoas: ['gabi-mattar'], titulo: 'uma máquina, uma besta enjaulada!', texto: 'maior entrega de cards do ano, cerca de 1 em cada 4. é também quem mais recebeu urgências: 100!',
+  { pessoas: ['gabi-mattar'], titulo: 'uma máquina,\numa besta enjaulada!', texto: 'maior entrega de cards do ano, cerca de 1 em cada 4. é também quem mais recebeu urgências: 100!',
     stats: [['cards do ano', '~1 em 4'], ['urgências', '100']], narrador: 'bombeira master, obrigado diva' },
   { pessoas: ['rafa'], titulo: 'filma e edita', texto: 'é o bixão memo ein. deu a vida em março: entregou simplesmente 123 cards.',
     stats: [['cards em março', '123']], nota: '7 coberturas e partindo para a oitava. boa sorte rafa!', narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
@@ -114,15 +114,15 @@ const CARDS = [
 
 // números legais: os números que viram chute (a sala chuta antes, o telão revela)
 const CHUTES = {
-  cards: { pergunta: 'quantos cards o time fez em 2026?', real: 3481, min: 0, max: 6000, passo: 50, unidade: 'cards',
+  cards: { pergunta: 'quantos cards o time fez\nem 2026?', real: 3481, min: 0, max: 6000, passo: 50, unidade: 'cards',
     texto: 'cerca de 300 por mês e uns 15 por dia útil.', premio: 'quem cravar ganha day off no aniversário' },
   pontos: { pergunta: 'quantos pontos o time produziu em 2026?', real: 867, sufixo: ' mil', min: 0, max: 2000, passo: 10, unidade: 'mil pontos produzidos',
     texto: 'em mais de 150 turmas atendidas.', narrador: 'vale um playstation?' },
-  kvs: { pergunta: 'quantos kvs o time entregou em 2026?', real: 232, min: 0, max: 500, passo: 1, unidade: 'kvs entregues',
+  kvs: { pergunta: 'quantos kvs o time\nentregou em 2026?', real: 232, min: 0, max: 500, passo: 1, unidade: 'kvs entregues',
     texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.', narrador: 'É KV KRA K7 NÓSSASINHORA' },
   urgencias: { pergunta: 'quantas urgências foram aprovadas em 2026?', real: 427, min: 0, max: 1000, passo: 5, unidade: 'urgências aprovadas',
     texto: 'mais ou menos 1 em cada 8 cards.', narrador: 'se tudo é urgente, nada é urgente' },
-  dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 200, passo: 1, unidade: 'pedidos num dia só',
+  dia: { semPergunta: true, pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 200, passo: 1, unidade: 'pedidos num dia só',
     texto: 'oh abre alas! 11 de fevereiro, a quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 };
 
@@ -150,7 +150,7 @@ P.push({ id: 'queridinha-titulo', tipo: 'titulo', num: 3, faixa: '1ª temporada'
 P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª temporada', pergunta: 'qual turma tem a id queridinha de 2026?', sub: '(entre nós)',
   opcoes: ['espm 27.2 encore', 'espm 26.2', 'ibmec 2026', 'fmj 53'], correta: 0, tempo: 10, narrador: 'somos todos viúvos e viúvas' });
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
-  imgs: ['espm-encore-bea', 'espm-encore-bruno', 'espm-bea', 'espm-bruno', 'espm-rafa'].map((n) => `assets/encore/${n}.jpg`) });
+  imgs: ['espm-bea', 'espm-bruno', 'espm-rafa', 'espm-encore-bruno', 'espm-encore-bea'].map((n) => `assets/encore/${n}.jpg`) });
 
 P.push({ id: 'placar-1', tipo: 'placar', narrador: 'caracas', parcial: true });
 
@@ -169,8 +169,9 @@ P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', t
 const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
 PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
+P.find((p) => p.categoria === 'brisa do ano').musica0 = 'so-deus-sabe';
 P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'quem aqui serviu?', destaque: 'e a pessoa mais cvnt do ano é…', sub: '' });
-P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT, confete: true });
+P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT, confete: 'arcoiris' });
 P.push({ id: 'premio-' + ALMOCO, tipo: 'premio', ...PREMIOS[ALMOCO] });
 
 // números legais: abre com o chute, que já entrega o número na revelação
@@ -226,6 +227,7 @@ P.forEach((p) => {
   if (p.tipo === 'placar') musicaAtual = null;
   if (['erro', 'einstein'].includes(p.tipo)) p.musica = arq('voyage'); // real ou inventado
   else if (p.tipo === 'chuva' && ['melhor dia do ano', 'comissão mais osso', 'comissão amorzinho'].includes(p.categoria)) p.musica = arq('quarta-cadeira');
+  else if (p.musica0) p.musica = arq(p.musica0);
   else if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, chuva)
   else if (musicaAtual) p.musica = musicaAtual;
 });
