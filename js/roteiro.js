@@ -39,7 +39,7 @@ export const CHUVA = [
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true, fala: 'essa eu sei kkk', audio: 'assets/chuva/lobo-audio.m4a' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true, fala: 'os cowboy vai litorando kkk' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true, fala: 'ala os corno kkkkk', formato: [1120, 560] },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio bolsonaro na cabesssss', chimpanze: true, fala: 'fugiu kkkkkkkkk', formato: [700, 700], perto: true },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio bolsonaro\nna cabesssss', chimpanze: true, fala: 'fugiu kkkkkkkkk', formato: [700, 700], perto: true },
   { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8, crono: { dias: 9455, desde: '2026-12-16T00:00:00-03:00', texto: 'pro bozo ser solto' } },
   { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t,\ncom simone e aline', votos: 3, emoji: '😈', img: 'assets/chuva/cafe-com-t.jpg' },
   { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4, img: 'assets/chuva/solaris.jpg',
@@ -99,14 +99,14 @@ const CARDS = [
   { pessoas: ['gabi-mattar'], titulo: 'uma máquina,\numa besta enjaulada!', texto: 'maior entrega de cards do ano, cerca de 1 em cada 4. é também quem mais recebeu urgências: 100!',
     stats: [['cards do ano', '~1 em 4'], ['urgências', '100']], narrador: 'bombeira master, obrigado diva' },
   { pessoas: ['rafa'], titulo: 'filma e edita', texto: 'é o bixão memo ein. deu a vida em março: entregou simplesmente 123 cards.',
-    stats: [['cards em março', '123']], nota: '7 coberturas e partindo para a oitava. boa sorte rafa!', narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
+    stats: [['cards em março', '123']], nota: '7 coberturas e partindo para a oitava.\nboa sorte rafa!', narrador: 'e ainda sobrou fôlego pra fazer as coberturas do ano kkkkk' },
   { pessoas: ['bea'], titulo: 'rainha dos kvs', texto: '55 kvs. você piscou, ela entrega mais um kv fancy chique luxo espacial cunt smart líquido moderno fresh 4d refinado crispy bonito priti.',
     stats: [['kvs', '55'], ['ônibus quebrados', '8'], ['pôsteres criados', 'vários']], narrador: 'palmas pra ela, ela é foda…' },
-  { pessoas: ['brunao'], titulo: 'rei dos reels', texto: 'mais de 90 reels, entre animados e filmados. quase 1 em cada 5 cards dele foi urgente.',
+  { pessoas: ['brunao'], titulo: 'rei dos reels', texto: 'mais de 90 reels, entre animados e filmados.\nquase 1 em cada 5 cards dele foi urgente.',
     stats: [['reels', '90+'], ['urgentes', '~1 em 5']], narrador: 'pode reclamar, bruno, você merece' },
-  { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer arte bonita e telão lindo, com 46 (chupa jp).',
+  { pessoas: ['gabi-nacif'], titulo: 'ela domou a espm :o', texto: 'nossa especialista em fazer arte bonita\ne telão lindo, com 46 (chupa jp to chegando).',
     stats: [['telões', '46'], ['reels', '30']], narrador: 'tinha até esquecido o que era um kv né kkkk' },
-  { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', texto: 'pedro e nena mal chegaram e cresceram muito no segundo semestre: de setembro a dezembro foi o pico deles.',
+  { pessoas: ['pedro', 'nena'], titulo: 'duplinha cu-nt', texto: 'pedro e nena mal chegaram e cresceram muito no segundo semestre, fazendo artes bonitas: de setembro a dezembro foi o pico deles.',
     stats: [['pico', 'set a dez']], narrador: 'divaram muito, crianças, sigam assim <3' },
   { pessoas: ['jp'], titulo: 'keep in motion', texto: 'maior número de cards de um designer num dia só: 23. também é quem mais fez telão: 58.',
     stats: [['cards num dia', '23'], ['telões', '58']], narrador: 'ok pessoal, aqui podemos ver que ele só farmou telão… valeu jp' },
@@ -142,11 +142,11 @@ P.push({ id: 'entrada', tipo: 'entrada' });
 P.push({ id: 'temporada-1', tipo: 'titulo', faixa: '1ª temporada', titulo: '1ª temporada', sub: 'maior lacre, quem que fez? e a id queridinha.' });
 P.push({ id: 'lacre-titulo', tipo: 'titulo', num: 1, faixa: '1ª temporada', titulo: 'maior lacre', sub: '3 opções, uma correta. vota no celular.' });
 P.push({ id: 'lacre', tipo: 'opcoes', bloco: 'maior lacre', faixa: '1ª temporada', pergunta: 'qual foi o maior lacre de 2026?',
-  opcoes: ['malévola no egito', 'show do tim maia no novo anhangabaú', 'nova id da toy!'], correta: 2, tempo: 10, narrador: 'lacre de la lacre' });
+  opcoes: ['malévola no egito', 'show do tim maia no novo anhangabaú', 'nova id da toy!'], correta: 2, tempo: 15, narrador: 'lacre de la lacre' });
 P.push({ id: 'lacre-feed', tipo: 'lacre-feed' });
-P.push({ id: 'quemfez-titulo', tipo: 'titulo', num: 2, faixa: '1ª temporada', titulo: 'quem que fez?', sub: 'uma id por vez. vota em quem você acha que fez.' });
+P.push({ id: 'quemfez-titulo', tipo: 'titulo', num: 2, faixa: '1ª temporada', titulo: 'quem que fez?', sub: 'vota em quem você acha que fez.' });
 QUEM_FEZ.forEach((q, i) => P.push({ id: 'qf-' + q.autor, tipo: 'quemfez', bloco: 'quem que fez?', n: i + 1, total: QUEM_FEZ.length, ...q, correta: q.autor }));
-P.push({ id: 'queridinha-titulo', tipo: 'titulo', num: 3, faixa: '1ª temporada', titulo: 'id queridinha', sub: '(entre nós) 10 segundos pra responder.' });
+P.push({ id: 'queridinha-titulo', tipo: 'titulo', num: 3, faixa: '1ª temporada', titulo: 'id queridinha', sub: '(entre nós)' });
 P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª temporada', pergunta: 'qual turma tem a id queridinha de 2026?', sub: '(entre nós)',
   opcoes: ['espm 26.2', 'ibmec 2026', 'fmj 53', 'espm 27.2 encore'], correta: 3, tempo: 10, narrador: 'somos todos viúvos e viúvas' });
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
@@ -193,9 +193,9 @@ CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total:
 // fim
 P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', kermit: true });
 // o vencedor da noite: quem mais acertou (o felipe fica de fora)
-P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', encerramento: true });
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece\no time?', encerramento: true });
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
-P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027', narrador: 'cobrar o felipe por gentileza' });
+P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra 2027', narrador: 'cobrar o felipe por gentileza' });
 P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', linhas: ['Muito obrigado por esse ano.', 'Estamos voando!', '2027 vai ser foda...'] });
 P.push({ id: 'fim', tipo: 'fim', confete: true, narrador: 'agora vão trocar presente que o mike tá de olho' });
 

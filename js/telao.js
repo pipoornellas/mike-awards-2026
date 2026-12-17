@@ -53,7 +53,8 @@ R.entrada = () => `${faixa('mike awards 2026')}
     <span style="font-size:28px;margin-bottom:12px">entraram</span>
     <div data-lista style="display:flex;flex-direction:column;gap:14px">${listaPresenca()}</div>
   </div>
-  <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:820px;top:820px;width:260px;height:auto">`;
+  <img class="abs" src="assets/ui/mike-3d.png" alt="" style="right:150px;top:680px;height:360px;width:auto">
+  <span class="abs px pop" style="right:110px;top:590px;background:var(--tinta);color:#fff;font-size:32px;line-height:1;padding:16px 24px;animation-delay:.6s">vai começaaaaaarrrrrr</span>`;
 const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p.id);
   return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
 
@@ -244,9 +245,10 @@ const chuvaBase = (p) => {
       ${p.crono ? `<div class="caixa" style="margin-top:40px;padding:24px;display:flex;flex-direction:column;gap:14px">
         <div data-crono="${new Date(p.crono.desde).getTime() + p.crono.dias * 864e5}" style="display:grid;grid-template-columns:repeat(5,auto);gap:6px 14px;align-items:baseline"></div>
         <span style="font-size:30px">${esc(p.crono.texto)}</span></div>` : ''}
-    </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1170px;top:760px;width:300px;height:auto">
-    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1440px;top:720px;height:270px;width:auto">
-    <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1640px;top:750px;height:230px;width:auto">` : ''}${p.fala ? `<div class="abs pop" style="left:1300px;top:600px;z-index:6;animation-delay:.8s"><span class="px" style="display:inline-block;background:var(--tinta);color:#fff;font-size:34px;line-height:1.1;padding:14px 22px;max-width:520px">${esc(p.fala)}</span><i style="position:absolute;left:200px;bottom:-14px;width:16px;height:14px;background:var(--tinta)"></i></div>` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
+    </div>${p.chimpanze ? (() => { const L = 120, T = p.formato ? 300 : 330, W = p.formato ? p.formato[0] : 1120, H = p.formato ? p.formato[1] : 630, base = T + H, x = L + W - 700;
+      return `<div class="abs" style="left:${x}px;top:${base - 260}px;width:690px;height:260px;display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;z-index:3;pointer-events:none">
+        <img src="assets/ui/chimpanze-g.webp" alt="" style="width:270px;height:auto;margin-right:-40px"><img src="assets/ui/lobo.webp" alt="" style="height:240px;width:auto"><img src="assets/ui/barriguinha.webp" alt="" style="height:220px;width:auto"></div>`; })() : ''}${p.fala ? `<img class="abs" src="assets/ui/mike-3d.png" alt="" style="right:120px;top:640px;height:360px;width:auto;transform:scaleX(-1)">
+      <div class="abs pop" style="right:360px;top:590px;z-index:6;animation-delay:.8s"><span class="px" style="display:inline-block;background:var(--tinta);color:#fff;font-size:34px;line-height:1.1;padding:14px 22px;max-width:520px">${esc(p.fala)}</span><i style="position:absolute;right:-14px;bottom:14px;width:14px;height:14px;background:var(--tinta)"></i></div>` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
   return `${topo}
     <div class="abs" style="left:120px;top:330px;width:${p.img ? 1060 : 1680}px;display:flex;flex-direction:column;gap:20px">
       ${PX(br(p.vencedor), p.vencedor.replace('\n', '').length > 20 ? (p.img ? 110 : 140) : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
@@ -260,7 +262,7 @@ R.numero = (p) => `${faixa('números legais')}
   <div class="abs" style="left:120px;top:220px;width:1680px;display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;align-items:baseline;gap:32px">${CONTA(p.numero, 360, 'line-height:.9')}${p.sufixo ? PX(p.sufixo, 200, 'line-height:.9') : ''}</div>
     ${PX(esc(p.unidade), 96, 'color:#fff')}
-    <span style="font-size:44px;line-height:1.3;max-width:1300px">${esc(p.texto)}</span>
+    <span style="font-size:44px;line-height:1.3;max-width:1300px">${br(p.texto)}</span>
   </div>${narrador(p.narrador)}`;
 
 R.curioso = (p) => `${faixa('números legais')}
@@ -269,7 +271,7 @@ R.curioso = (p) => `${faixa('números legais')}
   ${p.blocos ? `<div class="abs grade" style="left:120px;top:400px;width:1680px;grid-template-columns:repeat(${p.blocos.length},minmax(0,1fr))">${p.blocos.map(([b, s]) => `<div class="caixa" style="padding:40px;display:flex;flex-direction:column;gap:16px">${/^\d+$/.test(b) ? CONTA(+b, 120) : PX(esc(b), 96)}<span style="font-size:32px;line-height:1.3">${esc(s)}</span></div>`).join('')}</div>` : ''}
   ${p.destaque ? `<div class="abs" style="left:120px;top:340px;display:flex;flex-direction:column;gap:12px"><div class="pop" style="background:var(--lima);padding:24px 40px;align-self:flex-start">${PX(esc(p.destaque[0]), 140)}</div>${PX(esc(p.destaque[1]), 72, 'color:#fff')}</div>` : ''}
   ${p.lista ? `<div class="abs" style="left:1200px;top:420px;width:600px;display:flex;flex-direction:column;gap:20px"><span style="font-size:28px">depois vêm</span>${p.lista.map(([t, n]) => `<div style="display:flex;justify-content:space-between;font-size:44px;border-top:3px solid var(--tinta);padding-top:12px"><span>${esc(t)}</span>${CONTA(+n, 44)}</div>`).join('')}</div>` : ''}
-  ${p.texto ? `<span class="abs" style="left:120px;top:${p.blocos ? 760 : 640}px;font-size:44px;color:#fff">${esc(p.texto)}</span>` : ''}
+  ${p.texto ? `<span class="abs" style="left:120px;top:${p.blocos ? 760 : 640}px;font-size:44px;color:#fff">${br(p.texto)}</span>` : ''}
   ${narrador(p.narrador, true)}`;
 
 // imagens e falas que entram por cima de algumas telas
@@ -365,11 +367,11 @@ R.card = (p) => {
     <div style="padding:28px;display:flex;flex-direction:column;gap:18px">
       ${PX(p.pessoas.map(nomeDe).join(' & '), 72)}
       ${p.stats.map(([k, v]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;border-top:3px solid #fff;padding-top:14px"><span>${esc(k)}</span>${PX(esc(v), 48)}</div>`).join('')}
-      ${p.nota ? `<span style="font-size:28px;line-height:1.3;border-top:3px solid #fff;padding-top:14px">${esc(p.nota)}</span>` : ''}
+      ${p.nota ? `<span style="font-size:28px;line-height:1.3;border-top:3px solid #fff;padding-top:14px">${br(p.nota)}</span>` : ''}
     </div></div>
   <div class="abs" style="left:${w + 220}px;top:140px;width:${1800 - w - 220}px;display:flex;flex-direction:column;gap:40px">
     ${PX(br(p.titulo), p.titulo.length > 22 ? 96 : 128, 'line-height:.95')}
-    <span style="font-size:44px;line-height:1.35;color:#fff">${esc(p.texto)}</span>
+    <span style="font-size:44px;line-height:1.35;color:#fff">${br(p.texto)}</span>
   </div>
   ${p.narrador ? `<div class="narr" style="left:${w + 100}px;width:${1920 - w - 100}px"><img src="assets/ui/mike-3d.png" alt=""><div class="balao" style="white-space:normal;max-width:${1920 - w - 420}px">${esc(p.narrador)}</div><div class="rabo"></div><div class="rabo"></div></div>` : ''}`;
 };
