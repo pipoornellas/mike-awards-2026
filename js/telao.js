@@ -462,6 +462,34 @@ R.fimProposta = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1715px;top:930px;width:110px;height:auto">
   <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1820px;top:925px;height:105px;width:auto">
   ${coracoes()}`;
+// proposta experimental A: palavra gigante atrás, mike à esquerda cortado pela borda, logo cruzando, fotos como adesivos, personagens em fila
+R.fimExperimental = () => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
+  <span class="abs px" aria-hidden="true" style="left:700px;top:370px;width:1220px;text-align:center;font-size:420px;line-height:1;color:#c9c6ff;white-space:nowrap;letter-spacing:-.03em">acabou</span>
+  <img class="abs" src="assets/ui/mike-3d.png" alt="mike" style="left:-200px;top:200px;height:1200px;width:auto">
+  <div class="abs" style="left:50px;top:70px;transform:rotate(-6deg);z-index:3"><img class="pop" src="assets/ui/logo-lima.svg" alt="mike awards" style="width:760px;height:230px;object-fit:contain;filter:drop-shadow(10px 10px 0 #292d28);animation-delay:.4s"></div>
+  <div class="abs" style="left:870px;top:90px;transform:rotate(-4deg)"><img class="pop" src="assets/ui/grupo.jpg" alt="" style="width:660px;height:auto;animation-delay:.8s"></div>
+  <div class="abs" style="right:70px;top:110px;transform:rotate(6deg)"><img class="pop" src="assets/ui/amigos.jpg" alt="" style="width:290px;height:auto;animation-delay:1s"></div>
+  <div class="abs" style="right:90px;top:360px;transform:rotate(6deg)"><span class="px pop" style="display:block;background:#d6fd3a;color:#292d28;font-size:44px;line-height:1;padding:14px 22px;animation-delay:1.2s">até 2027</span></div>
+  <img class="abs" src="assets/ui/avatares-sem-fundo.png" alt="" style="left:40px;top:905px;width:1500px;height:auto;image-rendering:pixelated;z-index:3">
+  <div class="abs" style="right:30px;top:890px;z-index:3;display:flex;align-items:flex-end;gap:16px">
+    <img class="dança" src="assets/ui/barriguinha.webp" alt="" style="height:150px"><img class="dança" src="assets/ui/chimpanze.webp" alt="" style="height:140px;margin-left:-50px;animation-delay:.2s"><img class="dança" src="assets/ui/lobo.webp" alt="" style="height:140px;margin-left:-60px;animation-delay:.4s"></div>
+  ${coracoes()}`;
+
+// proposta experimental B: palco. logo no letreiro, mike no centro partindo o "aca|bou", fotos penduradas num varal, personagens dançando no chão
+R.fimPalco = () => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
+  <div class="abs" style="left:560px;top:60px;width:800px;height:1020px;background:linear-gradient(#fff3,#fff0 85%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)"></div>
+  <img class="abs pop" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:460px;top:60px;width:1000px;height:270px;object-fit:contain;filter:drop-shadow(10px 10px 0 #292d28)">
+  <img class="abs" src="assets/ui/mike-3d.png" alt="mike" style="left:735px;top:340px;height:600px;width:auto">
+  <span class="abs px" style="left:60px;top:380px;width:640px;text-align:right;font-size:300px;line-height:1;color:var(--lima)">aca</span>
+  <span class="abs px" style="left:1230px;top:380px;font-size:300px;line-height:1;color:var(--lima)">bou</span>
+  <span class="abs pxo" style="left:1250px;top:690px;font-size:64px;line-height:1;color:#fff">até 2027</span>
+  <svg class="abs" width="1920" height="200" style="left:0;top:40px" aria-hidden="true"><path d="M0 40 Q230 150 470 60" stroke="#fff" stroke-width="4" fill="none"/><path d="M1450 60 Q1690 150 1920 40" stroke="#fff" stroke-width="4" fill="none"/></svg>
+  <div class="abs balanca" style="left:80px;top:110px;transform-origin:50% 0"><img src="assets/ui/grupo.jpg" alt="" style="width:400px;height:auto;transform:rotate(-4deg)"></div>
+  <div class="abs flutua" style="left:1530px;top:100px"><img src="assets/ui/amigos.jpg" alt="" style="width:310px;height:auto;transform:rotate(5deg)"></div>
+  <div class="abs" style="left:70px;top:870px;display:flex;align-items:flex-end;gap:24px">
+    <img class="dança" src="assets/ui/barriguinha.webp" alt="" style="height:180px"><img class="dança" src="assets/ui/chimpanze.webp" alt="" style="height:170px;animation-delay:.2s"><img class="dança" src="assets/ui/lobo.webp" alt="" style="height:170px;animation-delay:.4s"></div>
+  <img class="abs" src="assets/ui/avatares-sem-fundo.png" alt="" style="left:1180px;top:975px;height:66px;width:auto;image-rendering:pixelated">
+  ${coracoes()}`;
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:70px;width:640px;height:260px;object-fit:contain;object-position:left center">
   <span class="abs px" style="left:110px;top:350px;font-size:190px;line-height:1;color:var(--lima)">acabou</span>

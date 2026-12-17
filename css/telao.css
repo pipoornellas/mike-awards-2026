@@ -113,3 +113,12 @@ img:hover.troca { transform: scale(1.02); }
 .coracoes svg { display: block; width: 100%; height: auto; }
 @keyframes coracao { 0% { opacity: 0; transform: translateY(0); } 8% { opacity: .75; } 90% { opacity: .75; } 100% { opacity: 0; transform: translateY(1140px); } }
 @media (prefers-reduced-motion: reduce) { .coracoes { display: none; } }
+
+.fila{display:flex;width:max-content;animation:fila 18s linear infinite}
+.fila span{display:flex;align-items:flex-end;gap:40px;padding-right:40px;height:170px}
+.fila img{height:150px;width:auto}
+.fila img.av{height:120px;image-rendering:pixelated}
+@keyframes fila{to{transform:translateX(-50%)}}
+
+.dança{width:auto;animation:dança .6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes dança{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-14px)}}

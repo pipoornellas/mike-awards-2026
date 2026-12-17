@@ -197,7 +197,7 @@ P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'qu
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
 P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra 2027', narrador: 'cobrar o felipe por gentileza' });
 P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', linhas: ['Muito obrigado por esse ano.', 'Estamos voando!', '2027 vai ser foda...'] });
-P.push({ id: 'fim', tipo: 'fim', confete: true, narrador: 'agora vão trocar presente que o mike tá de olho' });
+P.push({ id: 'fim', tipo: 'fimExperimental', confete: true, narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;
 // música de fundo de cada abertura de dinâmica.
