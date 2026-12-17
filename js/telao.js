@@ -53,7 +53,7 @@ R.entrada = () => `${faixa('mike awards 2026')}
     <span style="font-size:28px;margin-bottom:12px">entraram</span>
     <div data-lista style="display:flex;flex-direction:column;gap:14px">${listaPresenca()}</div>
   </div>
-  <img class="abs" src="assets/ui/mike-3d.png" alt="" style="right:150px;top:680px;height:360px;width:auto">
+  <img class="abs" src="assets/ui/mike-3d.png" alt="" style="right:150px;top:680px;height:360px;width:auto;transform:scaleX(-1)">
   <span class="abs px pop" style="right:110px;top:590px;background:var(--tinta);color:#fff;font-size:32px;line-height:1;padding:16px 24px;animation-delay:.6s">vai começaaaaaarrrrrr</span>`;
 const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p.id);
   return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
@@ -84,12 +84,11 @@ R.opcoes = (p) => {
     </div>
     <div class="rodape"><span>vota vota vota</span><span>${contador(p)}</span></div>`;
   return `${faixa(p.faixa)}
-    <h1 class="abs px" style="left:120px;top:110px;margin:0;font-size:88px;line-height:1;width:1300px">${br(p.pergunta)}</h1>
-    <div class="abs" style="left:120px;top:360px;width:1680px;display:flex;flex-direction:column;gap:20px">
+    <h1 class="abs px" style="left:120px;top:110px;margin:0;font-size:120px;line-height:1">a sala acertou ${pct(acertos(p), total)}%</h1>
+    <div class="abs" style="left:120px;top:320px;width:1680px;display:flex;flex-direction:column;gap:20px">
       ${p.opcoes.map((o, i) => { const n = c[String(i)] || 0; const ok = i === p.correta;
         return `<div style="display:flex;align-items:center;gap:24px"><span style="width:560px;font-size:40px;${ok ? 'font-weight:500' : ''}">${esc(o)}</span><div class="barra cresce ${ok ? 'certa' : ''}" style="width:${Math.max(8, (n / max) * 900)}px"></div>${PX(n, 56)}</div>`; }).join('')}
     </div>
-    <span class="abs" style="right:120px;top:120px;font-size:32px;color:#fff">a sala acertou ${pct(acertos(p), total)}%</span>
     ${narrador(p.narrador)}`;
 };
 
@@ -301,7 +300,6 @@ R.chute = (p) => {
   const nums = votos.map((v) => +v.valor).filter((n) => !isNaN(n));
   const media = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : 0;
   return `${faixa('números legais')}
-    ${p.semPergunta ? '' : `<span class="abs" style="left:120px;top:100px;font-size:36px">${esc(p.pergunta.replace('\n', ' '))}</span>`}
     <div class="abs" style="left:120px;top:160px;display:flex;align-items:baseline;gap:24px">${CONTA(p.real, 240, 'line-height:.9;color:var(--lima)')}${PX(esc(p.unidade), 72, 'color:#fff')}</div>
     <span class="abs" style="left:120px;top:420px;width:1680px;font-size:40px;line-height:1.3">${esc(p.texto || '')}</span>
     <div class="abs" style="left:120px;top:640px;width:1680px;height:24px;background:var(--tinta)">
