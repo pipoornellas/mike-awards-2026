@@ -68,7 +68,7 @@ const FATOS = [
   ['gabi-nacif', 'quem passou mais raiva com a rub?'],
   ['rafa', 'quem gosta mais do breno, do grupo mais que nosso?'],
   ['jp', 'quem tomou mais shake às 18h30 ouvindo menos é mais?'],
-  ['pedro', 'quem serviu mais cuntynho?'],
+  ['pedro', 'quem tem voz de tadeu?'],
   ['nena', 'quem mais andou na linha vermelha vestido de cordeirinho do sacrifício?'],
   ['isa', 'quem comprou mais na bershka?'],
 ];
