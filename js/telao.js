@@ -62,7 +62,7 @@ R.titulo = (p) => `${faixa(p.faixa)}
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${esc(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
-  </div>${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
+  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="right:120px;bottom:110px;height:420px;width:auto;max-width:640px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
   <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1220px;top:480px;width:560px;height:auto">` : ''}`;
 
 R.opcoes = (p) => {
@@ -355,7 +355,9 @@ R.card = (p) => {
 };
 
 R.placar = (p) => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
-  <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>${narrador(p.narrador)}`;
+  <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>
+  ${p.parcial ? `<div class="abs" data-top3 style="left:120px;top:520px;display:flex;flex-direction:column;gap:16px"></div>
+  <img class="abs" src="assets/ui/kermit.gif" alt="" style="right:120px;bottom:90px;height:300px;width:auto">` : ''}${narrador(p.narrador, p.parcial)}`;
 async function preencherPlacar() {
   const todos = await lerVotos();
   const blocos = {};
@@ -366,6 +368,11 @@ async function preencherPlacar() {
   const tot = Object.values(blocos).reduce((a, b) => ({ ok: a.ok + b.ok, n: a.n + b.n }), { ok: 0, n: 0 });
   const el = tela.querySelector('[data-placar]'); if (el) el.textContent = pct(tot.ok, tot.n) + '%';
   const bl = tela.querySelector('[data-blocos]');
+  const t3 = tela.querySelector('[data-top3]');
+  if (t3) { const r = (await ranking()).filter((x) => x.pts > 0).slice(0, 3);
+    t3.innerHTML = `<span style="font-size:28px;letter-spacing:.08em">top 3 até agora</span><div style="display:flex;gap:32px">${r.map((x, i) => `<div class="pop" style="display:flex;flex-direction:column;gap:8px;animation-delay:${i * 150}ms">
+      <img src="${foto(x.id)}" alt="" style="width:150px;height:150px;object-fit:cover;${i ? '' : 'outline:6px solid var(--lima)'}">
+      <div style="display:flex;align-items:baseline;gap:10px">${PX(`${i + 1}º`, 40, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(x.id)), 36)}</div><span style="font-size:22px">${x.pts} pontos</span></div>`).join('') || '<span style="font-size:28px">ninguém pontuou ainda</span>'}</div>`; }
   if (bl) bl.innerHTML = Object.entries(blocos).map(([n, b]) => `<div><div style="display:flex;justify-content:space-between;font-size:32px"><span>${esc(n)}</span>${PX(pct(b.ok, b.n) + '%', 32)}</div><div style="height:20px;background:rgba(255,255,255,.35);margin-top:8px"><div style="width:${pct(b.ok, b.n)}%;height:20px;background:var(--tinta)"></div></div></div>`).join('');
 }
 

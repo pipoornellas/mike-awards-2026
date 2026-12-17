@@ -152,7 +152,7 @@ P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª t
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
   imgs: ['espm-encore-bea', 'espm-encore-bruno', 'espm-bea', 'espm-bruno', 'espm-rafa'].map((n) => `assets/encore/${n}.jpg`) });
 
-P.push({ id: 'placar-1', tipo: 'placar', narrador: 'caracas' });
+P.push({ id: 'placar-1', tipo: 'placar', narrador: 'caracas', parcial: true });
 
 // 2ª temporada
 P.push({ id: 'temporada-2', tipo: 'titulo', faixa: '2ª temporada', titulo: '2ª temporada', sub: 'os de verdade, prêmios e números legais.' });
@@ -163,7 +163,7 @@ const embaralha = (lista, semente) => { const a = [...lista]; let x = semente * 
   return a; };
 FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato', bloco: 'os de verdade', n: i + 1, total: FATOS.length, fato, correta: pessoa,
   ordem: embaralha(PESSOAS.map((x) => x.id), i + 7) }));
-P.push({ id: 'placar-2', tipo: 'placar', narrador: 'pooorra..........' });
+P.push({ id: 'placar-2', tipo: 'placar', narrador: 'pooorra..........', parcial: true });
 P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
 // o almoço da adri fecha o bloco, depois da chuva e da pessoa mais cvnt
 const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
@@ -212,6 +212,10 @@ const MUSICAS = {
   'designers-titulo': 'pericles',
   'vencedor-titulo': 'end-of-beginning',
 };
+// imagem de cada abertura de dinâmica
+const IMG_TITULO = {'lacre-titulo': 'lacrou', 'quemfez-titulo': 'fez-fez', 'queridinha-titulo': 'a-favorita', 'verdade-titulo': 'homem-aranha', 'premios-titulo': 'bom-dia'};
+P.forEach((p) => { if (IMG_TITULO[p.id]) p.img = `assets/titulos/${IMG_TITULO[p.id]}.jpg`; });
+
 // a música de uma abertura continua pelas telas da dinâmica, até a próxima abertura
 let musicaAtual = null;
 const arq = (n) => `assets/musica/${n}.m4a`;
