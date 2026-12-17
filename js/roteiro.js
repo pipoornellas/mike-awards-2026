@@ -32,7 +32,7 @@ export const CHUVA = [
     'alguma coisa absurda: putarias chocantes ou perguntas aleatórias',
     'cheguei na empresa em época de psicose política 🤓',
   ] },
-  { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-lobo.mp4', vencedor: 'lobo dançante', sub: 'ikililiki', votos: 4,
+  { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-lobo.mp4', audio: 'assets/chuva/lobo-audio.m4a', vencedor: 'lobo dançante', sub: 'ikililiki', votos: 4,
     outros: ['simone e a caixa de pandora'] },
   { categoria: 'meme do ano', modo: 'video', video: 'assets/chuva/meme-timmaia.mp4', vencedor: 'morreu?!\nde covid?!', sub: 'tim maia morreu', votos: 4 },
   { categoria: 'meme do ano', modo: 'video', vertical: true, video: 'assets/chuva/meme-gnomio.mp4', vencedor: 'saaaaai gnomio', sub: 'o gnomo com ukulele' },
@@ -148,7 +148,7 @@ P.push({ id: 'quemfez-titulo', tipo: 'titulo', num: 2, faixa: '1ª temporada', t
 QUEM_FEZ.forEach((q, i) => P.push({ id: 'qf-' + q.autor, tipo: 'quemfez', bloco: 'quem que fez?', n: i + 1, total: QUEM_FEZ.length, ...q, correta: q.autor }));
 P.push({ id: 'queridinha-titulo', tipo: 'titulo', num: 3, faixa: '1ª temporada', titulo: 'id queridinha', sub: '(entre nós) 10 segundos pra responder.' });
 P.push({ id: 'queridinha', tipo: 'opcoes', bloco: 'id queridinha', faixa: '1ª temporada', pergunta: 'qual turma tem a id queridinha de 2026?', sub: '(entre nós)',
-  opcoes: ['espm 27.2 encore', 'espm 26.2', 'ibmec 2026', 'fmj 53'], correta: 0, tempo: 10, narrador: 'somos todos viúvos e viúvas' });
+  opcoes: ['espm 26.2', 'ibmec 2026', 'fmj 53', 'espm 27.2 encore'], correta: 3, tempo: 10, narrador: 'somos todos viúvos e viúvas' });
 P.push({ id: 'queridinha-loop', tipo: 'loop', faixa: 'espm 27.2 encore',
   imgs: ['espm-bea', 'espm-bruno', 'espm-rafa', 'espm-encore-bruno', 'espm-encore-bea'].map((n) => `assets/encore/${n}.jpg`) });
 
@@ -164,7 +164,7 @@ const embaralha = (lista, semente) => { const a = [...lista]; let x = semente * 
 FATOS.forEach(([pessoa, fato], i) => P.push({ id: 'fato-' + pessoa, tipo: 'fato', bloco: 'os de verdade', n: i + 1, total: FATOS.length, fato, correta: pessoa,
   ordem: embaralha(PESSOAS.map((x) => x.id), i + 7) }));
 P.push({ id: 'placar-2', tipo: 'placar', narrador: 'pooorra..........', parcial: true });
-P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'vota no celular. pode votar em você.' });
+P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', titulo: 'prêmios', sub: 'pode votar em você.' });
 // o almoço da adri fecha o bloco, depois da chuva e da pessoa mais cvnt
 const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
 PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
@@ -228,6 +228,7 @@ P.forEach((p) => {
   if (['erro', 'einstein'].includes(p.tipo)) p.musica = arq('voyage'); // real ou inventado
   else if (p.tipo === 'chuva' && ['melhor dia do ano', 'comissão mais osso', 'comissão amorzinho'].includes(p.categoria)) p.musica = arq('quarta-cadeira');
   else if (p.musica0) p.musica = arq(p.musica0);
+  else if (p.tipo === 'premio' && ['atraso do ano', 'pontualidade do ano', 'item de decoração da sala mais carismático'].includes(p.categoria)) p.musica = arq('aerials');
   else if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, chuva)
   else if (musicaAtual) p.musica = musicaAtual;
 });

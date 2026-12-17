@@ -122,7 +122,6 @@ R.quemfez = (p) => {
     <img class="abs" src="assets/ui/mike-silhueta-lilas.svg" alt="" style="right:-160px;top:120px;width:760px;height:960px;opacity:.55;transform:scaleX(-1)">
     <img class="abs" src="assets/ui/estrelas-contorno-lima.svg" alt="" style="left:120px;top:96px;width:1680px;height:60px">
     <img class="abs" src="${p.img}" alt="" style="left:604px;top:176px;width:712px;height:882px;object-fit:cover">
-    <span class="abs" style="left:120px;top:200px;font-size:28px">última id</span>
     <div class="abs" style="right:120px;bottom:80px;width:400px;text-align:right"><span class="pxo" style="font-size:72px;line-height:1;color:var(--lima)">vota no celular</span><span style="display:block;font-size:28px;color:#fff;margin-top:8px">${contador(p)}</span></div>`;
 };
 
@@ -229,7 +228,7 @@ const chuvaBase = (p) => {
         <div style="display:flex;align-items:baseline;gap:20px">${PX(`${i + 1}º`, i ? 72 : 104, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(id)), i ? 56 : 80)}</div>${votos(n)}</div>`).join('')}
     </div>`;
   if (p.modo === 'video' && p.vertical) return `${topo}
-    <video class="abs" src="${p.video}" autoplay loop playsinline style="left:1300px;top:120px;width:506px;height:900px;object-fit:cover"></video>
+    <video class="abs" src="${p.video}" autoplay loop playsinline ${p.audio ? 'muted' : ''} style="left:1300px;top:120px;width:506px;height:900px;object-fit:cover"></video>${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}
     <div class="abs" style="left:120px;top:340px;width:1080px;display:flex;flex-direction:column;gap:20px">
       ${PX(br(p.vencedor), 160, 'color:var(--lima);line-height:.9')}${p.sub ? PX(esc(p.sub), 64) : ''}${votos(p.votos)}
       <div style="height:40px"></div>${outros(p.outros, 1000)}
