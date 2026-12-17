@@ -122,7 +122,7 @@ const CHUTES = {
     texto: 'quase 20 por mês. o mês com mais kvs foi julho, com 36.', narrador: 'É KV KRA K7 NÓSSASINHORA' },
   urgencias: { pergunta: 'quantas urgências foram aprovadas em 2026?', real: 427, min: 0, max: 1000, passo: 5, unidade: 'urgências aprovadas',
     texto: 'mais ou menos 1 em cada 8 cards.', narrador: 'se tudo é urgente, nada é urgente' },
-  dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 150, passo: 1, unidade: 'pedidos num dia só',
+  dia: { pergunta: 'quantos pedidos chegaram no dia mais caótico do ano?', real: 56, min: 0, max: 200, passo: 1, unidade: 'pedidos num dia só',
     texto: 'oh abre alas! 11 de fevereiro, a quarta-feira antes do carnaval.', narrador: 'ninguém tá puro' },
 };
 

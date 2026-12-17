@@ -192,7 +192,7 @@ R.premio = (p) => {
     <video class="abs" src="${p.video}" autoplay loop playsinline style="left:722px;top:210px;width:476px;height:846px;object-fit:cover;border:10px solid var(--tinta);box-shadow:16px 16px 0 var(--lima);box-sizing:border-box"></video>
     ${p.legenda ? '<div class="abs px" data-legenda style="left:732px;top:700px;width:456px;min-height:200px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:52px;line-height:1;color:#fff;text-shadow:3px 3px 0 var(--tinta),-3px -3px 0 var(--tinta),3px -3px 0 var(--tinta),-3px 3px 0 var(--tinta);z-index:3"></div>' : ''}
     ${top.map((t, i) => `<div class="abs ${i ? 'caixa entra' : 'pop'}" style="${lugar[i][0]};width:520px;padding:28px;display:flex;flex-direction:column;gap:12px;${i ? '' : 'background:var(--lima)'}">
-      ${i ? '' : '<img src="assets/ui/icone-coroa.svg" alt="" style="width:56px;height:56px">'}${PX(esc(t.nome), i ? 52 : 72)}<span style="font-size:28px">${t.n} votos</span></div>`).join('') || '<span class="abs" style="left:120px;top:300px;font-size:40px">ninguém votou</span>'}`;
+      ${i ? '' : '<img src="assets/ui/icone-coroa.svg" alt="" style="width:56px;height:56px">'}${PX(esc(t.nome), i ? 52 : 72)}<span style="font-size:28px">${t.n} ${t.n === 1 ? 'voto' : 'votos'}</span></div>`).join('') || '<span class="abs" style="left:120px;top:300px;font-size:40px">ninguém votou</span>'}`;
   }
   const ord = top.length === 3 ? [top[1], top[0], top[2]] : top;
   return `${cab}
@@ -204,7 +204,7 @@ R.premio = (p) => {
           ${w ? '<img src="assets/ui/icone-coroa.svg" alt="" style="width:64px;height:64px">' : '<div style="height:64px"></div>'}
           ${t.img ? `<img src="${t.img}" alt="" style="width:${w ? 400 : 340}px;height:${w ? 400 : 340}px;object-fit:cover">` : ''}
           ${PX(esc(t.nome), w ? (t.img ? 80 : 64) : (t.img ? 56 : 44))}
-          <span style="font-size:28px">${t.n} votos</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
+          <span style="font-size:28px">${t.n} ${t.n === 1 ? 'voto' : 'votos'}</span></div>`; }).join('') || '<span style="font-size:40px">ninguém votou</span>'}
     </div>${narrador(p.narrador, true)}`;
 };
 
@@ -212,7 +212,7 @@ R.chuva = (p) => chuvaBase(p) + narrador(p.narrador, true) + (p.emoji ? emojis(p
 const emojis = (e) => [[1560, 80, 150], [1720, 420, 170], [1690, 120, 120], [880, 720, 120], [620, 880, 110], [1120, 110, 100]]
   .map(([x, y, t], k) => `<span class="abs ${k % 2 ? 'flutua' : 'balanca'}" style="left:${x}px;top:${y}px;font-size:${t}px;line-height:1">${e}</span>`).join('');
 const chuvaBase = (p) => {
-  const votos = (n) => n ? `<span style="font-size:32px;color:#fff">${n} votos</span>` : '';
+  const votos = (n) => n ? `<span style="font-size:32px;color:#fff">${n} ${n === 1 ? 'voto' : 'votos'}</span>` : '';
   const outros = (l, w) => l ? `<div style="display:flex;flex-wrap:wrap;gap:14px 20px;max-width:${w}px;font-size:30px;line-height:1.25;color:#fff">${l.map((t) => `<span style="border:2px solid rgba(255,255,255,.6);padding:8px 16px">${esc(t)}</span>`).join('')}</div>` : '';
   const topo = `${faixa('chuva de prêmios')}
     <img class="abs" src="assets/ui/confete-pixel.svg" alt="" style="left:0;top:44px;width:1920px;height:200px;object-fit:cover">
@@ -386,7 +386,7 @@ async function preencherPlacar() {
   if (t3) { const r = (await ranking()).filter((x) => x.pts > 0).slice(0, 3);
     t3.innerHTML = `<span style="font-size:28px;letter-spacing:.08em">top 3 até agora</span><div style="display:flex;gap:32px">${r.map((x, i) => `<div class="pop" style="display:flex;flex-direction:column;gap:8px;animation-delay:${i * 150}ms">
       <img src="${foto(x.id)}" alt="" style="width:150px;height:150px;object-fit:cover;${i ? '' : 'outline:6px solid var(--lima)'}">
-      <div style="display:flex;align-items:baseline;gap:10px">${PX(`${i + 1}º`, 40, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(x.id)), 36)}</div><span style="font-size:22px">${x.pts} pontos</span></div>`).join('') || '<span style="font-size:28px">ninguém pontuou ainda</span>'}</div>`; }
+      <div style="display:flex;align-items:baseline;gap:10px">${PX(`${i + 1}º`, 40, i ? '' : 'color:var(--lima)')}${PX(esc(nomeDe(x.id)), 36)}</div><span style="font-size:22px">${x.pts} ${x.pts === 1 ? 'ponto' : 'pontos'}</span></div>`).join('') || '<span style="font-size:28px">ninguém pontuou ainda</span>'}</div>`; }
   if (bl) bl.innerHTML = Object.entries(blocos).map(([n, b]) => `<div><div style="display:flex;justify-content:space-between;font-size:32px"><span>${esc(n)}</span>${PX(pct(b.ok, b.n) + '%', 32)}</div><div style="height:20px;background:rgba(255,255,255,.35);margin-top:8px"><div style="width:${pct(b.ok, b.n)}%;height:20px;background:var(--tinta)"></div></div></div>`).join('');
 }
 
@@ -415,7 +415,7 @@ async function preencherPodio(p) {
   const col = (pos, x, alt) => { const t = r[pos - 1], vis = pos >= p.ate && t;
     return `<div class="abs ${vis && pos === p.ate ? 'pop' : ''}" style="left:${x}px;bottom:0;width:440px;display:flex;flex-direction:column;align-items:center;gap:14px">
       ${vis ? `<img src="${foto(t.id)}" alt="" style="width:${pos === 1 ? 380 : 300}px;height:${pos === 1 ? 380 : 300}px;object-fit:cover;${pos === 1 ? 'outline:8px solid var(--lima)' : ''}">
-        ${PX(esc(nomeDe(t.id)), pos === 1 ? 80 : 56)}<span style="font-size:28px">${t.pts} pontos</span>`
+        ${PX(esc(nomeDe(t.id)), pos === 1 ? 80 : 56)}<span style="font-size:28px">${t.pts} ${t.pts === 1 ? 'ponto' : 'pontos'}</span>`
       : `<div style="width:300px;height:300px;background:var(--tinta);display:flex;align-items:center;justify-content:center">${PX('?', 200, 'color:var(--lima)')}</div>`}
       <div style="width:440px;height:${alt}px;background:${pos === 1 ? 'var(--lima)' : 'var(--tinta)'};color:${pos === 1 ? 'var(--tinta)' : '#fff'};display:flex;justify-content:center;padding-top:16px">${PX(pos + 'º', 96)}</div></div>`; };
   el.innerHTML = col(2, 260, 160) + col(1, 740, 230) + col(3, 1220, 110);
@@ -431,7 +431,7 @@ async function preencherVencedor(p) {
     <div class="abs" style="left:820px;top:180px;width:1000px;display:flex;flex-direction:column;gap:24px">
       <span style="font-size:36px">${esc(p.categoria)}</span>
       ${PX(esc(nomeDe(t.id)), 220, 'color:var(--lima);line-height:.9')}
-      <span style="font-size:40px;color:#fff">${t.pts} pontos</span>
+      <span style="font-size:40px;color:#fff">${t.pts} ${t.pts === 1 ? 'ponto' : 'pontos'}</span>
       <div class="caixa" style="padding:32px;margin-top:24px"><span style="font-size:24px;letter-spacing:.1em">ganhou</span>${PX(esc(p.premio), 64, 'display:block;margin-top:10px;line-height:1.05')}</div>
     </div>
     <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1180px;top:820px;width:340px;height:auto">
