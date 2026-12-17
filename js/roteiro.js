@@ -170,7 +170,7 @@ const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri'
 PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
 P.find((p) => p.categoria === 'brisa do ano').musica0 = 'so-deus-sabe';
-P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'quem aqui serviu?', destaque: 'e a pessoa mais cvnt do ano é…', sub: '' });
+P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', antes: 'e por voto popular,', titulo: 'a pessoa mais CVNT do ano é…', sub: '' });
 P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT, confete: 'arcoiris' });
 P.push({ id: 'premio-' + ALMOCO, tipo: 'premio', ...PREMIOS[ALMOCO] });
 

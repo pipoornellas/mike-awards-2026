@@ -65,6 +65,7 @@ const encerramento = (p) => `${faixa(p.faixa)}
 R.titulo = (p) => p.encerramento ? encerramento(p) : `${faixa(p.faixa)}
   ${p.num ? `<span class="abs pxo" aria-hidden="true" style="right:120px;top:200px;font-size:520px;line-height:.85;color:#fff;opacity:.55;white-space:nowrap">0${p.num}</span>` : ''}
   <div class="abs" style="left:120px;top:0;height:1080px;width:1680px;display:flex;flex-direction:column;justify-content:center;gap:32px">
+    ${p.antes ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.antes)}</span>` : ''}
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${br(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
