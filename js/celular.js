@@ -10,8 +10,9 @@ let outros = [];          // votos do passo atual (para sugestões)
 let presentes = [];
 let canal = null;
 let ultimaFig = 0;
-// macaco e lobo se revezam a cada tela
-const bicho = (p) => (ROTEIRO.indexOf(p) % 2 ? '<img src="assets/ui/lobo.webp" alt="" style="height:220px;width:auto">' : '<img src="assets/ui/chimpanze.webp" alt="" style="width:240px;height:auto">');
+// macaco, lobo e barriguinha mole se revezam a cada tela
+const BICHOS = ['<img src="assets/ui/chimpanze.webp" alt="" style="width:240px;height:auto">', '<img src="assets/ui/lobo.webp" alt="" style="height:220px;width:auto">', '<img src="assets/ui/barriguinha.webp" alt="" style="height:220px;width:auto">'];
+const bicho = (p) => BICHOS[ROTEIRO.indexOf(p) % 3];
 let acesaMostrada = '';
 
 const passo = () => ROTEIRO[estado?.passo ?? 0] || ROTEIRO[0];

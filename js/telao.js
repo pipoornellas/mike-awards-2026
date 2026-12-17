@@ -68,7 +68,7 @@ R.titulo = (p) => p.encerramento ? encerramento(p) : `${faixa(p.faixa)}
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
   </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:300px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:480px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.legendaImg ? `<span class="abs pxo" style="right:120px;top:370px;font-size:96px;line-height:1;color:var(--lima)">${esc(p.legendaImg)}</span>` : ''}${p.logo ? `<img class="abs pop" src="${p.logo}" alt="" style="right:120px;top:110px;width:560px;height:auto;animation-delay:.4s">
-  <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1400px;top:640px;width:380px;height:auto">` : ''}`;
+  <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1500px;top:660px;height:300px;width:auto">` : ''}`;
 
 R.opcoes = (p) => {
   const c = contar(votos), total = votos.length, max = Math.max(1, ...Object.values(c));
@@ -244,8 +244,9 @@ const chuvaBase = (p) => {
       ${p.crono ? `<div class="caixa" style="margin-top:40px;padding:24px;display:flex;flex-direction:column;gap:14px">
         <div data-crono="${new Date(p.crono.desde).getTime() + p.crono.dias * 864e5}" style="display:grid;grid-template-columns:repeat(5,auto);gap:6px 14px;align-items:baseline"></div>
         <span style="font-size:30px">${esc(p.crono.texto)}</span></div>` : ''}
-    </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1250px;top:730px;width:360px;height:auto">
-    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1590px;top:700px;height:300px;width:auto">` : ''}${p.fala ? `<div class="abs pop" style="left:1300px;top:600px;z-index:6;animation-delay:.8s"><span class="px" style="display:inline-block;background:var(--tinta);color:#fff;font-size:34px;line-height:1.1;padding:14px 22px;max-width:520px">${esc(p.fala)}</span><i style="position:absolute;left:200px;bottom:-14px;width:16px;height:14px;background:var(--tinta)"></i></div>` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
+    </div>${p.chimpanze ? `<img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1170px;top:760px;width:300px;height:auto">
+    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1440px;top:720px;height:270px;width:auto">
+    <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1640px;top:750px;height:230px;width:auto">` : ''}${p.fala ? `<div class="abs pop" style="left:1300px;top:600px;z-index:6;animation-delay:.8s"><span class="px" style="display:inline-block;background:var(--tinta);color:#fff;font-size:34px;line-height:1.1;padding:14px 22px;max-width:520px">${esc(p.fala)}</span><i style="position:absolute;left:200px;bottom:-14px;width:16px;height:14px;background:var(--tinta)"></i></div>` : ''}${p.audio ? `<audio src="${p.audio}" autoplay loop></audio>` : ''}`;
   return `${topo}
     <div class="abs" style="left:120px;top:330px;width:${p.img ? 1060 : 1680}px;display:flex;flex-direction:column;gap:20px">
       ${PX(br(p.vencedor), p.vencedor.replace('\n', '').length > 20 ? (p.img ? 110 : 140) : 240, 'color:var(--lima);line-height:.9')}${votos(p.votos)}
@@ -282,6 +283,7 @@ function extras(p) {
 R.obrigado = (p) => `${faixa(p.faixa)}
   <div class="abs px obrigado" style="left:160px;top:200px;width:1600px;display:flex;flex-direction:column;gap:40px;font-size:120px;line-height:1">
     ${p.linhas.map((l, i) => `<span style="animation-delay:${400 + i * 1100}ms">${esc(l)}</span>`).join('')}</div>
+  <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1440px;top:885px;height:125px;width:auto">
   <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1560px;top:880px;width:150px;height:auto">
   <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1710px;top:880px;height:130px;width:auto">`;
 const imgCanto = (p, estilo) => p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${estilo};animation-delay:.5s">` : '';
@@ -438,8 +440,9 @@ async function preencherVencedor(p) {
       <span style="font-size:40px;color:#fff">${t.pts} ${t.pts === 1 ? 'ponto' : 'pontos'}</span>
       <div class="caixa" style="padding:32px;margin-top:24px"><span style="font-size:24px;letter-spacing:.1em">ganhou</span>${PX(esc(p.premio), 64, 'display:block;margin-top:10px;line-height:1.05')}</div>
     </div>
-    <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1180px;top:820px;width:340px;height:auto">
-    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1580px;top:810px;height:260px;width:auto">`;
+    <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1160px;top:840px;width:300px;height:auto">
+    <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1450px;top:820px;height:240px;width:auto">
+    <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1630px;top:830px;height:230px;width:auto">`;
   if (estado.extra?.vencedor !== t.id) { estado.extra = { sala: true, vencedor: t.id }; await mudarEstado({ extra: estado.extra }); }
 }
 
@@ -447,6 +450,7 @@ R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:70px;width:640px;height:260px;object-fit:contain;object-position:left center">
   <span class="abs px" style="left:110px;top:350px;font-size:190px;line-height:1;color:var(--lima)">acabou</span>
   <span class="abs pxo" style="left:120px;top:570px;font-size:72px;line-height:1;color:#fff">até 2027</span>
+  <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1440px;top:905px;height:125px;width:auto">
   <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1560px;top:900px;width:150px;height:auto">
   <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1710px;top:900px;height:130px;width:auto">
   <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="right:110px;top:90px;height:330px;width:auto;animation-delay:.3s">
