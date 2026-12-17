@@ -57,14 +57,18 @@ R.entrada = () => `${faixa('mike awards 2026')}
 const listaPresenca = () => PESSOAS.map((p) => { const on = presentes.includes(p.id);
   return `<div style="display:flex;align-items:center;gap:20px;font-size:40px;line-height:1;color:${on ? 'var(--tinta)' : '#fff'}"><span style="width:24px;height:24px;border:3px solid ${on ? 'var(--tinta)' : '#fff'};background:${on ? 'var(--lima)' : 'transparent'}"></span>${esc(p.nome)}</div>`; }).join('');
 
-R.titulo = (p) => `${faixa(p.faixa)}
+const encerramento = (p) => `${faixa(p.faixa)}
+  <span class="abs pxo" style="left:110px;top:120px;font-size:230px;line-height:1;color:var(--lima)">encerramento</span>
+  <img class="abs pop" src="${p.img}" alt="" style="right:120px;top:400px;width:1000px;height:auto;animation-delay:.3s">
+  <span class="abs px" style="left:120px;top:460px;width:620px;font-size:64px;line-height:1.05">${br(p.titulo)}</span>`;
+R.titulo = (p) => p.encerramento ? encerramento(p) : `${faixa(p.faixa)}
   ${p.num ? `<span class="abs pxo" aria-hidden="true" style="right:120px;top:200px;font-size:520px;line-height:.85;color:#fff;opacity:.55;white-space:nowrap">0${p.num}</span>` : ''}
   <div class="abs" style="left:120px;top:0;height:1080px;width:1680px;display:flex;flex-direction:column;justify-content:center;gap:32px">
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${br(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
-  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:300px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:480px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.legendaImg ? `<span class="abs pxo" style="right:120px;top:370px;font-size:96px;line-height:1;color:var(--lima)">${esc(p.legendaImg)}</span>` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
-  <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1220px;top:480px;width:560px;height:auto">` : ''}`;
+  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:300px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:480px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.legendaImg ? `<span class="abs pxo" style="right:120px;top:370px;font-size:96px;line-height:1;color:var(--lima)">${esc(p.legendaImg)}</span>` : ''}${p.logo ? `<img class="abs pop" src="${p.logo}" alt="" style="right:120px;top:110px;width:560px;height:auto;animation-delay:.4s">
+  <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1400px;top:640px;width:380px;height:auto">` : ''}`;
 
 R.opcoes = (p) => {
   const c = contar(votos), total = votos.length, max = Math.max(1, ...Object.values(c));
@@ -235,7 +239,7 @@ const chuvaBase = (p) => {
     </div>`;
   if (p.modo === 'video') return `${topo}
     <video class="abs" src="${p.video}" autoplay loop playsinline ${p.audio ? 'muted' : ''} style="left:120px;top:${p.formato ? 300 : 330}px;width:${p.formato ? p.formato[0] : 1120}px;height:${p.formato ? p.formato[1] : 630}px;object-fit:${p.formato ? 'cover' : 'contain'};${p.formato ? '' : 'background:var(--tinta)'}"></video>
-    <div class="abs" style="left:1310px;top:330px;width:500px;display:flex;flex-direction:column;gap:20px">
+    <div class="abs" style="left:${p.perto ? 880 : 1310}px;top:330px;width:${p.perto ? 920 : 500}px;display:flex;flex-direction:column;gap:20px">
       ${PX(br(p.vencedor), 104, 'color:var(--lima);line-height:.95')}${p.sub ? `<span style="font-size:36px;line-height:1.25">${esc(p.sub)}</span>` : ''}${votos(p.votos)}
       ${p.crono ? `<div class="caixa" style="margin-top:40px;padding:24px;display:flex;flex-direction:column;gap:14px">
         <div data-crono="${new Date(p.crono.desde).getTime() + p.crono.dias * 864e5}" style="display:grid;grid-template-columns:repeat(5,auto);gap:6px 14px;align-items:baseline"></div>

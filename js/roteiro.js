@@ -39,7 +39,7 @@ export const CHUVA = [
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-lobo.mp4', vencedor: 'ikililiki', sub: 'a do lobo', chimpanze: true, fala: 'essa eu sei kkk', audio: 'assets/chuva/lobo-audio.m4a' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-bc.mp4', vencedor: 'desce pra bc', sub: 'nóis vai descer, vai descer', chimpanze: true, fala: 'os cowboy vai litorando kkk' },
   { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-pecado.mp4', vencedor: 'p do pecado', sub: 'não gosto, mas fica na cabeça', chimpanze: true, fala: 'ala os corno kkkkk', formato: [1120, 560] },
-  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio', chimpanze: true, fala: 'faça o L ai por gentileza', formato: [700, 700] },
+  { categoria: 'música do ano', modo: 'video', video: 'assets/chuva/musica-tariflavio.mp4', vencedor: 'tariflávio bolsonaro na cabesssss', chimpanze: true, fala: 'fugiu kkkkkkkkk', formato: [700, 700], perto: true },
   { categoria: 'sonoplastia do ano', modo: 'video', video: 'assets/chuva/sonoplastia-bolsonaro.mp4', vencedor: 'bruno bolsonaro', sub: '"você é comunista!"', votos: 8, crono: { dias: 9455, desde: '2026-12-16T00:00:00-03:00', texto: 'pro bozo ser solto' } },
   { categoria: 'melhor dia do ano', modo: 'vencedor', vencedor: 'café com t,\ncom simone e aline', votos: 3, emoji: '😈', img: 'assets/chuva/cafe-com-t.jpg' },
   { categoria: 'comissão mais osso', modo: 'vencedor', vencedor: 'solaris', votos: 4, img: 'assets/chuva/solaris.jpg',
@@ -181,19 +181,19 @@ chute('cards');
 chute('pontos');
 chute('kvs');
 chute('urgencias');
+chute('dia');
 P.push({ id: 'top-categorias', tipo: 'top-categorias' });
 CURIOSOS.forEach((c, i) => P.push({ id: 'curioso-' + i, tipo: 'curioso', n: i + 1, total: CURIOSOS.length, ...c }));
-chute('dia');
 P.push({ id: 'erros-titulo', tipo: 'titulo', num: 7, faixa: 'escreveu errado', titulo: 'escreveu errado', sub: 'real ou inventado? vota no celular.' });
 ERROS.forEach((e, i) => P.push({ id: 'erro-' + i, tipo: 'erro', bloco: 'escreveu errado', n: i + 1, total: ERROS.length, ...e, correta: e.real ? 'real' : 'inventado' }));
 P.push({ id: 'einstein', tipo: 'einstein' });
-P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' , logo: true });
+P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.', logo: 'assets/titulos/jamba.jpg' });
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim
 P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', kermit: true });
 // o vencedor da noite: quem mais acertou (o felipe fica de fora)
-P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', legendaImg: 'encerramento' });
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', encerramento: true });
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
 P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027', narrador: 'cobrar o felipe por gentileza' });
 P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', linhas: ['Muito obrigado por esse ano.', 'Estamos voando!', '2027 vai ser foda...'] });
@@ -228,6 +228,7 @@ P.forEach((p) => {
   if (['erro', 'einstein'].includes(p.tipo)) p.musica = arq('voyage'); // real ou inventado
   else if (p.tipo === 'chuva' && ['melhor dia do ano', 'comissão mais osso', 'comissão amorzinho'].includes(p.categoria)) p.musica = arq('quarta-cadeira');
   else if (p.musica0) p.musica = arq(p.musica0);
+  else if (['top-categorias', 'curioso'].includes(p.tipo) || p.id === 'chute-dia') p.musica = arq('daisies');
   else if (p.tipo === 'premio' && ['atraso do ano', 'pontualidade do ano', 'item de decoração da sala mais carismático'].includes(p.categoria)) p.musica = arq('aerials');
   else if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, chuva)
   else if (musicaAtual) p.musica = musicaAtual;
