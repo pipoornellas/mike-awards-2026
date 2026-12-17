@@ -62,7 +62,7 @@ R.titulo = (p) => `${faixa(p.faixa)}
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${esc(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
-  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:420px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:640px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
+  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:300px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:480px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.legendaImg ? `<span class="abs pxo" style="right:120px;top:370px;font-size:96px;line-height:1;color:var(--lima)">${esc(p.legendaImg)}</span>` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
   <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1220px;top:480px;width:560px;height:auto">` : ''}`;
 
 R.opcoes = (p) => {
@@ -276,7 +276,8 @@ function extras(p) {
   return '';
 }
 R.obrigado = (p) => `${faixa(p.faixa)}
-  <p class="abs px obrigado" style="left:160px;top:250px;width:1600px;margin:0;font-size:120px;line-height:1.05">${esc(p.texto).split(' ').map((w, i) => `<span style="animation-delay:${400 + i * 180}ms">${w}</span>`).join(' ')}</p>
+  <div class="abs px obrigado" style="left:160px;top:200px;width:1600px;display:flex;flex-direction:column;gap:40px;font-size:120px;line-height:1">
+    ${p.linhas.map((l, i) => `<span style="animation-delay:${400 + i * 1100}ms">${esc(l)}</span>`).join('')}</div>
   <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1560px;top:880px;width:150px;height:auto">
   <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1710px;top:880px;height:130px;width:auto">`;
 const imgCanto = (p, estilo) => p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${estilo};animation-delay:.5s">` : '';
@@ -369,8 +370,8 @@ R.card = (p) => {
 
 R.placar = (p) => `${faixa('placar da noite')}<div class="abs" style="left:120px;top:120px"><span style="font-size:40px">a sala acertou</span>${PX('<span data-placar>…</span>', 300, 'display:block;line-height:.9;color:var(--lima)')}</div>
   <div class="abs" data-blocos style="left:1100px;top:160px;width:700px;display:flex;flex-direction:column;gap:24px"></div>
-  ${p.parcial ? `<div class="abs" data-top3 style="left:120px;top:520px;display:flex;flex-direction:column;gap:16px"></div>
-  <img class="abs" src="assets/ui/kermit.gif" alt="" style="right:120px;bottom:90px;height:300px;width:auto">` : ''}${narrador(p.narrador, p.parcial)}`;
+  ${p.parcial ? '<div class="abs" data-top3 style="left:120px;top:520px;display:flex;flex-direction:column;gap:16px"></div>' : ''}
+  ${p.parcial || p.kermit ? '<img class="abs" src="assets/ui/kermit.gif" alt="" style="right:120px;bottom:90px;height:300px;width:auto">' : ''}${narrador(p.narrador, p.parcial)}`;
 async function preencherPlacar() {
   const todos = await lerVotos();
   const blocos = {};
@@ -463,6 +464,13 @@ function tocaMusica(p) {
 }
 // o navegador só libera o som depois da primeira tecla ou clique: aí a música da tela começa
 ['keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, () => { const p = passo(); if (somAtual && som.paused && !temSom(p)) { aplicaVolume(); som.play().catch(() => {}); } }));
+// barra que encolhe nos primeiros 35 s da end of beginning (fica em cima do volume)
+const regressiva = document.createElement('div'); regressiva.className = 'regressiva'; regressiva.innerHTML = '<i></i>';
+document.body.appendChild(regressiva);
+setInterval(() => {
+  const on = somAtual.includes('end-of-beginning') && !som.paused && som.currentTime < 35;
+  regressiva.hidden = !on; if (on) regressiva.firstChild.style.width = `${(1 - som.currentTime / 35) * 100}%`;
+}, 200);
 const vol = document.createElement('label'); vol.className = 'volume';
 vol.innerHTML = `<span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.05" value="${volume}" aria-label="volume">`;
 document.body.appendChild(vol);

@@ -189,12 +189,12 @@ P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim
-P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', parcial: true });
+P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', kermit: true });
 // o vencedor da noite: quem mais acertou (o felipe fica de fora)
-P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', destaque: 'encerramento', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', legendaImg: 'encerramento', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
 P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027', narrador: 'cobrar o felipe por gentileza' });
-P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', texto: 'Muito obrigado por esse ano. Estamos voando, 2027 vai ser foda...' });
+P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', linhas: ['Muito obrigado por esse ano.', 'Estamos voando!', '2027 vai ser foda...'] });
 P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;

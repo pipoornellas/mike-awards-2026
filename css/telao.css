@@ -92,6 +92,10 @@ img:hover.troca { transform: scale(1.02); }
 
 /* agradecimento: palavras entram suaves, uma a uma */
 .obrigado span { display: inline-block; opacity: 0; transform: translateY(24px); animation: suave 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
-.obrigado span:nth-last-child(-n+5) { color: var(--lima); }
+.obrigado span:last-child { color: var(--lima); }
 @keyframes suave { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .obrigado span { opacity: 1; transform: none; animation: none; } }
+
+.regressiva { position: fixed; right: 70px; bottom: 50px; width: 130px; height: 2px; z-index: 50; pointer-events: none; }
+.regressiva i { display: block; height: 2px; margin-left: auto; background: var(--tinta); transition: width .2s linear; }
+.regressiva[hidden] { display: none; }
