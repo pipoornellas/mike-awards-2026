@@ -62,7 +62,7 @@ R.titulo = (p) => `${faixa(p.faixa)}
     <h1 class="px" style="margin:0;font-size:200px;line-height:.9;max-width:${p.num ? 1150 : 1500}px">${esc(p.titulo)}</h1>
     ${p.destaque ? `<span class="pxo" style="font-size:120px;line-height:.95;color:var(--lima)">${esc(p.destaque)}</span>` : ''}
     <span style="font-size:40px;color:#fff">${esc(p.sub || '')}</span>
-  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="right:120px;bottom:110px;height:420px;width:auto;max-width:640px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
+  </div>${p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${p.num ? 'right:120px;bottom:110px;height:420px' : 'right:120px;top:70px;height:280px'};width:auto;max-width:640px;object-fit:contain;z-index:2;animation-delay:.5s">` : ''}${p.logo ? `<img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:1180px;top:150px;width:620px;height:300px;object-fit:contain">
   <img class="abs" src="assets/ui/chimpanze-g.webp" alt="" style="left:1220px;top:480px;width:560px;height:auto">` : ''}`;
 
 R.opcoes = (p) => {
@@ -267,6 +267,19 @@ R.curioso = (p) => `${faixa('números legais')}
   ${p.texto ? `<span class="abs" style="left:120px;top:${p.blocos ? 760 : 640}px;font-size:44px;color:#fff">${esc(p.texto)}</span>` : ''}
   ${narrador(p.narrador, true)}`;
 
+// imagens e falas que entram por cima de algumas telas
+function extras(p) {
+  if (p.tipo === 'chute') return imgCanto(p, 'right:120px;top:80px;height:300px;width:auto');
+  if (p.tipo === 'curioso') return imgCanto(p, 'left:800px;top:300px;height:300px;width:300px;object-fit:cover');
+  if (p.tipo === 'top-categorias') return '<img class="abs" src="assets/ui/kermit.gif" alt="" style="right:140px;top:520px;height:420px;width:auto">';
+  if (p.tipo === 'vencedor') return narrador(p.narrador, true);
+  return '';
+}
+R.obrigado = (p) => `${faixa(p.faixa)}
+  <p class="abs px obrigado" style="left:160px;top:250px;width:1600px;margin:0;font-size:120px;line-height:1.05">${esc(p.texto).split(' ').map((w, i) => `<span style="animation-delay:${400 + i * 180}ms">${w}</span>`).join(' ')}</p>
+  <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1560px;top:880px;width:150px;height:auto">
+  <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1710px;top:880px;height:130px;width:auto">`;
+const imgCanto = (p, estilo) => p.img ? `<img class="abs pop" src="${p.img}" alt="" style="${estilo};animation-delay:.5s">` : '';
 R.chute = (p) => {
   const reg = (v) => ((v - p.min) / (p.max - p.min)) * 1680;
   const fmt = (v) => Math.round(v).toLocaleString('pt-BR') + (v ? p.sufixo || '' : '');
@@ -472,7 +485,7 @@ function render() {
   if (estado.fase === 'revelado') { if (revelouEm.passo !== estado.passo) revelouEm = { passo: estado.passo, t: Date.now() }; } else revelouEm = { passo: -1, t: 0 };
   const p = passo();
   clearInterval(loopTimer);
-  const html = (R[p.tipo] || R.capa)(p);
+  const html = (R[p.tipo] || R.capa)(p) + extras(p);
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''} ${['lacre-feed', 'loop'].includes(p.tipo) ? 'escura' : ''}">${html}${linhaDoTempo()}</div>`;
   animar();
   cronometro();

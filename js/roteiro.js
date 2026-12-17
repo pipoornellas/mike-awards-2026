@@ -189,11 +189,12 @@ P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 
 CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total: CARDS.length, ...c }));
 
 // fim
-P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.' });
+P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', parcial: true });
 // o vencedor da noite: quem mais acertou (o felipe fica de fora)
-P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', destaque: 'encerramento', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
-P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027' });
+P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027', narrador: 'cobrar o felipe por gentileza' });
+P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', texto: 'Muito obrigado por esse ano. Estamos voando, 2027 vai ser foda...' });
 P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;
@@ -202,7 +203,6 @@ const MUSICAS = {
   capa: 'super-freaky', entrada: 'super-freaky',
   'cvnt-suspense': 'sequencia-cunt', 'chuva-cvnt': 'sequencia-cunt', 'premio-7': 'sequencia-cunt',
   'placar-1': 'wii', 'placar-2': 'wii', placar: 'wii',
-  'chuva-8': 'quarta-cadeira', 'chuva-9': 'quarta-cadeira', 'chuva-10': 'quarta-cadeira',
   'temporada-1': 'mandinga', 'lacre-titulo': 'mandinga',
   'quemfez-titulo': 'sulamericano',
   'queridinha-titulo': 'eu-sou-o-crime',
@@ -213,7 +213,7 @@ const MUSICAS = {
   'vencedor-titulo': 'end-of-beginning',
 };
 // imagem de cada abertura de dinâmica
-const IMG_TITULO = {'lacre-titulo': 'lacrou', 'quemfez-titulo': 'fez-fez', 'queridinha-titulo': 'a-favorita', 'verdade-titulo': 'homem-aranha', 'premios-titulo': 'bom-dia'};
+const IMG_TITULO = { 'numeros-titulo': 'numeros', 'vencedor-titulo': 'encerramento', 'chute-urgencias': 'fogo', 'curioso-1': 'espm','lacre-titulo': 'lacrou', 'quemfez-titulo': 'fez-fez', 'queridinha-titulo': 'a-favorita', 'verdade-titulo': 'homem-aranha', 'premios-titulo': 'bom-dia'};
 P.forEach((p) => { if (IMG_TITULO[p.id]) p.img = `assets/titulos/${IMG_TITULO[p.id]}.jpg`; });
 
 // a música de uma abertura continua pelas telas da dinâmica, até a próxima abertura
@@ -223,6 +223,7 @@ P.forEach((p) => {
   if (p.tipo === 'titulo') musicaAtual = MUSICAS[p.id] ? arq(MUSICAS[p.id]) : null;
   if (p.tipo === 'placar') musicaAtual = null;
   if (['erro', 'einstein'].includes(p.tipo)) p.musica = arq('voyage'); // real ou inventado
+  else if (p.tipo === 'chuva' && ['melhor dia do ano', 'comissão mais osso', 'comissão amorzinho'].includes(p.categoria)) p.musica = arq('quarta-cadeira');
   else if (MUSICAS[p.id] && p.tipo !== 'titulo') p.musica = arq(MUSICAS[p.id]); // música própria da tela (capa, placares, chuva)
   else if (musicaAtual) p.musica = musicaAtual;
 });

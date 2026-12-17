@@ -89,3 +89,9 @@ img:hover.troca { transform: scale(1.02); }
 .volume { position: fixed; right: 70px; bottom: 26px; z-index: 50; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tinta); opacity: .35; transition: opacity .2s steps(2); }
 .volume:hover, .volume:focus-within { opacity: 1; }
 .volume input { width: 110px; accent-color: var(--tinta); }
+
+/* agradecimento: palavras entram suaves, uma a uma */
+.obrigado span { display: inline-block; opacity: 0; transform: translateY(24px); animation: suave 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
+.obrigado span:nth-last-child(-n+5) { color: var(--lima); }
+@keyframes suave { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .obrigado span { opacity: 1; transform: none; animation: none; } }
