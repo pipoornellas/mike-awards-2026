@@ -5,6 +5,9 @@ import { icone } from './icones.js';
 import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm';
 
 const tela = document.getElementById('tela');
+// modo apresentador (telao.html?apresentador): segue o telão, sem som, com os próximos slides discretos no rodapé
+const APRESENTADOR = new URLSearchParams(location.search).has('apresentador');
+let ultimaEscrita = 0; // hora em que esta janela mudou o estado (ignora o eco do próprio comando)
 const figs = document.getElementById('figs');
 let estado = { passo: 0, fase: 'aberto', aberto_em: new Date().toISOString(), extra: {} };
 let votos = [];          // votos do passo atual
@@ -506,7 +509,7 @@ R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
 // ---------- música de fundo e volume
 const som = new Audio(); som.loop = true; let somAtual = '';
 let volume = 0.8; try { const v = parseFloat(localStorage.getItem('mike-volume')); if (!isNaN(v)) volume = v; } catch (e) {}
-function aplicaVolume() { som.volume = volume; tela.querySelectorAll('video, audio').forEach((m) => (m.volume = volume)); }
+function aplicaVolume() { const v = APRESENTADOR ? 0 : volume; som.volume = v; tela.querySelectorAll('video, audio').forEach((m) => { m.volume = v; m.muted = APRESENTADOR || m.muted; }); }
 // telas com vídeo ou áudio próprio pausam a música, que volta de onde parou na tela seguinte
 const temSom = (p) => (p.tipo === 'chuva' && p.video) || p.audio || (p.tipo === 'premio' && p.video && revelado());
 function tocaMusica(p) {
@@ -564,6 +567,7 @@ function render() {
   cronometro();
   tocaMusica(p); aplicaVolume();
   aviso.hidden = !COM_RESPOSTA.includes(ROTEIRO[estado.passo + 1]?.tipo);
+  atualizaProximos();
   const lg = tela.querySelector('[data-legenda]'), vd = tela.querySelector('video');
   if (lg && vd && p.legenda) vd.addEventListener('timeupdate', () => { const f = p.legenda.find(([a, b]) => vd.currentTime >= a && vd.currentTime < b); lg.textContent = f ? f[2] : ''; });
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });
@@ -626,7 +630,7 @@ setInterval(() => {
   const p = passo(); const t = tela.querySelector('[data-timer]'); if (!t || !p.tempo) return;
   const resta = Math.max(0, p.tempo - Math.floor((Date.now() - new Date(estado.aberto_em).getTime()) / 1000));
   t.textContent = String(resta).padStart(2, '0'); t.classList.toggle('urgente', resta <= 3);
-  if (resta === 0 && !revelado() && autoRevelado !== estado.passo) { autoRevelado = estado.passo; setTimeout(() => { if (!revelado() && passo() === p) alternarRevela(); }, 1200); }
+  if (resta === 0 && !revelado() && !APRESENTADOR && autoRevelado !== estado.passo) { autoRevelado = estado.passo; setTimeout(() => { if (!revelado() && passo() === p) alternarRevela(); }, 1200); }
 }, 250);
 
 async function carregarVotos() { votos = VOTAVEIS.includes(passo().tipo) ? await lerVotos(passo().id) : []; }
@@ -635,6 +639,7 @@ async function irPara(i) {
   i = Math.max(0, Math.min(ROTEIRO.length - 1, i));
   estado = { ...estado, passo: i, fase: 'aberto', aberto_em: new Date().toISOString(), extra: {} };
   await carregarVotos(); transicao(render);
+  ultimaEscrita = Date.now();
   await mudarEstado({ passo: i, fase: 'aberto', aberto_em: estado.aberto_em, extra: {} });
 }
 async function alternarRevela() {
@@ -645,6 +650,7 @@ async function alternarRevela() {
   if (estado.fase === 'revelado' && p.tipo === 'premio') extra = { sala: true, vencedor: p.modo === 'pessoa' ? (topPessoa()[0] || {}).id || null : null };
   estado.extra = extra;
   render();
+  ultimaEscrita = Date.now();
   await mudarEstado({ fase: estado.fase, extra });
 }
 
@@ -657,6 +663,7 @@ addEventListener('keydown', async (e) => {
   else if (e.key === ' ') { e.preventDefault(); alternarRevela(); }
   else if (e.key === 'z') { if (confirm('zerar os votos desta tela?')) { await zerarVotos(passo().id); votos = []; render(); } }
   else if (e.key === 'f') document.documentElement.requestFullscreen?.();
+  else if (e.key === 'p' && !APRESENTADOR) window.open(location.pathname + '?apresentador', 'apresentador', 'popup,width=1280,height=760');
   else if (e.key === 'h') { const a = document.getElementById('ajuda'); a.hidden = !a.hidden; }
 });
 
@@ -667,6 +674,29 @@ ouvirVotos(async (ev) => {
   await carregarVotos(); atualizaContador();
   if (revelado()) render();
 });
+// segue o estado quando outra janela (telão ou apresentador) muda de slide ou revela
+ouvirEstado(async (novo) => {
+  if (!novo || Date.now() - ultimaEscrita < 1500) return;
+  if (novo.passo === estado.passo && novo.fase === estado.fase) return;
+  const mudou = novo.passo !== estado.passo;
+  estado = { ...estado, ...novo };
+  await carregarVotos();
+  if (mudou) transicao(render); else render();
+});
+
+// apresentador: próximos slides, bem discretos, no canto de baixo
+const rotulo = (p) => String(p.titulo || p.pergunta || p.fato || p.categoria || p.palavra || (p.pessoas || []).map(nomeDe).join(' & ') || p.tipo).replace(/\n/g, ' ');
+const proximos = document.createElement('div');
+proximos.className = 'proximos'; proximos.hidden = !APRESENTADOR; document.body.appendChild(proximos);
+function atualizaProximos() {
+  if (!APRESENTADOR) return;
+  proximos.innerHTML = [1, 2, 3].map((k) => ROTEIRO[estado.passo + k] ? `<span>${estado.passo + k + 1} · ${esc(rotulo(ROTEIRO[estado.passo + k]))}</span>` : '').join('') || '<span>fim</span>';
+}
+// telão com uma segunda tela ligada: lembrete discreto de que o p abre a prévia
+const dica = document.createElement('div'); dica.className = 'dica-p'; dica.textContent = 'p · abrir prévia'; dica.hidden = true; document.body.appendChild(dica);
+const olhaTelas = () => { dica.hidden = APRESENTADOR || !window.screen.isExtended; };
+olhaTelas(); try { window.screen.addEventListener('change', olhaTelas); } catch (e) {}
+
 sala(null, {
   onPresenca: (nomes) => { presentes = nomes.filter((n) => n !== 'telao');
     const l = tela.querySelector('[data-lista]'); if (l) l.innerHTML = listaPresenca();
@@ -681,5 +711,5 @@ sala(null, {
 (async () => {
   const e = await lerEstado(); if (e) estado = { ...estado, ...e };
   await carregarVotos(); render();
-  document.getElementById('ajuda').hidden = false; setTimeout(() => (document.getElementById('ajuda').hidden = true), 8000);
+  document.getElementById('ajuda').hidden = APRESENTADOR; setTimeout(() => (document.getElementById('ajuda').hidden = true), 8000);
 })();

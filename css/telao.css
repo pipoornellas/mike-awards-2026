@@ -125,3 +125,9 @@ img:hover.troca { transform: scale(1.02); }
 
 .aviso-rapidez { position: fixed; right: 72px; bottom: 58px; width: 6px; height: 6px; border-radius: 50%; background: var(--lima); z-index: 50; pointer-events: none; }
 .aviso-rapidez[hidden] { display: none; }
+
+.proximos { position: fixed; left: 16px; bottom: 70px; z-index: 50; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.3; color: #fff; opacity: .5; text-shadow: 0 0 3px #0008; pointer-events: none; max-width: 40vw; }
+.proximos span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proximos span:first-child { opacity: 1; font-weight: 600; }
+.proximos[hidden], .dica-p[hidden] { display: none; }
+.dica-p { position: fixed; right: 70px; bottom: 70px; z-index: 50; font-size: 11px; color: var(--tinta); opacity: .35; pointer-events: none; }
