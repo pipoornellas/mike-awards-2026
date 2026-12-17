@@ -488,6 +488,15 @@ function linhaDoTempo() {
     <span>${estado.passo + 1}/${ROTEIRO.length}</span></div>`;
 }
 
+// chuva de confete de pixel ao entrar na tela
+function chuvaConfete() {
+  const cores = ['#d6fd3a', '#9f9afb', '#737bff', '#ffffff', '#292d28'], el = document.createElement('div');
+  el.className = 'confete'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = Array.from({ length: 140 }, () => { const t = 10 + Math.round(Math.random() * 3) * 6;
+    return `<i style="left:${Math.random() * 1920}px;width:${t}px;height:${t}px;background:${cores[Math.floor(Math.random() * cores.length)]};animation-duration:${2.2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.9}s"></i>`; }).join('');
+  tela.firstElementChild?.appendChild(el); setTimeout(() => el.remove(), 5500);
+}
+
 // ---------- render
 function render() {
   if (estado.fase === 'revelado') { if (revelouEm.passo !== estado.passo) revelouEm = { passo: estado.passo, t: Date.now() }; } else revelouEm = { passo: -1, t: 0 };
@@ -495,6 +504,7 @@ function render() {
   clearInterval(loopTimer);
   const html = (R[p.tipo] || R.capa)(p) + extras(p);
   tela.innerHTML = `<div class="tela ${p.tipo === 'quemfez' && p.formato === 'telao' && !revelado() ? 'preta' : ''} ${['lacre-feed', 'loop'].includes(p.tipo) ? 'escura' : ''}">${html}${linhaDoTempo()}</div>`;
+  if (p.confete && ultimoAnimado !== estado.passo) chuvaConfete();
   animar();
   cronometro();
   tocaMusica(p); aplicaVolume();

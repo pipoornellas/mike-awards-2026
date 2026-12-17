@@ -169,8 +169,8 @@ P.push({ id: 'premios-titulo', tipo: 'titulo', num: 5, faixa: '2ª temporada', t
 const ALMOCO = PREMIOS.findIndex((p) => p.categoria === 'melhor almoço da adri');
 PREMIOS.forEach((p, i) => { if (i !== ALMOCO) P.push({ id: 'premio-' + i, tipo: 'premio', ...p }); });
 CHUVA.forEach((c, i) => P.push({ id: 'chuva-' + i, tipo: 'chuva', ...c }));
-P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'pessoa mais cvnt', destaque: 'e pessoa mais cvnt do ano é…', sub: '' });
-P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT });
+P.push({ id: 'cvnt-suspense', tipo: 'titulo', faixa: 'chuva de prêmios', titulo: 'quem aqui serviu?', destaque: 'e a pessoa mais cvnt do ano é…', sub: '' });
+P.push({ id: 'chuva-cvnt', tipo: 'chuva', ...CVNT, confete: true });
 P.push({ id: 'premio-' + ALMOCO, tipo: 'premio', ...PREMIOS[ALMOCO] });
 
 // números legais: abre com o chute, que já entrega o número na revelação
@@ -183,6 +183,7 @@ chute('urgencias');
 P.push({ id: 'top-categorias', tipo: 'top-categorias' });
 CURIOSOS.forEach((c, i) => P.push({ id: 'curioso-' + i, tipo: 'curioso', n: i + 1, total: CURIOSOS.length, ...c }));
 chute('dia');
+P.push({ id: 'erros-titulo', tipo: 'titulo', num: 7, faixa: 'escreveu errado', titulo: 'escreveu errado', sub: 'real ou inventado? vota no celular.' });
 ERROS.forEach((e, i) => P.push({ id: 'erro-' + i, tipo: 'erro', bloco: 'escreveu errado', n: i + 1, total: ERROS.length, ...e, correta: e.real ? 'real' : 'inventado' }));
 P.push({ id: 'einstein', tipo: 'einstein' });
 P.push({ id: 'designers-titulo', tipo: 'titulo', faixa: 'os designers', titulo: 'os designers', sub: 'um prêmio pra cada.' , logo: true });
@@ -191,11 +192,11 @@ CARDS.forEach((c, i) => P.push({ id: 'card-' + i, tipo: 'card', n: i + 1, total:
 // fim
 P.push({ id: 'placar', tipo: 'placar', narrador: 'ta ótimo, da pra melhorar.', kermit: true });
 // o vencedor da noite: quem mais acertou (o felipe fica de fora)
-P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', legendaImg: 'encerramento', sub: 'quem mais acertou na noite leva uma skin exclusiva no NFB pra usar em 2027.' });
+P.push({ id: 'vencedor-titulo', tipo: 'titulo', faixa: 'o vencedor', titulo: 'quem mais conhece o time?', legendaImg: 'encerramento' });
 [3, 2, 1].forEach((ate) => P.push({ id: 'podio-' + ate, tipo: 'podio', faixa: 'o vencedor', ate }));
 P.push({ id: 'vencedor', tipo: 'vencedor', faixa: 'o vencedor', categoria: 'quem mais conhece o time', premio: 'skin exclusiva no NFB pra usar em 2027', narrador: 'cobrar o felipe por gentileza' });
 P.push({ id: 'obrigado', tipo: 'obrigado', faixa: 'mike awards 2026', linhas: ['Muito obrigado por esse ano.', 'Estamos voando!', '2027 vai ser foda...'] });
-P.push({ id: 'fim', tipo: 'fim', narrador: 'agora vão trocar presente que o mike tá de olho' });
+P.push({ id: 'fim', tipo: 'fim', confete: true, narrador: 'agora vão trocar presente que o mike tá de olho' });
 
 export const ROTEIRO = P;
 // música de fundo de cada abertura de dinâmica.
@@ -211,9 +212,10 @@ const MUSICAS = {
   'numeros-titulo': 'samurai',
   'designers-titulo': 'pericles',
   'vencedor-titulo': 'end-of-beginning',
+  'erros-titulo': 'voyage',
 };
 // imagem de cada abertura de dinâmica
-const IMG_TITULO = { 'numeros-titulo': 'numeros', 'vencedor-titulo': 'encerramento', 'chute-urgencias': 'fogo', 'curioso-1': 'espm','lacre-titulo': 'lacrou', 'quemfez-titulo': 'fez-fez', 'queridinha-titulo': 'a-favorita', 'verdade-titulo': 'homem-aranha', 'premios-titulo': 'bom-dia'};
+const IMG_TITULO = { 'numeros-titulo': 'numeros', 'vencedor-titulo': 'encerramento', 'chute-urgencias': 'fogo', 'curioso-1': 'espm','lacre-titulo': 'lacrou', 'quemfez-titulo': 'como-isso', 'cvnt-suspense': 'serviu', 'erros-titulo': 'portugues', 'queridinha-titulo': 'a-favorita', 'verdade-titulo': 'homem-aranha', 'premios-titulo': 'bom-dia'};
 P.forEach((p) => { if (IMG_TITULO[p.id]) p.img = `assets/titulos/${IMG_TITULO[p.id]}.jpg`; });
 
 // a música de uma abertura continua pelas telas da dinâmica, até a próxima abertura

@@ -99,3 +99,9 @@ img:hover.troca { transform: scale(1.02); }
 .regressiva { position: fixed; right: 70px; bottom: 50px; width: 130px; height: 2px; z-index: 50; pointer-events: none; }
 .regressiva i { display: block; height: 2px; margin-left: auto; background: var(--tinta); transition: width .2s linear; }
 .regressiva[hidden] { display: none; }
+
+/* chuva de confete */
+.confete { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; }
+.confete i { position: absolute; top: -40px; animation: cai linear forwards; }
+@keyframes cai { to { transform: translateY(1160px) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .confete { display: none; } }
