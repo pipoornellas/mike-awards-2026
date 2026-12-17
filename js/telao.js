@@ -523,6 +523,8 @@ setInterval(() => {
   const on = somAtual.includes('end-of-beginning') && !som.paused && som.currentTime < 35;
   regressiva.hidden = !on; if (on) regressiva.firstChild.style.width = `${(1 - som.currentTime / 35) * 100}%`;
 }, 200);
+// bolinha vermelha: o próximo slide é uma votação em que a rapidez do voto conta
+const aviso = document.createElement('div'); aviso.className = 'aviso-rapidez'; aviso.hidden = true; document.body.appendChild(aviso);
 const vol = document.createElement('label'); vol.className = 'volume';
 vol.innerHTML = `<span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.05" value="${volume}" aria-label="volume">`;
 document.body.appendChild(vol);
@@ -560,6 +562,7 @@ function render() {
   animar();
   cronometro();
   tocaMusica(p); aplicaVolume();
+  aviso.hidden = !COM_RESPOSTA.includes(ROTEIRO[estado.passo + 1]?.tipo);
   const lg = tela.querySelector('[data-legenda]'), vd = tela.querySelector('video');
   if (lg && vd && p.legenda) vd.addEventListener('timeupdate', () => { const f = p.legenda.find(([a, b]) => vd.currentTime >= a && vd.currentTime < b); lg.textContent = f ? f[2] : ''; });
   if (p.tipo === 'entrada') QRCode.toDataURL(SITE_URL, { margin: 1, width: 880, color: { dark: '#292d28', light: '#ffffff' } }).then((u) => { const q = document.getElementById('qr'); if (q) q.src = u; });

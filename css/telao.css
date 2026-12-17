@@ -122,3 +122,6 @@ img:hover.troca { transform: scale(1.02); }
 
 .dança{width:auto;animation:dança .6s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes dança{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-14px)}}
+
+.aviso-rapidez { position: fixed; right: 70px; bottom: 58px; width: 10px; height: 10px; border-radius: 50%; background: #e40303; z-index: 50; pointer-events: none; }
+.aviso-rapidez[hidden] { display: none; }
