@@ -26,7 +26,7 @@ const br = (t) => esc(t).replace(/\n/g, '<br>');
 const PX = (t, s, extra = '') => `<span class="px" style="font-size:${s}px;line-height:1;${extra}">${t}</span>`;
 const faixa = (t) => `<div class="faixa"><div class="trilho">${Array(12).fill(`<span>${esc(t)}</span>`).join('')}</div></div>`;
 const CONTA = (n, s, extra = '') => `<span class="px" data-conta="${n}" style="font-size:${s}px;line-height:1;${extra}">0</span>`;
-const narrador = (t, baixo) => t ? `<div class="narr${baixo ? ' baixo' : ''}"><img src="assets/ui/mike-3d.png" alt=""><div class="balao">${esc(t)}</div><div class="rabo"></div><div class="rabo"></div></div>` : '';
+const narrador = (t, baixo) => t ? `<div class="narr${baixo ? ' baixo' : ''}${t.includes('\n') ? ' miudo' : ''}"><img src="assets/ui/mike-3d.png" alt=""><div class="balao">${br(t)}</div><div class="rabo"></div><div class="rabo"></div></div>` : '';
 const passo = () => ROTEIRO[estado.passo] || ROTEIRO[0];
 const revelado = () => estado.fase === 'revelado';
 const votantes = (p) => PESSOAS.length - (p.tipo === 'quemfez' ? 1 : 0);
@@ -446,6 +446,22 @@ async function preencherVencedor(p) {
   if (estado.extra?.vencedor !== t.id) { estado.extra = { sala: true, vencedor: t.id }; await mudarEstado({ extra: estado.extra }); }
 }
 
+// chuva constante de coraçõezinhos de pixel, depois do confete
+const CORACAO = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
+const coracoes = () => `<div class="coracoes" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${Math.round(40 + Math.random() * 1840)}px;width:${[14, 21, 28][i % 3]}px;color:${['#d6fd3a', '#ffffff', '#9f9afb'][i % 3]};animation-duration:${9 + Math.random() * 7}s;animation-delay:${4.5 + Math.random() * 9}s">${CORACAO}</i>`).join('')}</div>`;
+R.fimProposta = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
+  <img class="abs" src="assets/ui/mike-3d.png" alt="mike" style="left:40px;top:150px;height:900px;width:auto">
+  <span class="abs px pop" style="left:330px;top:80px;background:var(--tinta);color:#fff;font-size:30px;line-height:1.1;padding:14px 22px;max-width:420px;animation-delay:1s">${esc(p.narrador)}</span>
+  <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:760px;top:70px;width:1060px;height:340px;object-fit:contain;object-position:left center">
+  <span class="abs px" style="left:760px;top:400px;font-size:170px;line-height:1;color:var(--lima)">acabou</span>
+  <span class="abs pxo" style="left:1400px;top:470px;font-size:64px;line-height:1;color:#fff">até 2027</span>
+  <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="left:770px;top:640px;height:210px;width:auto;animation-delay:.3s">
+  <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="left:1340px;top:640px;height:210px;width:auto;animation-delay:.5s">
+  <img class="abs pop" src="assets/ui/avatares.png" alt="" style="left:770px;top:880px;width:840px;height:auto;image-rendering:pixelated;animation-delay:.7s">
+  <img class="abs" src="assets/ui/barriguinha.webp" alt="" style="left:1630px;top:920px;height:110px;width:auto">
+  <img class="abs" src="assets/ui/chimpanze.webp" alt="" style="left:1715px;top:930px;width:110px;height:auto">
+  <img class="abs" src="assets/ui/lobo.webp" alt="" style="left:1820px;top:925px;height:105px;width:auto">
+  ${coracoes()}`;
 R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/logo-lima.svg" alt="mike awards" style="left:120px;top:70px;width:640px;height:260px;object-fit:contain;object-position:left center">
   <span class="abs px" style="left:110px;top:350px;font-size:190px;line-height:1;color:var(--lima)">acabou</span>
@@ -456,7 +472,7 @@ R.fim = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs pop" src="assets/ui/grupo.jpg" alt="" style="right:110px;top:90px;height:330px;width:auto;animation-delay:.3s">
   <img class="abs pop" src="assets/ui/amigos.jpg" alt="" style="right:110px;top:440px;height:230px;width:auto;animation-delay:.5s">
   <img class="abs pop" src="assets/ui/avatares.png" alt="" style="left:300px;top:710px;width:1510px;height:auto;image-rendering:pixelated;animation-delay:.7s">
-  ${narrador(p.narrador, true)}`;
+  ${coracoes()}${narrador(p.narrador, true)}`;
 
 // ---------- música de fundo e volume
 const som = new Audio(); som.loop = true; let somAtual = '';

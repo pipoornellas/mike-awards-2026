@@ -24,6 +24,7 @@ body { overflow: hidden; background: #000; }
 .narr .rabo { position: absolute; left: 236px; bottom: 240px; width: 20px; height: 10px; background: var(--tinta); }
 .narr .rabo + .rabo { bottom: 230px; width: 10px; }
 .narr.baixo .balao { left: 250px; bottom: 56px; }
+.narr.miudo .balao { font-size: 24px; line-height: 1.35; }
 .narr.baixo .rabo { left: 236px; bottom: 76px; width: 14px; height: 14px; }
 .narr.baixo .rabo + .rabo { left: 226px; bottom: 80px; width: 10px; height: 6px; }
 @keyframes digita { from { max-width: 0; padding-right: 0; padding-left: 0; } to { max-width: 1600px; } }
@@ -105,3 +106,10 @@ img:hover.troca { transform: scale(1.02); }
 .confete i { position: absolute; top: -40px; animation: cai linear forwards; }
 @keyframes cai { to { transform: translateY(1160px) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) { .confete { display: none; } }
+
+/* coraçõezinhos constantes no fim */
+.coracoes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.coracoes i { position: absolute; top: -40px; display: block; opacity: 0; animation: coracao linear infinite; }
+.coracoes svg { display: block; width: 100%; height: auto; }
+@keyframes coracao { 0% { opacity: 0; transform: translateY(0); } 8% { opacity: .75; } 90% { opacity: .75; } 100% { opacity: 0; transform: translateY(1140px); } }
+@media (prefers-reduced-motion: reduce) { .coracoes { display: none; } }
