@@ -448,7 +448,7 @@ async function preencherVencedor(p) {
 
 // chuva constante de coraçõezinhos de pixel, depois do confete
 const CORACAO = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
-const coracoes = () => `<div class="coracoes" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${Math.round(40 + Math.random() * 1840)}px;width:${[14, 21, 28][i % 3]}px;color:${['#d6fd3a', '#ffffff', '#9f9afb'][i % 3]};animation-duration:${9 + Math.random() * 7}s;animation-delay:${4.5 + Math.random() * 9}s">${CORACAO}</i>`).join('')}</div>`;
+const coracoes = () => `<div class="coracoes" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${Math.round(40 + Math.random() * 1840)}px;width:${[14, 21, 28][i % 3]}px;color:${['#d6fd3a', '#ffffff', '#9f9afb'][i % 3]};animation-duration:${9 + Math.random() * 7}s;animation-delay:${Math.random() * 9}s">${CORACAO}</i>`).join('')}</div>`;
 R.fimProposta = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <img class="abs" src="assets/ui/mike-3d.png" alt="mike" style="left:40px;top:150px;height:900px;width:auto">
   <span class="abs px pop" style="left:330px;top:80px;background:var(--tinta);color:#fff;font-size:30px;line-height:1.1;padding:14px 22px;max-width:420px;animation-delay:1s">${esc(p.narrador)}</span>
@@ -466,7 +466,7 @@ R.fimProposta = (p) => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
 R.fimExperimental = () => `${faixa('mike awards 2026 feat. amigo secreto y tanka')}
   <span class="abs px" aria-hidden="true" style="left:700px;top:370px;width:1220px;text-align:center;font-size:420px;line-height:1;color:#c9c6ff;white-space:nowrap;letter-spacing:-.03em">acabou</span>
   <img class="abs" src="assets/ui/mike-3d.png" alt="mike" style="left:-200px;top:200px;height:1200px;width:auto">
-  <div class="abs" style="left:50px;top:70px;transform:rotate(-6deg);z-index:3"><img class="pop" src="assets/ui/logo-lima.svg" alt="mike awards" style="width:760px;height:230px;object-fit:contain;filter:drop-shadow(10px 10px 0 #292d28);animation-delay:.4s"></div>
+  <div class="abs" style="left:50px;top:70px;transform:rotate(-6deg);z-index:3"><img class="pop" src="assets/ui/logo-lima.svg" alt="mike awards" style="width:760px;height:230px;object-fit:contain;animation-delay:.4s"></div>
   <div class="abs" style="left:870px;top:90px;transform:rotate(-4deg)"><img class="pop" src="assets/ui/grupo.jpg" alt="" style="width:660px;height:auto;animation-delay:.8s"></div>
   <div class="abs" style="right:70px;top:110px;transform:rotate(6deg)"><img class="pop" src="assets/ui/amigos.jpg" alt="" style="width:290px;height:auto;animation-delay:1s"></div>
   <div class="abs" style="right:90px;top:360px;transform:rotate(6deg)"><span class="px pop" style="display:block;background:#d6fd3a;color:#292d28;font-size:44px;line-height:1;padding:14px 22px;animation-delay:1.2s">até 2027</span></div>
